@@ -224,7 +224,7 @@
   .textBlock__metaLabel {
     @include type-meta;
     font-weight: $font-weight-semibold;
-    color: $gray-500;
+    color: color-mix(in srgb, currentColor 76%, transparent);
   }
 
   .textBlock__metaValue {
@@ -285,7 +285,7 @@
   }
 
   .textBlock__meta > *:last-child .textBlock__metaValue {
-    color: $gray-500;
+    color: color-mix(in srgb, currentColor 76%, transparent);
   }
 }
 
@@ -302,7 +302,7 @@
 
   .textBlock__metaLabel {
     display: block;
-    color: $gray-500;
+    color: color-mix(in srgb, currentColor 76%, transparent);
   }
 
   .textBlock__metaValue {
