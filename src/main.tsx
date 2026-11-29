@@ -11,6 +11,7 @@ const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
 function updateFavicon() {
   if (!favicon) return;
+  favicon.sizes.value = "32x32";
   favicon.href = colorScheme.matches
     ? "/favicon-white-32x32.png?v=2"
     : "/favicon-32x32.png?v=2";
