@@ -6,6 +6,19 @@ import { MotionConfig } from "motion/react";
 import { App } from "@/app/App";
 import "@/styles/main.scss";
 
+const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+function updateFavicon() {
+  if (!favicon) return;
+  favicon.href = colorScheme.matches
+    ? "/favicon-white-32x32.png?v=2"
+    : "/favicon-32x32.png?v=2";
+}
+
+updateFavicon();
+colorScheme.addEventListener("change", updateFavicon);
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <MotionConfig reducedMotion="user">
