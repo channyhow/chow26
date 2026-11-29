@@ -18,6 +18,7 @@
   --theme-special: #{$color-special};
   --theme-accent: #{$color-accent};
   --special: #{$color-special};
+  --accent-ink: #{$color-primary};
   --section-space: #{$space-4};
   --section-gap: #{$space-3};
   --text-width: #{$measure-text};
@@ -57,6 +58,20 @@
   --surface: #{$gray-100};
   --rule-color: transparent;
   --motion-distance: 0.85rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  [data-variant="classic"] {
+    --primary: #{$color-ivory};
+    --secondary: #{$color-primary};
+    --theme-primary: #{$color-ivory};
+    --theme-secondary: #{$color-primary};
+    --theme-special: #{$color-dark-surface};
+    --special: #{$color-dark-surface};
+    --surface-beige: #{$color-dark-surface};
+    --rule-color: #{$color-dark-rule};
+  }
 }
 
 [data-tone="inverse"] {
