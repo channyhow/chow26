@@ -1,6 +1,5 @@
 @use "../foundation/tokens" as *;
 @use "../foundation/mixins" as *;
-@use "../foundation/typography" as *;
 
 .loader {
   position: fixed;
@@ -13,71 +12,31 @@
   width: 100%;
   min-height: 100svh;
   padding: $space-4;
-  color: $color-secondary;
-  background-color: $color-primary;
+  color: $color-primary;
+  background-color: $color-accent;
 }
 
 .loader__mark {
   display: block;
-  width: 0.8rem;
-  height: 0.8rem;
-  border: 1px solid currentColor;
-  transform-origin: center;
-  animation: loader-mark 1s $ease-soft infinite alternate;
+  width: clamp(6rem, 14vw, 10rem);
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
 }
 
-.loader__messages {
-  display: grid;
-  min-height: 1.5em;
-  overflow: hidden;
-  text-align: center;
-  @include type-ui-compact;
-
-  span {
-    grid-area: 1 / 1;
-    opacity: 0;
-    animation: loader-message-cycle 2.4s $ease-standard infinite;
-
-    @for $i from 2 through 3 {
-      &:nth-child(#{$i}) {
-        animation-delay: ($i - 1) * 0.8s;
-      }
-    }
-  }
+.loader__part {
+  animation: loader-assemble 1.2s $ease-soft infinite;
 }
 
-@keyframes loader-mark {
-  from {
-    opacity: 0.45;
-    transform: rotate(0deg) scale(0.88);
-  }
+.loader__part--top { --loader-offset: -24px; }
+.loader__part--bottom { --loader-offset: 24px; }
 
-  to {
-    opacity: 1;
-    transform: rotate(90deg) scale(1);
-  }
+@keyframes loader-assemble {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(var(--loader-offset)); }
+  80% { transform: translateX(0); }
 }
 
-@keyframes loader-message-cycle {
-  0%, 20% { opacity: 0; transform: translateY(0.25em); }
-  30%, 55% { opacity: 1; transform: translateY(0); }
-  65%, 100% { opacity: 0; transform: translateY(-0.25em); }
+@include reduced-motion {
+  .loader__part { animation: none; }
 }
-
-// @include reduced-motion {
-//   .loader__mark {
-//     animation: none;
-//     opacity: 1;
-//   }
-
-//   .loader__messages span {
-//     display: none;
-//     animation: none;
-//     opacity: 1;
-//     transform: none;
-
-//     &:first-child {
-//       display: block;
-//     }
-//   }
-// }
