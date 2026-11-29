@@ -245,7 +245,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
     // Apply type to the actual paragraph, not only its inline spans.
     .textBlock__group > p {
       @include type-editorial-copy;
-      color: $gray-500;
+      color: color-mix(in srgb, currentColor 76%, transparent);
     }
 
     .textBlock__copy {
@@ -254,7 +254,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
     }
 
     .textBlock__group > p > strong {
-      color: $color-primary;
+      color: var(--primary);
       font-weight: $font-weight-semibold;
     }
   }
@@ -320,7 +320,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
 }
 
 .homeServicesStory__digitalMedia {
-  @include offset-media-backing($color: $color-surface-beige);
+  @include offset-media-backing($color: var(--surface-beige));
   width: 100%;
   min-width: 0;
   aspect-ratio: $ratio-landscape;
@@ -855,7 +855,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
 #home-services .section__splitMediaMotion,
 .homeFeaturedProject__media,
 .homeOpenCall__media {
-  @include offset-media-backing($color: $color-surface-beige);
+  @include offset-media-backing($color: var(--surface-beige));
 }
 
 // Preserve media-first mobile composition independently of DOM reading order.
