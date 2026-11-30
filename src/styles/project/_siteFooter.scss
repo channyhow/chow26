@@ -144,3 +144,13 @@
 
 
 :is(.siteFooter__nav, .siteFooter__social, .siteFooter__legal) .actions__link { @include type-nav($font-weight-regular); font-size: clamp(1.125rem, 0.4vw + 1rem, 1.25rem); line-height: 1.4; }
+
+// Keep the footer inverse in both system appearances.
+.siteFooter {
+  background: var(--theme-primary);
+  color: var(--theme-secondary);
+  --primary: var(--theme-secondary);
+  --secondary: var(--theme-primary);
+}
+.siteFooter__name a { display: block; width: fit-content; max-width: 100%; }
+.siteFooter__name img { width: clamp(9rem, 18vw, 15rem); max-width: 100%; height: auto; }
