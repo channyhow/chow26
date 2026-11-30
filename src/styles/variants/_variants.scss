@@ -8,16 +8,16 @@
 
 :root,
 [data-variant="classic"] {
-  --primary: var(--theme-primary);
-  --secondary: var(--theme-secondary);
+  --primary: #{$color-primary};
+  --secondary: #{$color-secondary};
   --accent: #{$color-accent};
   --surface-beige: #{$color-surface-beige};
   --surface-ivory: #{$color-ivory};
-  --theme-primary: var(--mode-ink, #{$color-primary});
-  --theme-secondary: var(--mode-paper, #{$color-secondary});
-  --theme-special: var(--mode-special, #{$color-special});
+  --theme-primary: #{$color-primary};
+  --theme-secondary: #{$color-secondary};
+  --theme-special: #{$color-special};
   --theme-accent: #{$color-accent};
-  --special: var(--theme-special);
+  --special: #{$color-special};
   --section-space: #{$space-4};
   --section-gap: #{$space-3};
   --text-width: #{$measure-text};
@@ -27,7 +27,7 @@
   --radius-surface: #{$radius-default};
   --radius-media: #{$radius-default};
   --surface: transparent;
-  --rule-color: var(--mode-rule, #{$gray-300});
+  --rule-color: #{$gray-300};
   --motion-distance: 0.5rem;
 }
 
@@ -66,14 +66,4 @@
 
 [data-tone="accent"] {
   --secondary: var(--theme-accent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --mode-ink: #{$color-ivory};
-    --mode-paper: #{$color-primary};
-    --mode-special: #{$gray-700};
-    --mode-rule: #{$gray-500};
-  }
 }
