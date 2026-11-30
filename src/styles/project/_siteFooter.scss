@@ -6,7 +6,7 @@
    remains canonical in Actions. */
 .siteFooter {
   --footer-gutter: #{$page-gutter};
-  padding: $space-3 var(--footer-gutter) $space-3;
+  padding: var(--section-space, #{$section-space}) var(--footer-gutter) $space-3;
 }
 
 .siteFooter__inner,
@@ -96,7 +96,7 @@
   .siteFooter {
     /* The contact composition above owns the expressive vertical field.
        Keep the footer as one compact, bottom-anchored information band. */
-    padding-top: $space-3;
+    padding-top: var(--section-space, #{$section-space});
   }
 
   .siteFooter__inner,
@@ -119,7 +119,7 @@
 
 @include tablet-down {
   .siteFooter {
-    padding-top: $space-3;
+    padding-top: var(--section-space, #{$section-space});
     padding-bottom: $space-3;
   }
 
