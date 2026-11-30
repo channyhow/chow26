@@ -6,13 +6,13 @@
    remains canonical in Actions. */
 .siteFooter {
   --footer-gutter: #{$page-gutter};
-  padding: clamp(#{$space-4}, 7vw, #{$space-5}) var(--footer-gutter) $space-3;
+  padding: $space-3 var(--footer-gutter) $space-3;
 }
 
 .siteFooter__inner,
 #site-footer.section__inner {
   display: grid;
-  gap: clamp(#{$space-4}, 7vw, #{$space-5});
+  gap: $space-3;
   width: min(100%, #{$container-max});
   margin-inline: auto;
 }
@@ -32,7 +32,7 @@
 .siteFooter__identity {
   display: grid;
   align-content: start;
-  gap: $flow-default;
+  gap: $flow-tight;
   min-width: 0;
 }
 
@@ -96,12 +96,12 @@
   .siteFooter {
     /* The contact composition above owns the expressive vertical field.
        Keep the footer as one compact, bottom-anchored information band. */
-    padding-top: $padding-block;
+    padding-top: $space-3;
   }
 
   .siteFooter__inner,
   #site-footer.section__inner {
-    gap: $padding-block;
+    gap: $space-3;
   }
 
   .siteFooter__nav { grid-column: 1 / span 2; }
@@ -113,13 +113,13 @@
   }
 
   .siteFooter__meta {
-    margin-top: $padding-group;
+    margin-top: 0;
   }
 }
 
 @include tablet-down {
   .siteFooter {
-    padding-top: clamp(3rem, 10vw, 4rem);
+    padding-top: $space-3;
     padding-bottom: $space-3;
   }
 
@@ -146,4 +146,4 @@
 :is(.siteFooter__nav, .siteFooter__social, .siteFooter__legal) .actions__link { @include type-nav($font-weight-regular); font-size: clamp(1.125rem, 0.4vw + 1rem, 1.25rem); line-height: 1.4; }
 
 .siteFooter__name picture { display: block; }
-.siteFooter__name img { display: block; width: clamp(9rem, 18vw, 15rem); max-width: 100%; height: auto; }
+.siteFooter__name img { display: block; width: clamp(7rem, 12vw, 10rem); max-width: 100%; height: auto; }
