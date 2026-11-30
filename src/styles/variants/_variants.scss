@@ -67,3 +67,20 @@
 [data-tone="accent"] {
   --secondary: var(--theme-accent);
 }
+
+// System dark appearance; the original light cascade remains unchanged.
+@media (prefers-color-scheme: dark) {
+  :root, [data-variant="classic"] {
+    --primary: #{$color-ivory};
+    --secondary: #{$color-primary};
+    --theme-primary: #{$color-ivory};
+    --theme-secondary: #{$color-primary};
+    --theme-special: #{$gray-700};
+    --special: #{$gray-700};
+    --rule-color: #{$gray-500};
+  }
+  [data-tone="inverse"] { --primary: var(--theme-secondary); --secondary: var(--theme-primary); }
+  [data-tone="accent"] { --secondary: var(--theme-accent); }
+  .section[data-color="accent"] { --section-fg: #{$color-primary}; }
+  .header[data-over-color="accent"] { color: #{$color-primary}; --menu-ink: #{$color-primary}; }
+}
