@@ -146,4 +146,4 @@
 :is(.siteFooter__nav, .siteFooter__social, .siteFooter__legal) .actions__link { @include type-nav($font-weight-regular); font-size: clamp(1.125rem, 0.4vw + 1rem, 1.25rem); line-height: 1.4; }
 
 .siteFooter__name picture { display: block; }
-.siteFooter__name img { display: block; width: clamp(7rem, 12vw, 10rem); max-width: 100%; height: auto; }
+.siteFooter__name img { display: block; width: 100%; max-width: 100%; height: auto; }
