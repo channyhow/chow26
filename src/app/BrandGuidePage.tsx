@@ -197,6 +197,10 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook #strategy > h3{font-size:24px;text-transform:uppercase}
 .editorialBook figcaption,.editorialBook .bookControls label,.editorialBook .bookControls select,.editorialBook .bookBar,.editorialBook .brandGuide__samples small,.editorialBook .brandGuide__swatch span,.editorialBook .brandGuide__swatch small,.editorialBook .brandGuide__strategyGrid small,.editorialBook .typeWeights small,.editorialBook .brandGuide__rhythm span{font-family:Oswald,sans-serif}
 .editorialBook .bookControls input:not([type="range"]):not([type="checkbox"]){font-family:"IBM Plex Sans",sans-serif}
+ .editorialBook #strategy .bookPersonalityRow{grid-template-columns:minmax(0,1fr);padding:16px 0!important}
+.editorialBook #strategy .bookPersonalityRow h4{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,1.5vw,24px);align-items:baseline;font-size:clamp(16px,1.65vw,26px);line-height:1.2}
+.editorialBook .bookPersonalityRow h4 span:nth-child(2){opacity:.45}
+.editorialBook .bookPersonalityRow h4 span{min-width:0;overflow-wrap:anywhere}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -232,7 +236,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       </div>
       <h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
       <div className="brandGuide__strategyGrid">
-        {["Structure / Organicité", "Technique / Sensibilité", "Audace / Retenue", "Numérique / Matière", "Maîtrise / Spontanéité", "Contemporain / Intemporel"].map(pair => <div key={pair}><h4 style={{ marginBottom: 0 }}>{pair}</h4></div>)}
+        {["Structure / Organicité", "Technique / Sensibilité", "Audace / Retenue", "Numérique / Matière", "Maîtrise / Spontanéité", "Contemporain / Intemporel"].map(pair => <div key={pair} className="bookPersonalityRow"><h4><span>{pair.split(" / ")[0]}</span><span aria-hidden="true">/</span><span>{pair.split(" / ")[1]}</span></h4></div>)}
       </div>
       <h3 style={{ marginTop: "48px", marginBottom: "12px" }}>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p>
     </section>)}
