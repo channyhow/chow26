@@ -60,7 +60,7 @@ export function BrandGuidePage() {
 .editorialBook .bookStrategy > div > p,.editorialBook .brandGuide__strategyGrid > div > p {grid-column:2;margin:0}
 .editorialBook .bookStrategy h3,.editorialBook .brandGuide__strategyGrid h4 {margin:0!important;font-weight:400}
 .editorialBook .brandGuide__strategyGrid small {grid-column:1}
-.editorialBook .bookStatement {background:#D85234;color:#222224;padding:clamp(24px,5vw,80px);display:flex;align-items:center;min-height:240px}
+.editorialBook .bookStatement {background:#D2573B;color:#222224;padding:clamp(24px,5vw,80px);display:flex;align-items:center;min-height:240px}
 .editorialBook .bookStatement h3 {font:600 clamp(48px,8vw,130px)/1.02 Oswald,sans-serif;text-transform:uppercase;max-width:12ch}
 .editorialBook .bookDirectionCopy,.editorialBook .bookDirectionTerritories {max-width:65ch}
 .editorialBook .bookDirectionTerritories h3 {margin-bottom:12px}
@@ -74,7 +74,7 @@ export function BrandGuidePage() {
 .editorialBook .brandGuide__swatch {min-height:140px;display:flex;flex-direction:column;justify-content:end;align-items:start;border:0;text-align:left;padding:16px}
 .editorialBook .brandGuide__swatch[data-swatch="0"]{background:#222224;color:#EFE8D7;outline:1px solid #efe8d766;outline-offset:-1px}
 .editorialBook .brandGuide__swatch[data-swatch="1"]{background:#F6F5F3;color:#222224}
-.editorialBook .brandGuide__swatch[data-swatch="2"]{background:#D85234;color:#222224}
+.editorialBook .brandGuide__swatch[data-swatch="2"]{background:#D2573B;color:#222224}
 .editorialBook .brandGuide__swatch[data-swatch="3"]{background:#E9D9CE;color:#222224}
 .editorialBook .brandGuide__swatch[data-swatch="4"]{background:#6E6E69;color:white}
 .editorialBook .brandGuide__swatch[data-swatch="5"]{background:#D7D7D2;color:#222224}
@@ -91,7 +91,7 @@ export function BrandGuidePage() {
 .editorialBook figure {margin:0;min-width:0}
 .editorialBook .brandGuide__imageryGrid img {display:block;width:100%;height:auto}
 .editorialBook .brandGuide__rhythm {display:grid;gap:12px}
-.editorialBook .brandGuide__rhythm i {display:block;background:#D85234;height:16px}
+.editorialBook .brandGuide__rhythm i {display:block;background:#D2573B;height:16px}
 ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+'px}').join("")}
 .editorialBook .bookBar {position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px 8px;background:#39393B;color:#EFE8D7;border-radius:32px;max-width:calc(100% - 24px);font-size:13px;box-shadow:0 2px 12px #0002}
 .editorialBook .bookBar button,.editorialBook .bookBar a,.editorialBook .bookBar select {border:0;min-height:44px;padding:8px;text-decoration:none}
@@ -137,7 +137,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .brandGuide__swatch small{font-size:12px}
 .editorialBook .brandGuide__families {grid-template-columns:1fr;gap:32px}
 .editorialBook .typeSpread{display:grid;grid-template-columns:1fr;gap:24px;align-items:stretch}
-.editorialBook .typeGlyph{display:grid;place-items:center;min-height:220px;aspect-ratio:4/3;background:#D85234;color:#222224;font-size:clamp(100px,20vw,300px);line-height:1;font-weight:500}
+.editorialBook .typeGlyph{display:grid;place-items:center;min-height:220px;aspect-ratio:4/3;background:#D2573B;color:#222224;font-size:clamp(100px,20vw,300px);line-height:1;font-weight:500}
 .editorialBook .typeSpread--secondary .typeGlyph{background:#EFE8D7}
 .editorialBook .typeDetails{display:flex;flex-direction:column;gap:16px;min-width:0}
 .editorialBook .typeDetails h3{font:500 24px/1.2 "IBM Plex Sans",sans-serif}
@@ -148,7 +148,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .bookSpecimen h3{margin-bottom:16px}
 .editorialBook .bookSpecimen .bookControls{padding:16px 0;border-bottom:1px solid var(--rule);font-size:13px}
 .editorialBook .bookSample{min-height:160px;padding:clamp(16px,3vw,48px)}
-.editorialBook input[type="range"],.editorialBook input[type="checkbox"]{accent-color:#D85234}
+.editorialBook input[type="range"],.editorialBook input[type="checkbox"]{accent-color:#D2573B}
 .editorialBook .brandGuide__samples{gap:0}
 .editorialBook .brandGuide__samples > div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);align-items:baseline;gap:16px;border-top:1px solid var(--rule);padding:14px 0}
 .editorialBook .brandGuide__samples [data-type]{margin:0;font-weight:500}
