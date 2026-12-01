@@ -205,7 +205,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       ].map(([label, description, note]) => <div key={label} style={{ borderTop: "1px solid currentColor", paddingTop: "16px" }}><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
       </div>
       
-      <h3 style={{ marginTop: "48px", marginBottom: "24px" }}>Valeurs</h3>
+      <h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
       <div className="brandGuide__strategyGrid">
         {[
           ["Intention", "Chaque décision graphique répond à une intention."],
@@ -216,7 +216,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
           ["Simplicité", "Retirer ce qui ne sert pas l’idée sans lui enlever son caractère."]
         ].map(([label, description]) => <div key={label}><h4>{label}</h4>{label === "Simplicité" && <small style={{ display: "block", marginBottom: "8px" }}>Principe de travail</small>}<p>{description}</p></div>)}
       </div>
-      <h3 style={{ marginTop: "48px", marginBottom: "24px" }}>Personnalité</h3>
+      <h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
       <div className="brandGuide__strategyGrid">
         {["Structure / Organicité", "Technique / Sensibilité", "Audace / Retenue", "Numérique / Matière", "Maîtrise / Spontanéité", "Contemporain / Intemporel"].map(pair => <div key={pair}><h4 style={{ marginBottom: 0 }}>{pair}</h4></div>)}
       </div>
