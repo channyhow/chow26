@@ -17,10 +17,44 @@ function Swatch({ name, index }: { name: string; index: number }) {
   </button>;
 }
 export function BrandGuidePage() {
+  const [ink,setInk] = useState("Ivory");
+  const [sample,setSample] = useState("Structure et instinct.");
+  const [size,setSize] = useState(56);
+  const [weight,setWeight] = useState(500);
+  const [guides,setGuides] = useState(false);
+  const [family,setFamily] = useState("Oswald");
   return <article className="brandGuide" lang="fr">
     <style>{` .brandGuide .brandGuide__nav { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 24px; padding-block: 12px; } .brandGuide .brandGuide__nav a { flex-shrink: 0; white-space: nowrap; } .brandGuide section { scroll-margin-top: 100px; } @media (max-width: 600px) { .brandGuide section > h2 { gap: 12px !important; } } `}</style>
-    <header className="brandGuide__hero"><p>Charte de marque · Version 1.0 · Décembre 2026</p><h1 style={{ marginBlock: "24px" }}><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Horizontal_Charcoal.svg" alt="CHOW STUDIO" style={{ display: "block", width: "min(100%, 680px)", height: "auto" }} /></h1><p>Identité visuelle | Design web</p></header>
+    <style>{`
+      .brandGuide .bookCover { background:#171717; color:#fff; min-height: min(78svh, 760px); padding:clamp(24px,5vw,72px); display:flex; flex-direction:column; justify-content:space-between; align-items:stretch; gap:24px; }
+      .brandGuide .bookCover h1 { margin:auto 0 0; width:100%; }
+      .brandGuide .bookCover h1 img { display:block; width:min(100%,760px); height:auto; margin:auto; }
+      .brandGuide .bookCover > p { text-align:center; margin:0 auto auto; color:inherit; }
+      .brandGuide .bookMeta { display:flex; justify-content:space-between; gap:16px; font-size:12px; text-transform:uppercase; }
+      .brandGuide .bookContents { display:grid; gap:24px; padding-block:clamp(48px,9vw,120px); }
+      .brandGuide .bookContents a { display:flex; gap:24px; padding:12px 0; border-bottom:1px solid currentColor; text-decoration:none; }
+      .brandGuide .bookContents small { min-width:2em; }
+      .brandGuide .bookInterlude { margin:0; background:#171717; display:grid; place-items:center; }
+      .brandGuide .bookInterlude img { width:min(100%,800px); height:auto; display:block; }
+      .brandGuide .bookStatement { font-size:clamp(48px,9vw,120px); line-height:1.05; max-width:12ch; margin-block:48px; }
+      .brandGuide .bookControls { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-block:24px; }
+      .brandGuide .bookControls label { display:flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:100%; }
+      .brandGuide .bookControls input,.brandGuide .bookControls select { max-width:100%; font:inherit; color:inherit; background:transparent; border:1px solid currentColor; padding:6px; }
+      .brandGuide .bookControls option { color:#171717; background:#fff; }
+      .brandGuide .bookDownload { display:block; margin-top:8px; font-size:13px; text-decoration:underline; }
+      .brandGuide .bookSample { background:#171717; color:#fff; min-height:240px; padding:clamp(20px,5vw,64px); display:grid; align-content:center; overflow-wrap:anywhere; line-height:1.2; }
+      .brandGuide .bookSample--guides { background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.2em - 1px),#ffffff55 calc(1.2em - 1px),#ffffff55 1.2em); }
+      .brandGuide .bookEnd { padding-block:32px; border-top:1px solid currentColor; }
+      @media(min-width:768px){ .brandGuide .bookContents { grid-template-columns:1fr 1fr; } }
+    `}</style>
+    <header className="brandGuide__hero bookCover">
+      <div className="bookMeta"><span>CHOW STUDIO</span><span>CHARTE DE MARQUE · 2026</span></div>
+      <h1><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Horizontal_Ivory.svg" alt="CHOW STUDIO" /></h1>
+      <p>Identité visuelle · Design web</p>
+      <div className="bookMeta"><span>Version 1.0</span><span>Décembre 2026</span></div>
+    </header>
     <nav aria-label="Sommaire de la charte" className="brandGuide__nav">{[["strategy","Stratégie"],["direction","Direction artistique"],["logotypes","Logotypes"],["palette","Couleurs"],["typography","Typographie"],["imagery","Photographie"],["applications","Applications"],["rhythm","Système graphique"],["rules","Règles"]].map(([id,label]) => <a key={id} href={"#" + id}>{label}</a>)}</nav>
+    <div className="bookContents"><p>Sommaire</p><div>{[["strategy","Identité et intentions"],["direction","Direction artistique"],["logotypes","Logotypes et déclinaisons"],["palette","Palette chromatique"],["typography","Typographies"],["imagery","Univers photographique"],["applications","Applications"],["rhythm","Système graphique"],["rules","Règles d’utilisation"]].map(([id,label],i)=><a key={id} href={"#"+id}><small>{String(i+1).padStart(2,"0")}</small>{label}</a>)}</div></div>
     <section id="strategy"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>01</span><span>Stratégie de marque</span></h2>
       <p>Fondements de la marque</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "32px", marginTop: "32px" }}>
@@ -57,8 +91,10 @@ export function BrandGuidePage() {
       </div>
       <h3 style={{ marginTop: "48px", marginBottom: "12px" }}>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p>
     </section>
-    <section id="direction"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><h3 style={{ marginBottom: "16px" }}>Structure et instinct</h3><p>Editorial, assertive, contemporary and warm. Précision with character: a balance between geometric discipline and organic expression, digital clarity and tangible materiality.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p><h3 style={{ marginTop: "32px", marginBottom: "12px" }}>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></section>
+    <figure className="bookInterlude"><img src="/assets/photos/brand/Web/CHOWSTUDIO_Visual_Paper_Background.jpg" alt="Symbole CHOW Studio sur une texture orange" loading="lazy" /></figure>
+    <section id="direction"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><h3 className="bookStatement">Structure et instinct.</h3><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p><h3 style={{ marginTop: "32px", marginBottom: "12px" }}>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></section>
     <section id="logotypes"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>03</span><span>Logotypes et symboles</span></h2>
+      <div className="bookControls"><label htmlFor="bookInk">Couleur du symbole</label><select id="bookInk" value={ink} onChange={e=>setInk(e.target.value)}>{[["Ivory","Ivoire"],["Orange","Orange"],["Charcoal","Charbon"],["Black","Noir"],["White","Blanc"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
       {[
         { heading: "Logotypes", marks: [
           { asset: "Logo_Horizontal", label: "Logotype horizontal" },
@@ -73,16 +109,19 @@ export function BrandGuidePage() {
         <h3 style={{ marginBottom: "24px" }}>{heading}</h3>
         <div className="brandGuide__marks" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "24px" }}>
           {marks.map(({ asset, label }) => <figure key={asset} style={{ margin: 0, minWidth: 0 }}>
-            <div className="brandGuide__markSurface" style={{ aspectRatio: "16 / 9", height: "auto", minHeight: 0, padding: "24px", boxSizing: "border-box", display: "grid", placeItems: "center" }}>
-              <img style={{ width: "38%", maxWidth: "180px", height: "auto", maxHeight: "100px", objectFit: "contain" }} src={`/assets/photos/brand/CHOWSTUDIO_${asset}_Ivory.svg`} alt={`CHOW Studio ${label}`} />
+            <div className="brandGuide__markSurface" style={{ aspectRatio: "16 / 9", height: "auto", minHeight: 0, padding: "24px", boxSizing: "border-box", display: "grid", placeItems: "center", background: ink === "Charcoal" || ink === "Black" ? "#fff" : "#171717" }}>
+              <img style={{ width: "68%", maxWidth: "320px", height: "auto", maxHeight: "180px", objectFit: "contain" }} src={`/assets/photos/brand/CHOWSTUDIO_${asset}_${ink}.svg`} alt={`CHOW Studio ${label}`} />
             </div>
-            <figcaption style={{ marginTop: "12px" }}>{label} / Ivoire sur charbon</figcaption>
+            <figcaption style={{ marginTop: "12px" }}>{label} <a className="bookDownload" href={`/assets/photos/brand/CHOWSTUDIO_${asset}_${ink}.svg`} download>Télécharger SVG</a></figcaption>
           </figure>)}
         </div>
       </div>)}
       <p>Le symbole découle de la ligature H/T du logotype empilé. Préserver ses proportions. Réserver les formes géométriques aux usages fonctionnels et les formes texturées aux compositions expressives.</p></section>
     <section id="palette"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>04</span><span>Palette</span></h2><h3 style={{ marginBottom: "24px" }}>Couleurs signature</h3><div className="brandGuide__palette brandGuide__palette--primary">{[2,0,6].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>L’orange brûlé, le charbon et l’ivoire définissent la signature du studio sur ses supports imprimés et numériques.</p><h3 style={{ marginTop: "32px", marginBottom: "24px" }}>Neutres fonctionnels</h3><div className="brandGuide__palette brandGuide__palette--secondary">{[1,3,4,5].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>La craie sert de fond numérique, le sable de surface éditoriale, la pierre aux informations secondaires et la brume aux séparateurs.</p></section>
-    <section id="typography"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>05</span><span>Typographie</span></h2><div className="brandGuide__families"><div><h3>OSWALD</h3><p>400 / 500 / 600 / 700</p></div><div><p className="brandGuide__plex">IBM Plex Sans</p><p>400 / 500 / 600 / 700</p></div></div><div className="brandGuide__samples">{sizes.map(([label,role,size]) => <div key={role}><small>{label} / {size}</small><p data-type={role}>{role === "body" || role === "caption" ? "Une identité claire et cohérente." : "CHOW STUDIO"}</p></div>)}</div><p>Titres : interligne 115 %, approche Adobe −10. Navigation : 120 %, +15. Actions : 115 %, +15. Texte courant : 150 %, approche normale. Légendes : 140 %. Navigation et logotype textuel : Oswald 500.</p></section>
+    <section id="typography"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>05</span><span>Typographie</span></h2><div className="brandGuide__families"><div><h3>OSWALD</h3><p>400 / 500 / 600 / 700</p></div><div><p className="brandGuide__plex">IBM Plex Sans</p><p>400 / 500 / 600 / 700</p></div></div><div className="bookSpecimen">
+      <div className={"bookSample"+(guides?" bookSample--guides":"")} style={{fontFamily: family+", sans-serif",fontSize:`clamp(20px, 8vw, ${size}px)`,fontWeight:weight}}>{sample}</div>
+      <div className="bookControls"><label>Texte <input value={sample} onChange={e=>setSample(e.target.value)} maxLength={160}/></label><label>Police <select value={family} onChange={e=>setFamily(e.target.value)}><option>Oswald</option><option>IBM Plex Sans</option></select></label><label>Taille : {size} px <input type="range" min={20} max={96} value={size} onChange={e=>setSize(Number(e.target.value))}/></label><label>Graisse <select value={weight} onChange={e=>setWeight(Number(e.target.value))}>{[400,500,600,700].map(w=><option key={w}>{w}</option>)}</select></label><label><input type="checkbox" checked={guides} onChange={e=>setGuides(e.target.checked)}/> Afficher les repères</label></div>
+    </div><div className="brandGuide__samples">{sizes.map(([label,role,size]) => <div key={role}><small>{label} / {size}</small><p data-type={role}>{role === "body" || role === "caption" ? "Une identité claire et cohérente." : "CHOW STUDIO"}</p></div>)}</div><p>Titres : interligne 115 %, approche Adobe −10. Navigation : 120 %, +15. Actions : 115 %, +15. Texte courant : 150 %, approche normale. Légendes : 140 %. Navigation et logotype textuel : Oswald 500.</p></section>
     <section id="imagery"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>06</span><span>Photographie et textures</span></h2>
       <p>La géométrie rencontre la matière. Le symbole reste constant tandis que les images évoluent. Deux traitements structurent le système : la photographie immersive avec un symbole uni, et la photographie contenue dans le symbole sur un fond de couleur.</p>
       <style>{`
@@ -110,6 +149,7 @@ export function BrandGuidePage() {
       <p>Papeterie mate et tactile. Le papier, les couleurs imprimées et les finitions restent soumis à validation sur épreuve.</p>
     </section>
     <section id="rhythm"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>08</span><span>Système graphique</span></h2><div className="brandGuide__rhythm">{[8,16,32,64,96,128].map((n,i) => <div key={n}><span>{n}px</span><i data-space={i}/></div>)}</div><p>Grille : 4 colonnes sur mobile, 8 sur tablette, 12 sur ordinateur. Gouttières : 16 à 64 px. Animation : décalage 60 ms, survol 180 ms, interface 360 ms, apparition 640 ms.</p></section>
-    <section id="rules"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Privilégier les grandes typographies, les filets fins, les images à angles droits, la lumière naturelle et le grain subtil. Éviter les flèches décoratives, les polices supplémentaires, les dégradés et les conteneurs superflus. Les logotypes vectoriels existent en orange, charbon, ivoire, noir et blanc.</p><p><a href="https://app.notion.com/p/425c5c41a01181308fd3c42f1074be86?pvs=204">Charte complète dans Notion</a></p></section>
+    <section id="rules"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Privilégier les grandes typographies, les filets fins, les images à angles droits, la lumière naturelle et le grain subtil. Éviter les flèches décoratives, les polices supplémentaires, les dégradés et les conteneurs superflus. Les logotypes vectoriels existent en orange, charbon, ivoire, noir et blanc.</p></section>
+    <footer className="bookMeta bookEnd"><span>CHOW STUDIO · 2026</span><a href="#strategy">Revenir au début de la charte</a></footer>
   </article>;
 }
