@@ -21,14 +21,24 @@ export function BrandGuidePage() {
   const labels = ["Couverture","Identité et intentions","Direction artistique","Logotypes","Couleurs","Typographies","Photographie","Applications","Système graphique","Règles"];
   const [chapter,setChapter] = useState(0);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLElement && e.target.closest("input,select,textarea,button,a,[contenteditable]")) return;
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setChapter(n=>Math.max(0,Math.min(9,n+(e.key==="ArrowRight"?1:-1)))); }
+    const viewport = document.querySelector(".bookViewport");
+    if (!viewport) return;
+    const update = () => {
+      const top = viewport.getBoundingClientRect().top + viewport.clientHeight * .3;
+      const panels = Array.from(viewport.querySelectorAll("header, section")).filter(el => el.parentElement === viewport);
+      let active = 0;
+      panels.forEach((el,i) => { if(el.getBoundingClientRect().top <= top) active=i; });
+      setChapter(active);
     };
-    window.addEventListener("keydown",onKey);
-    return ()=>window.removeEventListener("keydown",onKey);
+    viewport.addEventListener("scroll",update,{passive:true});
+    update();
+    return ()=>viewport.removeEventListener("scroll",update);
   },[]);
-  useEffect(()=>{ document.querySelector(".bookViewport")?.scrollTo(0,0); },[chapter]);
+  const goTo = (n:number) => {
+    const viewport = document.querySelector(".bookViewport");
+    const panel = viewport?.querySelector(n===0?".bookCover":"#"+chapters[n]);
+    panel?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  };
   const [ink,setInk] = useState("Ivory");
   const [sample,setSample] = useState("Structure et instinct.");
   const [size,setSize] = useState(56);
@@ -74,6 +84,23 @@ export function BrandGuidePage() {
       .brandGuide.bookFullscreen .bookBar button:disabled { opacity:.35; }
       .brandGuide.bookFullscreen .bookBar span { font-size:12px; white-space:nowrap; }
       @media(max-width:600px){ .brandGuide.bookFullscreen .bookBar { gap:6px; padding:8px; } .brandGuide.bookFullscreen .bookBar button,.brandGuide.bookFullscreen .bookBar a { padding:8px; } }
+    `}</style>
+    <style>{`
+      .brandGuide.bookFullscreen .bookViewport > section { display:block !important; min-height:0; max-width:1240px; padding:clamp(28px,5vw,72px) clamp(20px,5vw,64px); scroll-margin-top:0; }
+      .brandGuide.bookFullscreen .bookViewport > header { display:flex !important; min-height:85dvh; }
+      .brandGuide.bookFullscreen .bookViewport { scroll-behavior:smooth; }
+      .brandGuide.bookFullscreen .bookViewport > section > h2 { font-size:clamp(26px,3vw,42px); margin-bottom:24px; }
+      .brandGuide.bookFullscreen .bookStatement { font-size:clamp(44px,6vw,84px); margin-block:24px; }
+      .brandGuide.bookFullscreen #direction { display:grid !important; gap:16px; }
+      .brandGuide.bookFullscreen #direction p { margin:0; max-width:65ch; }
+      .brandGuide.bookFullscreen .brandGuide__markSurface { aspect-ratio: 2.5 / 1 !important; padding:16px !important; }
+      .brandGuide.bookFullscreen .brandGuide__markSurface img { max-height:110px !important; max-width:240px !important; }
+      .brandGuide.bookFullscreen .bookBar { position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px); box-sizing:border-box; background:#171717ed; color:#f5f0e7; border:1px solid #ffffff44; padding:6px; gap:8px; }
+      .brandGuide.bookFullscreen .bookBar select { width:clamp(120px,24vw,240px); }
+      .brandGuide.bookFullscreen .bookBar button,.brandGuide.bookFullscreen .bookBar a,.brandGuide.bookFullscreen .bookBar select { border:0; }
+      .brandGuide.bookFullscreen .bookViewport { padding-bottom:84px; }
+      @media(min-width:900px){ .brandGuide.bookFullscreen #direction { grid-template-columns:1fr 1fr; align-items:start; column-gap:48px; } .brandGuide.bookFullscreen #direction > h2,.brandGuide.bookFullscreen #direction > h3:not(.bookStatement) { grid-column:1/-1; } .brandGuide.bookFullscreen #direction .bookStatement { grid-row:2 / span 2; } }
+      @media(prefers-reduced-motion:reduce){ .brandGuide.bookFullscreen .bookViewport { scroll-behavior:auto; } }
     `}</style>
     <div className="bookViewport">
     <header className="brandGuide__hero bookCover">
@@ -183,10 +210,10 @@ export function BrandGuidePage() {
     </div>
     <nav className="bookBar" aria-label="Navigation de la charte">
       <a href="/" aria-label="Quitter la charte">×</a>
-      <button type="button" disabled={chapter===0} onClick={()=>setChapter(n=>n-1)} aria-label="Chapitre précédent">←</button>
-      <select aria-label="Choisir un chapitre" value={chapter} onChange={e=>setChapter(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{String(i+1).padStart(2,"0")} · {label}</option>)}</select>
+      <button type="button" disabled={chapter===0} onClick={()=>goTo(chapter-1)} aria-label="Chapitre précédent">←</button>
+      <select aria-label="Choisir un chapitre" value={chapter} onChange={e=>goTo(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{String(i+1).padStart(2,"0")} · {label}</option>)}</select>
       <span aria-live="polite">{String(chapter+1).padStart(2,"0")} / {chapters.length}</span>
-      <button type="button" disabled={chapter===chapters.length-1} onClick={()=>setChapter(n=>n+1)} aria-label="Chapitre suivant">→</button>
+      <button type="button" disabled={chapter===chapters.length-1} onClick={()=>goTo(chapter+1)} aria-label="Chapitre suivant">→</button>
     </nav>
   </article>;
 }
