@@ -532,7 +532,7 @@
             "size": "full",
             "align": "center",
             "surface": "solid",
-            "color": "special",
+            "color": "secondary",
             "blocks": [
               {
                 "ref": "linkpage-navigation"
