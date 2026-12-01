@@ -25,7 +25,7 @@ export function BrandGuidePage() {
     window.scrollTo({top:0,left:0,behavior:"instant"});
   },[chapter]);
   const goTo = (n:number) => setChapter(Math.max(0,Math.min(chapters.length-1,n)));
-  const [ink,setInk] = useState("Ivory");
+  const [ink,setInk] = useState("Orange");
   const [sample,setSample] = useState("Structure et instinct.");
   const [size,setSize] = useState(56);
   const [weight,setWeight] = useState(500);
@@ -225,7 +225,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 
     {chapter === 2 && (<section id="direction"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><div className="bookStatement"><h3>Structure et instinct.</h3></div><div className="bookDirectionCopy"><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p></div><div className="bookDirectionTerritories"><h3>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></div></section>)}
     {chapter === 3 && (<section id="logotypes"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>03</span><span>Logotypes et symboles</span></h2>
-      <div className="bookControls"><label htmlFor="bookInk">Couleur du symbole</label><select id="bookInk" value={ink} onChange={e=>setInk(e.target.value)}>{[["Ivory","Ivoire"],["Orange","Orange"],["Charcoal","Charbon"],["Black","Noir"],["White","Blanc"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
+      <div className="bookControls"><label htmlFor="bookInk">Couleur du logo</label><select id="bookInk" value={ink} onChange={e=>setInk(e.target.value)}>{[["Ivory","Ivoire"],["Orange","Orange"],["Charcoal","Charbon"],["Black","Noir"],["White","Blanc"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
       {[
         { heading: "Logotypes", marks: [
           { asset: "Logo_Horizontal", label: "Logotype horizontal" },
@@ -240,7 +240,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
         <h3 style={{ marginBottom: "24px" }}>{heading}</h3>
         <div className="brandGuide__marks" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "24px" }}>
           {marks.map(({ asset, label }) => <figure key={asset} style={{ margin: 0, minWidth: 0 }}>
-            <div className="brandGuide__markSurface" style={{ aspectRatio: "16 / 9", height: "auto", minHeight: 0, padding: "24px", boxSizing: "border-box", display: "grid", placeItems: "center", background: ink === "Charcoal" || ink === "Black" ? "#fff" : "#171717" }}>
+            <div className="brandGuide__markSurface" style={{ aspectRatio: "16 / 9", height: "auto", minHeight: 0, padding: "24px", boxSizing: "border-box", display: "grid", placeItems: "center", background: ink === "Charcoal" || ink === "Black" ? "#EFE8D7" : "#222224" }}>
               <img style={{ width: "68%", maxWidth: "320px", height: "auto", maxHeight: "180px", objectFit: "contain" }} src={`/assets/photos/brand/CHOWSTUDIO_${asset}_${ink}.svg`} alt={`CHOW Studio ${label}`} />
             </div>
             <figcaption style={{ marginTop: "12px" }}>{label} <a className="bookDownload" href={`/assets/photos/brand/CHOWSTUDIO_${asset}_${ink}.svg`} download>Télécharger SVG</a></figcaption>
