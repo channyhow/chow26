@@ -102,6 +102,30 @@ export function BrandGuidePage() {
       @media(min-width:900px){ .brandGuide.bookFullscreen #direction { grid-template-columns:1fr 1fr; align-items:start; column-gap:48px; } .brandGuide.bookFullscreen #direction > h2,.brandGuide.bookFullscreen #direction > h3:not(.bookStatement) { grid-column:1/-1; } .brandGuide.bookFullscreen #direction .bookStatement { grid-row:2 / span 2; } }
       @media(prefers-reduced-motion:reduce){ .brandGuide.bookFullscreen .bookViewport { scroll-behavior:auto; } }
     `}</style>
+    <style>{`
+      .brandGuide.bookFullscreen { background:#EFE8D7; color:#222224; }
+      .brandGuide.bookFullscreen .bookViewport { padding-bottom:0; scroll-behavior:auto; }
+      .brandGuide.bookFullscreen .bookViewport > section { max-width:none; padding:clamp(40px,6vw,88px) max(24px,calc((100% - 1120px)/2)); margin:0; color:#222224; background:#EFE8D7; }
+      .brandGuide.bookFullscreen .bookViewport > section > h2 { font-size:clamp(24px,3vw,36px); margin:0 0 32px; font-weight:500; gap:16px !important; }
+      .brandGuide.bookFullscreen .bookViewport > section h3:not(.bookStatement) { font-size:clamp(19px,2vw,24px); font-weight:500; }
+      .brandGuide.bookFullscreen .bookViewport > section p { font-size:clamp(15px,1.3vw,18px); line-height:1.55; margin-block:16px 0; }
+      .brandGuide.bookFullscreen #direction { background:#D85234; color:#222224; }
+      .brandGuide.bookFullscreen #logotypes,.brandGuide.bookFullscreen #imagery { background:#222224; color:#EFE8D7; }
+      .brandGuide.bookFullscreen #typography,.brandGuide.bookFullscreen #rhythm { background:#F6F5F3; }
+      .brandGuide.bookFullscreen #palette .brandGuide__palette { gap:8px; }
+      .brandGuide.bookFullscreen #palette .brandGuide__swatch { border:0; }
+      .brandGuide.bookFullscreen #palette .brandGuide__palette + p { margin-top:20px; margin-bottom:40px; }
+      .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid { gap:12px; }
+      .brandGuide.bookFullscreen #imagery figcaption { font-size:13px; }
+      .brandGuide.bookFullscreen #applications figure { max-width:900px; margin-inline:auto !important; }
+      .brandGuide.bookFullscreen .bookBar { position:relative; bottom:auto; left:auto; transform:none; width:100%; max-width:none; justify-content:center; background:#222224; color:#EFE8D7; border:0; padding:8px 16px; }
+      .brandGuide.bookFullscreen .bookBar select { flex:0 1 240px; }
+      .brandGuide.bookFullscreen .bookBar button,.brandGuide.bookFullscreen .bookBar a { min-height:44px; min-width:44px; text-align:center; }
+      .brandGuide.bookFullscreen .bookCover { background:#222224; color:#EFE8D7; }
+      .brandGuide.bookFullscreen .bookControls option { background:#EFE8D7; color:#222224; }
+      @media(min-width:768px){ .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid { grid-template-columns:repeat(5,minmax(0,1fr)); } .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid figure { grid-column:span 1 !important; } }
+      @media(max-width:600px){ .brandGuide.bookFullscreen .bookBar { padding:4px; gap:2px; } .brandGuide.bookFullscreen .bookBar select { min-width:0; width:auto; } }
+    `}</style>
     <div className="bookViewport">
     <header className="brandGuide__hero bookCover">
 
@@ -211,8 +235,8 @@ export function BrandGuidePage() {
     <nav className="bookBar" aria-label="Navigation de la charte">
       <a href="/" aria-label="Quitter la charte">×</a>
       <button type="button" disabled={chapter===0} onClick={()=>goTo(chapter-1)} aria-label="Chapitre précédent">←</button>
-      <select aria-label="Choisir un chapitre" value={chapter} onChange={e=>goTo(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{String(i+1).padStart(2,"0")} · {label}</option>)}</select>
-      <span aria-live="polite">{String(chapter+1).padStart(2,"0")} / {chapters.length}</span>
+      <select aria-label="Choisir un chapitre" value={chapter} onChange={e=>goTo(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{String(i).padStart(2,"0")} · {label}</option>)}</select>
+      <span aria-live="polite">{String(chapter).padStart(2,"0")} / 09</span>
       <button type="button" disabled={chapter===chapters.length-1} onClick={()=>goTo(chapter+1)} aria-label="Chapitre suivant">→</button>
     </nav>
   </article>;
