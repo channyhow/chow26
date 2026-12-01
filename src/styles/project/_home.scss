@@ -890,30 +890,30 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
   @include desktop-up { font-size: $type-heading-lg; }
 }
 
-// Brandbook editorial: a square artwork, offset against the announcement.
-#home-opencall-preview .homeOpenCall__media {
-  --media-ratio: 1;
-  .media__frame { aspect-ratio: 1; }
-}
-#home-opencall-preview .homeOpenCall__statement { margin-bottom: 0; }
-#home-opencall-preview .homeOpenCall__details { align-content: start; }
-@include desktop-up {
-  #home-opencall-preview .homeOpenCall__statement { grid-column: 1 / span 6; grid-row: 1; align-self: end; }
-  #home-opencall-preview .homeOpenCall__media { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: center; }
-  #home-opencall-preview .homeOpenCall__details { grid-column: 2 / span 4; grid-row: 2; align-self: start; }
-}
 
 #home-opencall-preview .homeBrandPreview__marks {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:center;
-  gap:clamp(24px,5vw,80px);
-  width:100%;
-  max-width:none;
-  padding:clamp(24px,4vw,64px) 0;
-  img {display:block;width:100%;height:auto;max-height:180px;object-fit:contain;}
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  background: #D2573B;
+  padding: clamp(24px, 5vw, 80px);
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  img { display: block; width: 100%; height: auto; max-height: 180px; object-fit: contain; }
 }
+#home-opencall-preview .homeOpenCall__composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  min-height: 0;
+}
+#home-opencall-preview .homeOpenCall__details { grid-area: auto; min-width: 0; align-self: end; }
+#home-opencall-preview .homeBrandPreview__marks { grid-row: 1; }
 @include desktop-up {
-  #home-opencall-preview .homeOpenCall__details {grid-column:1 / span 5;grid-row:1;align-self:center;}
-  #home-opencall-preview .homeBrandPreview__marks {grid-column:7 / -1;grid-row:1;}
+  #home-opencall-preview .homeOpenCall__composition { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.5vw, 24px); }
+  #home-opencall-preview .homeBrandPreview__marks { grid-column: 1 / span 7; grid-row: 1; }
+  #home-opencall-preview .homeOpenCall__details { grid-column: 9 / -1; grid-row: 1; }
 }
