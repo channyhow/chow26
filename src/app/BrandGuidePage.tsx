@@ -21,7 +21,7 @@ export function BrandGuidePage() {
   const labels = ["Couverture","Identité et intentions","Direction artistique","Logotypes","Couleurs","Typographies","Photographie","Applications","Système graphique","Règles"];
   const [chapter,setChapter] = useState(0);
   useEffect(() => {
-    document.querySelector(".bookViewport")?.scrollTo({top:0,behavior:"instant"});
+    window.scrollTo({top:0,left:0,behavior:"instant"});
   },[chapter]);
   const goTo = (n:number) => setChapter(Math.max(0,Math.min(chapters.length-1,n)));
   const [ink,setInk] = useState("Ivory");
@@ -130,6 +130,21 @@ export function BrandGuidePage() {
       }
       @keyframes bookEnter { from {opacity:0; transform:translateY(6px);} to {opacity:1; transform:translateY(0);} }
       @media(prefers-reduced-motion:reduce){ .brandGuide.bookFullscreen .bookViewport > section,.brandGuide.bookFullscreen .bookViewport > header { animation:none !important; } }
+    `}</style>
+    <style>{`
+      .brandGuide.bookFullscreen { position:static; inset:auto; z-index:auto; height:auto; min-height:100dvh; overflow:visible; display:block; font-family:"IBM Plex Sans",sans-serif; --font-heading:"Oswald",sans-serif; --font-body:"IBM Plex Sans",sans-serif; }
+      .brandGuide.bookFullscreen .bookViewport { overflow:visible; padding:0; min-height:calc(100dvh - 60px); }
+      .brandGuide.bookFullscreen .bookViewport > section { min-height:calc(100dvh - 60px); padding-bottom:100px; animation:none !important; }
+      .brandGuide.bookFullscreen .bookViewport > header { min-height:calc(100dvh - 60px); animation:none !important; }
+      .brandGuide.bookFullscreen .bookBar { position:fixed; inset:auto 0 0; width:100%; z-index:20; padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+      .brandGuide.bookFullscreen h1,.brandGuide.bookFullscreen h2,.brandGuide.bookFullscreen h3 { font-family:"Oswald",sans-serif; }
+      .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="0"]{background:#222224;color:#EFE8D7}
+      .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="1"]{background:#F6F5F3;color:#222224}
+      .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="2"]{background:#D85234;color:#222224}
+      .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="3"]{background:#E9D9CE;color:#222224}
+      .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="4"]{background:#6E6E69;color:white}
+      .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="5"]{background:#D7D7D2;color:#222224}
+      .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="6"]{background:#EFE8D7;color:#222224}
     `}</style>
     <div className="bookViewport">
     <header className="brandGuide__hero bookCover">
