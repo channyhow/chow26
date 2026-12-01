@@ -56,7 +56,7 @@ export function BrandGuidePage() {
       </div>
       <h3 style={{ marginTop: "48px", marginBottom: "12px" }}>Voice</h3><p>Clear, direct, considered and approachable. Communicate outcomes in accessible language rather than technical jargon. Avoid exaggerated promises and generic agency language.</p>
     </section>
-    <section id="direction"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Creative direction</span></h2><h3 style={{ marginBottom: "16px" }}>Structure and instinct</h3><p>Editorial, assertive, contemporary and warm. Precision with character: a balance between geometric discipline and organic expression, digital clarity and tangible materiality.</p><p>Scale, typography and composition are the signature. Use asymmetry, generous negative space and tactile imagery; preserve each client's own identity.</p><h3 style={{ marginTop: "32px", marginBottom: "12px" }}>Imagery territories</h3><p>Materiality, movement, structure and atmosphere. Explore raw surfaces, architectural repetition, blurred movement, directional light and subtle grain. Photography direction remains in development.</p></section>
+    <section id="direction"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Creative direction</span></h2><h3 style={{ marginBottom: "16px" }}>Structure and instinct</h3><p>Editorial, assertive, contemporary and warm. Precision with character: a balance between geometric discipline and organic expression, digital clarity and tangible materiality.</p><p>Scale, typography and composition are the signature. Use asymmetry, generous negative space and tactile imagery; preserve each client's own identity.</p><h3 style={{ marginTop: "32px", marginBottom: "12px" }}>Imagery territories</h3><p>Matter, light, life, fluidity and human presence. Explore tactile surfaces, natural forms, reflections, silhouettes and atmospheric light through close crops, rich shadows and subtle grain. These territories remain open to exploration.</p></section>
     <section id="logotypes"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>03</span><span>Logotypes &amp; Brandmarks</span></h2>
       {[
         { heading: "Logotypes", marks: [
@@ -83,13 +83,27 @@ export function BrandGuidePage() {
     <section id="palette"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>04</span><span>Palette</span></h2><h3 style={{ marginBottom: "24px" }}>Primary palette</h3><div className="brandGuide__palette brandGuide__palette--primary">{[2,0,6].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>Burnt orange, charcoal and warm ivory define the studio identity across stationery, social media and communication.</p><h3 style={{ marginTop: "32px", marginBottom: "24px" }}>Secondary palette</h3><div className="brandGuide__palette brandGuide__palette--secondary">{[1,3,4,5].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>Chalk is the primary digital background, sand supports editorial surfaces, stone is for secondary information and mist for borders and separators.</p></section>
     <section id="typography"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>05</span><span>Typography</span></h2><div className="brandGuide__families"><div><h3>OSWALD</h3><p>400 / 500 / 600 / 700</p></div><div><p className="brandGuide__plex">IBM Plex Sans</p><p>400 / 500 / 600 / 700</p></div></div><div className="brandGuide__samples">{sizes.map(([label,role,size]) => <div key={role}><small>{label} / {size}</small><p data-type={role}>{role === "body" || role === "caption" ? "Une identité claire et cohérente." : "CHOW STUDIO"}</p></div>)}</div><p>Headings: 115% leading, −10 Adobe tracking. Navigation: 120%, +15. Actions: 115%, +15. Body: 150%, normal tracking. Caption: 140%. Header wordmark and navigation share Oswald 500.</p></section>
     <section id="imagery"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>06</span><span>Imagery &amp; Texture</span></h2>
-      <p>Geometric forms meet tactile surfaces. Grain and irregular edges introduce materiality without altering the underlying structure of the brandmark.</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px", marginTop: "24px" }}>
-        {["CHARCOAL", "ORANGE"].map(color => <figure key={color} style={{ margin: 0, minWidth: 0 }}>
-          <img src={`/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_${color}.jpg`} alt={`CHOW Studio textured brand composition in ${color.toLowerCase()}`} loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
-          <figcaption style={{ marginTop: "12px" }}>Texture study / {color === "CHARCOAL" ? "Charcoal" : "Orange"}</figcaption>
+      <p>Geometric forms meet tactile surfaces. The brandmark remains constant while the imagery changes. Two treatments define the system: immersive photography with a solid mark, and photography contained within the mark on a solid brand colour.</p>
+      <style>{`
+        .brandGuide .brandGuide__imageryGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+        .brandGuide .brandGuide__imageryGrid figure { grid-column: span 2; margin: 0; min-width: 0; }
+        .brandGuide .brandGuide__imageryGrid figure:nth-child(-n+2) { grid-column: span 3; }
+        .brandGuide .brandGuide__imageryGrid img { display: block; width: 100%; height: auto; }
+        @media (max-width: 600px) { .brandGuide .brandGuide__imageryGrid { grid-template-columns: minmax(0, 1fr); } .brandGuide .brandGuide__imageryGrid figure, .brandGuide .brandGuide__imageryGrid figure:nth-child(-n+2) { grid-column: 1; } }
+      `}</style>
+      <div className="brandGuide__imageryGrid">
+        {[
+          ["Paper_Brandmark", "Matter / Contained"],
+          ["Sunset_Background", "Light / Immersive"],
+          ["Mineral_Brandmark", "Mineral / Contained"],
+          ["Botanical_Background", "Life / Immersive"],
+          ["Silhouettes_Background", "Presence / Immersive"]
+        ].map(([asset, label]) => <figure key={asset}>
+          <img src={`/assets/photos/brand/Web/CHOWSTUDIO_Visual_${asset}.jpg`} alt={`CHOW Studio imagery study: ${label}`} loading="lazy" width={800} height={800} />
+          <figcaption style={{ marginTop: "12px" }}>{label}</figcaption>
         </figure>)}
       </div>
+      <p style={{ marginTop: "24px" }}>Keep the mark consistent in proportion and placement. Select orange, charcoal or ivory according to photographic contrast. Colours introduced by photography do not extend the core brand palette.</p>
     </section>
     <section id="applications"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>07</span><span>Applications</span></h2><h3 style={{ marginBottom: "24px" }}>Stationery</h3>
       <figure style={{ margin: 0 }}><img src="/assets/photos/brand/chow-studio_cdv.jpg" alt="CHOW Studio Signature business cards, orange recto and charcoal verso" loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} /><figcaption style={{ marginTop: "12px" }}>Signature business cards / Orange and charcoal</figcaption></figure>
