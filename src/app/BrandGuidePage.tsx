@@ -31,20 +31,28 @@ export function BrandGuidePage() {
         ["Differentiation", "Art direction and custom front-end development within one independent practice. Creative expression and technical execution inform each other, rather than being treated as separate disciplines.", ""]
       ].map(([label, description, note]) => <div key={label} style={{ borderTop: "1px solid currentColor", paddingTop: "16px" }}><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
       </div>
+      <style>{`
+        .brandGuide .brandGuide__strategyGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+        .brandGuide .brandGuide__strategyGrid > div { min-width: 0; border-top: 1px solid currentColor; padding-top: 16px; }
+        .brandGuide .brandGuide__strategyGrid h4 { font-family: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1.3; margin: 0 0 12px; }
+        .brandGuide .brandGuide__strategyGrid p { margin: 0; }
+        @media (max-width: 900px) { .brandGuide .brandGuide__strategyGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .brandGuide .brandGuide__strategyGrid { grid-template-columns: minmax(0, 1fr); } }
+      `}</style>
       <h3 style={{ marginTop: "48px", marginBottom: "24px" }}>Core values</h3>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "32px 24px" }}>
+      <div className="brandGuide__strategyGrid">
         {[
           ["Intention", "Every design decision has a purpose."],
           ["Authenticity", "Reveal the character of each project rather than impose a studio aesthetic."],
           ["Precision", "Care for composition, typography, detail and technical execution."],
           ["Curiosity", "Explore materials, culture, forms and unfamiliar perspectives."],
-          ["Independence", "Maintain a distinct creative point of view and freedom of approach."]
-        ].map(([label, description]) => <div key={label} style={{ borderTop: "1px solid currentColor", paddingTop: "16px" }}><h3>{label}</h3><p>{description}</p></div>)}
+          ["Independence", "Maintain a distinct creative point of view and freedom of approach."],
+          ["Simplicity", "Remove what does not serve the idea, without removing its character."]
+        ].map(([label, description]) => <div key={label}><h4>{label}</h4>{label === "Simplicity" && <small style={{ display: "block", marginBottom: "8px" }}>Working principle</small>}<p>{description}</p></div>)}
       </div>
-      <p style={{ marginTop: "24px" }}><strong>Working principle: simplicity.</strong> Remove what does not serve the idea, without removing its character.</p>
       <h3 style={{ marginTop: "48px", marginBottom: "24px" }}>Brand personality</h3>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "16px 24px" }}>
-        {["Structured / Organic", "Technical / Artistic", "Bold / Understated", "Digital / Tactile", "Controlled / Spontaneous", "Contemporary / Timeless"].map(pair => <div key={pair} style={{ borderTop: "1px solid currentColor", paddingTop: "12px" }}><strong>{pair}</strong></div>)}
+      <div className="brandGuide__strategyGrid">
+        {["Structured / Organic", "Technical / Artistic", "Bold / Understated", "Digital / Tactile", "Controlled / Spontaneous", "Contemporary / Timeless"].map(pair => <div key={pair}><h4 style={{ marginBottom: 0 }}>{pair}</h4></div>)}
       </div>
       <h3 style={{ marginTop: "48px", marginBottom: "12px" }}>Voice</h3><p>Clear, direct, considered and approachable. Communicate outcomes in accessible language rather than technical jargon. Avoid exaggerated promises and generic agency language.</p>
     </section>
