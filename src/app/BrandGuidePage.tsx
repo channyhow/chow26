@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useLayoutEffect } from "react";
+import { SmoothScroll } from "./SmoothScroll";
 
 const colors = ["Charbon", "Craie", "Orange brûlé", "Sable", "Pierre", "Brume", "Ivoire chaud"];
 const sizes = [["Display XL", "display-xl", "64–128px"], ["Display L", "display-lg", "52–96px"], ["Heading XL", "heading-xl", "44–72px"], ["Heading L", "heading-lg", "32–48px"], ["Heading M", "heading-md", "24–32px"], ["Heading S", "heading-sm", "20–24px"], ["Navigation", "nav", "20px"], ["Action", "action", "20px"], ["Body", "body", "18–22px"], ["Caption", "caption", "12–13px"]];
@@ -20,7 +21,7 @@ export function BrandGuidePage() {
   const chapters = ["cover","strategy","direction","logotypes","palette","typography","imagery","applications","rhythm","rules"];
   const labels = ["Couverture","Identité et intentions","Direction artistique","Logotypes","Couleurs","Typographies","Photographie","Applications","Système graphique","Règles"];
   const [chapter,setChapter] = useState(0);
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo({top:0,left:0,behavior:"instant"});
   },[chapter]);
   const goTo = (n:number) => setChapter(Math.max(0,Math.min(chapters.length-1,n)));
@@ -146,6 +147,15 @@ export function BrandGuidePage() {
       .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="5"]{background:#D7D7D2;color:#222224}
       .brandGuide.bookFullscreen .brandGuide__swatch[data-swatch="6"]{background:#EFE8D7;color:#222224}
     `}</style>
+    <style>{`
+      .brandGuide.bookFullscreen #direction { align-content:start; grid-template-rows:auto; row-gap:20px; }
+      .brandGuide.bookFullscreen #direction .bookStatement { grid-row:auto; margin:0; max-width:12ch; }
+      .brandGuide.bookFullscreen #direction .bookDirectionCopy { display:grid; gap:16px; align-content:start; }
+      .brandGuide.bookFullscreen #direction .bookDirectionTerritories { grid-column:1/-1; margin-top:24px; }
+      .brandGuide.bookFullscreen #direction .bookDirectionTerritories h3 { margin:0 0 12px; }
+      .brandGuide.bookFullscreen #direction > h2 { margin-bottom:12px; }
+    `}</style>
+    <SmoothScroll key={chapter} />
     <div className="bookViewport">
     <header className="brandGuide__hero bookCover">
 
@@ -192,7 +202,7 @@ export function BrandGuidePage() {
       <h3 style={{ marginTop: "48px", marginBottom: "12px" }}>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p>
     </section>
 
-    <section id="direction"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><h3 className="bookStatement">Structure et instinct.</h3><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p><h3 style={{ marginTop: "32px", marginBottom: "12px" }}>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></section>
+    <section id="direction"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><h3 className="bookStatement">Structure et instinct.</h3><div className="bookDirectionCopy"><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p></div><div className="bookDirectionTerritories"><h3>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></div></section>
     <section id="logotypes"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>03</span><span>Logotypes et symboles</span></h2>
       <div className="bookControls"><label htmlFor="bookInk">Couleur du symbole</label><select id="bookInk" value={ink} onChange={e=>setInk(e.target.value)}>{[["Ivory","Ivoire"],["Orange","Orange"],["Charcoal","Charbon"],["Black","Noir"],["White","Blanc"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
       {[
