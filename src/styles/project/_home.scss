@@ -149,7 +149,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
 }
 
 #home-services .split > [data-split-role="content"] .actions {
-  color: $color-primary;
+  color: inherit;
 }
 
 @include between($bp-tablet, $bp-desktop) {
@@ -245,7 +245,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
     // Apply type to the actual paragraph, not only its inline spans.
     .textBlock__group > p {
       @include type-editorial-copy;
-      color: $gray-500;
+      color: color-mix(in srgb, currentColor 76%, var(--secondary));
     }
 
     .textBlock__copy {
@@ -254,7 +254,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
     }
 
     .textBlock__group > p > strong {
-      color: $color-primary;
+      color: var(--theme-primary);
       font-weight: $font-weight-semibold;
     }
   }
