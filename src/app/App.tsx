@@ -89,6 +89,8 @@ export function App() {
     return () => window.clearTimeout(timeout);
   }, []);
 
+  if (normalizePath(location.pathname) === "/branding") return <Suspense fallback={null}><Seo seo={{ title: "CHOW Studio | Charte de marque", robots: internalRobots }} slug="/branding" /><BrandGuidePage /></Suspense>;
+
   return <SiteShell>
     <ScrollManager />
     <AnimatePresence>{showInitialLoader && <RouteLoader />}</AnimatePresence>
