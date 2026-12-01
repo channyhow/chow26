@@ -21,24 +21,9 @@ export function BrandGuidePage() {
   const labels = ["Couverture","Identité et intentions","Direction artistique","Logotypes","Couleurs","Typographies","Photographie","Applications","Système graphique","Règles"];
   const [chapter,setChapter] = useState(0);
   useEffect(() => {
-    const viewport = document.querySelector(".bookViewport");
-    if (!viewport) return;
-    const update = () => {
-      const top = viewport.getBoundingClientRect().top + viewport.clientHeight * .3;
-      const panels = Array.from(viewport.querySelectorAll("header, section")).filter(el => el.parentElement === viewport);
-      let active = 0;
-      panels.forEach((el,i) => { if(el.getBoundingClientRect().top <= top) active=i; });
-      setChapter(active);
-    };
-    viewport.addEventListener("scroll",update,{passive:true});
-    update();
-    return ()=>viewport.removeEventListener("scroll",update);
-  },[]);
-  const goTo = (n:number) => {
-    const viewport = document.querySelector(".bookViewport");
-    const panel = viewport?.querySelector(n===0?".bookCover":"#"+chapters[n]);
-    panel?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
-  };
+    document.querySelector(".bookViewport")?.scrollTo({top:0,behavior:"instant"});
+  },[chapter]);
+  const goTo = (n:number) => setChapter(Math.max(0,Math.min(chapters.length-1,n)));
   const [ink,setInk] = useState("Ivory");
   const [sample,setSample] = useState("Structure et instinct.");
   const [size,setSize] = useState(56);
@@ -126,6 +111,26 @@ export function BrandGuidePage() {
       @media(min-width:768px){ .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid { grid-template-columns:repeat(5,minmax(0,1fr)); } .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid figure { grid-column:span 1 !important; } }
       @media(max-width:600px){ .brandGuide.bookFullscreen .bookBar { padding:4px; gap:2px; } .brandGuide.bookFullscreen .bookBar select { min-width:0; width:auto; } }
     `}</style>
+    <style>{`
+      .brandGuide.bookFullscreen .bookViewport > section,.brandGuide.bookFullscreen .bookViewport > header { display:none !important; }
+      ${chapters.map(id=>`.brandGuide.bookFullscreen[data-chapter="${id}"] .bookViewport > ${id==="cover"?".bookCover":"#"+id}{display:${id==="cover"?"flex":id==="direction"?"grid":"block"} !important; animation:bookEnter 220ms ease-out both;}`).join("")}
+      .brandGuide.bookFullscreen .bookViewport > section { min-height:100%; box-sizing:border-box; }
+      .brandGuide.bookFullscreen .bookViewport > header { min-height:100%; }
+      .brandGuide.bookFullscreen .bookViewport { scroll-behavior:auto; }
+      .brandGuide.bookFullscreen .bookStrategy { display:grid; grid-template-columns:minmax(0,1fr); gap:28px; margin-top:32px; }
+      .brandGuide.bookFullscreen .bookStrategy > div:first-child { border-top:0 !important; padding-top:0 !important; }
+      .brandGuide.bookFullscreen .bookStrategy > div:first-child p:first-of-type { font-size:clamp(22px,3vw,36px); line-height:1.3; max-width:32ch; }
+      .brandGuide.bookFullscreen .bookStrategy > div:first-child p:last-child { max-width:60ch; }
+      @media(min-width:768px){ 
+        .brandGuide.bookFullscreen .bookStrategy { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 48px; }
+        .brandGuide.bookFullscreen .bookStrategy > div:first-child { grid-column:1/-1; margin-bottom:16px; }
+        .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+        .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid figure { grid-column:span 2 !important; }
+        .brandGuide.bookFullscreen #imagery .brandGuide__imageryGrid figure:nth-child(-n+2) { grid-column:span 3 !important; }
+      }
+      @keyframes bookEnter { from {opacity:0; transform:translateY(6px);} to {opacity:1; transform:translateY(0);} }
+      @media(prefers-reduced-motion:reduce){ .brandGuide.bookFullscreen .bookViewport > section,.brandGuide.bookFullscreen .bookViewport > header { animation:none !important; } }
+    `}</style>
     <div className="bookViewport">
     <header className="brandGuide__hero bookCover">
 
@@ -137,7 +142,7 @@ export function BrandGuidePage() {
 
     <section id="strategy"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>01</span><span>Stratégie de marque</span></h2>
       <p>Fondements de la marque</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "32px", marginTop: "32px" }}>
+      <div className="bookStrategy">
       {[
         ["Positionnement", "Studio créatif indépendant à la croisée de l’identité visuelle, du design web et du développement front-end. Une approche artistique et éditoriale soutenue par la rigueur technique.", "Création de sites internet, identité visuelle et communication digitale."],
         ["Vision", "Un paysage visuel et numérique où les entreprises indépendantes peuvent exprimer leur singularité à travers un design réfléchi, distinctif et cohérent.", ""],
