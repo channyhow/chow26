@@ -201,6 +201,11 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook #strategy .bookPersonalityRow h4{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,1.5vw,24px);align-items:baseline;font-size:clamp(16px,1.65vw,26px);line-height:1.2}
 .editorialBook .bookPersonalityRow h4 span:nth-child(2){opacity:.45}
 .editorialBook .bookPersonalityRow h4 span{min-width:0;overflow-wrap:anywhere}
+ .editorialBook .bookUsageGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,80px)}
+.editorialBook .bookUsageGrid h3{font-size:clamp(22px,2.5vw,36px);margin-bottom:20px}
+.editorialBook .bookUsageGrid ul{list-style:none;padding:0;margin:0}
+.editorialBook .bookUsageGrid li{border-top:1px solid var(--rule);padding:12px 0}
+@media(max-width:600px){.editorialBook .bookUsageGrid{grid-template-columns:minmax(0,1fr)}}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -293,7 +298,10 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       <p>Papeterie mate et tactile. Le papier, les couleurs imprimées et les finitions restent soumis à validation sur épreuve.</p>
     </section>)}
     {chapter === 8 && (<section id="rhythm"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>08</span><span>Système graphique</span></h2><div className="brandGuide__rhythm">{[8,16,32,64,96,128].map((n,i) => <div key={n}><span>{n}px</span><i data-space={i}/></div>)}</div><p>Grille : 4 colonnes sur mobile, 8 sur tablette, 12 sur ordinateur. Gouttières : 16 à 64 px. Animation : décalage 60 ms, survol 180 ms, interface 360 ms, apparition 640 ms.</p></section>)}
-    {chapter === 9 && (<section id="rules"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Privilégier les grandes typographies, les filets fins, les images à angles droits, la lumière naturelle et le grain subtil. Éviter les flèches décoratives, les polices supplémentaires, les dégradés et les conteneurs superflus. Les logotypes vectoriels existent en orange, charbon, ivoire, noir et blanc.</p><address className="bookContact"><img className="bookContactLogo" src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW STUDIO" /><span>Channy How</span><a href="mailto:channy@chow-studio.com">channy@chow-studio.com</a><a href="https://chow-studio.com">chow-studio.com</a><a href="https://www.instagram.com/hellochowstudio/">@hellochowstudio</a></address></section>)}
+    {chapter === 9 && (<section id="rules"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Des repères pour préserver la cohérence de l’identité sans limiter son expression.</p><div className="bookUsageGrid">{[
+["À privilégier",["Les associations orange et charbon","Les proportions originales des logotypes","Un espace de respiration autour du symbole","Une hiérarchie typographique claire","Les compositions asymétriques","Les images à angles droits","Les textures naturelles et le grain subtil"]],
+["À éviter",["Les couleurs hors palette pour les logos","La déformation des logotypes","Les fonds nuisant à la lisibilité","Les polices supplémentaires","La surcharge graphique","Les ombres et effets décoratifs superflus","Les textures excessives"]]
+].map(([heading,entries]) => <div key={heading as string}><h3>{heading}</h3><ul>{(entries as string[]).map(entry => <li key={entry}>{entry}</li>)}</ul></div>)}</div><p>Les proportions, la palette, la typographie et la lisibilité sont des règles de cohérence. L’asymétrie, le grain et les choix de composition restent des préférences créatives.</p><address className="bookContact"><img className="bookContactLogo" src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW STUDIO" /><span>Channy How</span><a href="mailto:channy@chow-studio.com">channy@chow-studio.com</a><a href="https://chow-studio.com">chow-studio.com</a><a href="https://www.instagram.com/hellochowstudio/">@hellochowstudio</a></address></section>)}
 
     </div>
     <nav className="bookBar" aria-label="Navigation de la charte">
