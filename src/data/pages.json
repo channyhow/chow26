@@ -33,9 +33,6 @@
               },
               {
                 "ref": "home-opencall-preview"
-              },
-              {
-                "ref": "home-branding-preview"
               }
             ],
             "parallax": true
