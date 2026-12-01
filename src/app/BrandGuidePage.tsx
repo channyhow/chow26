@@ -191,6 +191,12 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .bookContact a{color:inherit;text-decoration:none}
 .editorialBook .bookContact a:hover{text-decoration:underline}
 @media(max-width:767px){.editorialBook #applications > p{grid-column:1/-1}.editorialBook #rules .bookContact{overflow-wrap:anywhere}}
+/* Oswald for editorial headings, labels and interface; Plex for descriptive copy. */
+.editorialBook h3,.editorialBook h4,.editorialBook .typeDetails h3{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase}
+.editorialBook .bookStrategy h3,.editorialBook .brandGuide__strategyGrid h4{font-family:Oswald,sans-serif;font-weight:500;font-size:20px;text-transform:uppercase}
+.editorialBook #strategy > h3{font-size:24px;text-transform:uppercase}
+.editorialBook figcaption,.editorialBook .bookControls label,.editorialBook .bookControls select,.editorialBook .bookBar,.editorialBook .brandGuide__samples small,.editorialBook .brandGuide__swatch span,.editorialBook .brandGuide__swatch small,.editorialBook .brandGuide__strategyGrid small,.editorialBook .typeWeights small,.editorialBook .brandGuide__rhythm span{font-family:Oswald,sans-serif}
+.editorialBook .bookControls input:not([type="range"]):not([type="checkbox"]){font-family:"IBM Plex Sans",sans-serif}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
