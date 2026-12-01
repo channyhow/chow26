@@ -169,6 +169,20 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook #applications > h3{grid-column:1/-1}
 }
 @media(max-width:600px){.editorialBook .brandGuide__samples > div{grid-template-columns:1fr;gap:6px}.editorialBook .brandGuide__swatch{grid-template-columns:1fr auto}.editorialBook .brandGuide__swatch small{grid-column:1/-1}}
+
+/* Keep intrinsic specimen sizes inside the editorial grid. */
+.editorialBook,.editorialBook .bookViewport,.editorialBook section{min-width:0;max-width:100%}
+.editorialBook section > *{min-width:0;max-width:100%}
+.editorialBook #typography .brandGuide__families{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+.editorialBook #typography .typeSpread{grid-template-columns:minmax(0,1fr);width:100%;min-width:0;max-width:100%}
+.editorialBook #typography .typeGlyph{width:100%;min-width:0;max-width:100%;height:auto;min-height:0;aspect-ratio:4/3;font-size:clamp(88px,15vw,240px)}
+.editorialBook #typography .typeDetails{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.editorialBook #typography .typeWeights > div{grid-template-columns:50px minmax(0,1fr)}
+.editorialBook #typography .bookControls label{min-width:0;max-width:100%}
+.editorialBook #typography .bookControls input,.editorialBook #typography .bookControls select{min-width:0;max-width:100%}
+@media(min-width:768px){
+.editorialBook #typography .typeSpread{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
