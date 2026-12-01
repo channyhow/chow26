@@ -23,10 +23,26 @@ export function BrandGuidePage() {
     <section id="direction"><h2>01 / Direction</h2><p>Editorial, assertive, contemporary and warm. Scale, typography and composition are the signature. Use asymmetry, generous negative space and tactile imagery; preserve each client's own identity.</p></section>
     <section id="logotypes"><h2>02 / Logotypes &amp; Brandmarks</h2>
       {[
-        ["Logotypes", [["Logo_Horizontal", "Horizontal logotype"], ["Logo_Stacked", "Stacked logotype"]]],
-        ["Geometric brandmarks", [["Brandmark_Horizontal", "Horizontal brandmark"], ["Brandmark_Vertical", "Vertical brandmark"]]],
-        ["Textured brandmark", [["Brandmark_Horizontal_Textured", "Horizontal textured brandmark"]]]
-      ].map(([heading, marks]) => <div key={String(heading)}><h3>{String(heading)}</h3><div className="brandGuide__marks">{(marks as string[][]).map(([asset, label]) => <figure key={asset}><div className="brandGuide__markSurface"><img src={`/assets/photos/brand/CHOWSTUDIO_${asset}_Ivory.svg`} alt={`CHOW Studio ${label}`} /></div><figcaption>{label} / Ivory on charcoal</figcaption></figure>)}</div></div>)}
+        { heading: "Logotypes", marks: [
+          { asset: "Logo_Horizontal", label: "Horizontal logotype" },
+          { asset: "Logo_Stacked", label: "Stacked logotype" }
+        ] },
+        { heading: "Brandmarks", marks: [
+          { asset: "Brandmark_Horizontal", label: "Horizontal geometric brandmark" },
+          { asset: "Brandmark_Vertical", label: "Vertical geometric brandmark" },
+          { asset: "Brandmark_Horizontal_Textured", label: "Horizontal textured brandmark" }
+        ] }
+      ].map(({ heading, marks }) => <div key={heading} style={{ marginBlock: "32px 48px" }}>
+        <h3 style={{ marginBottom: "24px" }}>{heading}</h3>
+        <div className="brandGuide__marks" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "24px" }}>
+          {marks.map(({ asset, label }) => <figure key={asset} style={{ margin: 0, minWidth: 0 }}>
+            <div className="brandGuide__markSurface" style={{ aspectRatio: "16 / 9", height: "auto", minHeight: 0, padding: "24px", boxSizing: "border-box", display: "grid", placeItems: "center" }}>
+              <img style={{ width: "38%", maxWidth: "180px", height: "auto", maxHeight: "100px", objectFit: "contain" }} src={`/assets/photos/brand/CHOWSTUDIO_${asset}_Ivory.svg`} alt={`CHOW Studio ${label}`} />
+            </div>
+            <figcaption style={{ marginTop: "12px" }}>{label} / Ivory on charcoal</figcaption>
+          </figure>)}
+        </div>
+      </div>)}
       <p>The brandmark derives from the custom H/T ligature in the stacked wordmark. Preserve its proportions. Use geometric marks for functional digital applications and textured marks for expressive compositions.</p></section>
     <section id="palette"><h2>03 / Palette</h2><h3>Primary palette</h3><div className="brandGuide__palette brandGuide__palette--primary">{[2,0,6].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>Burnt orange, charcoal and warm ivory define the studio identity across stationery, social media and communication.</p><h3>Secondary palette</h3><div className="brandGuide__palette brandGuide__palette--secondary">{[1,3,4,5].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>Chalk is the primary digital background, sand supports editorial surfaces, stone is for secondary information and mist for borders and separators.</p></section>
     <section id="typography"><h2>04 / Typography</h2><div className="brandGuide__families"><div><h3>OSWALD</h3><p>400 / 500 / 600 / 700</p></div><div><p className="brandGuide__plex">IBM Plex Sans</p><p>400 / 500 / 600 / 700</p></div></div><div className="brandGuide__samples">{sizes.map(([label,role,size]) => <div key={role}><small>{label} / {size}</small><p data-type={role}>{role === "body" || role === "caption" ? "Une identité claire et cohérente." : "CHOW STUDIO"}</p></div>)}</div><p>Headings: 115% leading, −10 Adobe tracking. Navigation: 120%, +15. Actions: 115%, +15. Body: 150%, normal tracking. Caption: 140%. Header wordmark and navigation share Oswald 500.</p></section>
