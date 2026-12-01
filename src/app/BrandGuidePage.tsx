@@ -18,8 +18,8 @@ function Swatch({ name, index }: { name: string; index: number }) {
   </button>;
 }
 export function BrandGuidePage() {
-  const chapters = ["cover","strategy","direction","logotypes","palette","typography","imagery","applications","rhythm","rules"];
-  const labels = ["Couverture","Identité et intentions","Direction artistique","Logotypes","Couleurs","Typographies","Photographie","Applications","Système graphique","Règles"];
+  const chapters = ["cover","strategy","direction","logotypes","palette","typography","imagery","applications","rhythm","rules","contact"];
+  const labels = ["Couverture","Identité et intentions","Direction artistique","Logotypes","Couleurs","Typographies","Photographie","Applications","Système graphique","Règles","Contact"];
   const [chapter,setChapter] = useState(0);
   useLayoutEffect(() => {
     window.scrollTo({top:0,left:0,behavior:"instant"});
@@ -206,6 +206,33 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .bookUsageGrid ul{list-style:none;padding:0;margin:0}
 .editorialBook .bookUsageGrid li{border-top:1px solid var(--rule);padding:12px 0}
 @media(max-width:600px){.editorialBook .bookUsageGrid{grid-template-columns:minmax(0,1fr)}}
+
+.editorialBook .bookRuleExamples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.editorialBook .bookRuleExample h3{font-size:24px;margin-bottom:12px;border-top:1px solid var(--rule);padding-top:12px}
+.editorialBook .bookRulePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.editorialBook .bookRuleVisual{aspect-ratio:4/3;background:#222224;color:#EFE8D7;display:grid;place-items:center;overflow:hidden;padding:16px;min-width:0}
+.editorialBook .bookRuleVisual img{width:45%;height:auto;max-height:80%;object-fit:contain}
+.editorialBook .bookRuleVisual[data-kind="color"][data-wrong="true"] img{filter:hue-rotate(135deg)}
+.editorialBook .bookRuleVisual[data-kind="shape"][data-wrong="true"] img{transform:scaleX(1.7) scaleY(.65)}
+.editorialBook .bookRuleVisual[data-kind="space"][data-wrong="true"]{padding:0;place-items:start}
+.editorialBook .bookRuleVisual[data-kind="space"][data-wrong="true"] img{width:75%}
+.editorialBook .bookRuleVisual[data-kind="contrast"][data-wrong="true"]{background:#D2573B}
+.editorialBook .bookRuleType{display:grid;gap:8px}
+.editorialBook .bookRuleType strong{font:500 clamp(18px,2.4vw,36px)/1.1 Oswald,sans-serif;text-transform:uppercase}
+.editorialBook .bookRuleType span{font-size:12px}
+.editorialBook [data-kind="type"][data-wrong="true"] strong{font-family:Georgia,serif;text-transform:none}
+.editorialBook [data-kind="type"][data-wrong="true"] span{font-family:cursive}
+.editorialBook .bookRuleLayout{display:grid;place-items:center;width:100%;gap:4px}
+.editorialBook [data-kind="layout"][data-wrong="true"] .bookRuleLayout{grid-template-columns:1fr 1fr;gap:0}
+.editorialBook [data-kind="layout"][data-wrong="true"] img{width:90%}
+.editorialBook [data-kind="layout"][data-wrong="true"] span{font:500 14px Oswald,sans-serif}
+.editorialBook .bookRulePair figcaption{display:grid;gap:4px;padding-top:10px}
+.editorialBook .bookRulePair figcaption strong{font:500 16px Oswald,sans-serif;text-transform:uppercase}
+.editorialBook .bookRulePair figcaption span{font-family:"IBM Plex Sans",sans-serif}
+.editorialBook .bookClosing{display:flex;flex-direction:column}
+.editorialBook .bookClosingStatement{font:500 clamp(48px,10vw,160px)/1 Oswald,sans-serif;text-transform:uppercase;max-width:12ch;color:#D2573B}
+.editorialBook .bookClosing .bookContact{margin-top:auto;align-self:flex-end;text-align:right;font-style:normal;display:flex;flex-direction:column;gap:4px;padding-top:48px;overflow-wrap:anywhere}
+@media(max-width:767px){.editorialBook .bookRuleExamples{grid-template-columns:minmax(0,1fr)}}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -298,17 +325,24 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       <p>Papeterie mate et tactile. Le papier, les couleurs imprimées et les finitions restent soumis à validation sur épreuve.</p>
     </section>)}
     {chapter === 8 && (<section id="rhythm"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>08</span><span>Système graphique</span></h2><div className="brandGuide__rhythm">{[8,16,32,64,96,128].map((n,i) => <div key={n}><span>{n}px</span><i data-space={i}/></div>)}</div><p>Grille : 4 colonnes sur mobile, 8 sur tablette, 12 sur ordinateur. Gouttières : 16 à 64 px. Animation : décalage 60 ms, survol 180 ms, interface 360 ms, apparition 640 ms.</p></section>)}
-    {chapter === 9 && (<section id="rules"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Des repères pour préserver la cohérence de l’identité sans limiter son expression.</p><div className="bookUsageGrid">{[
-["À privilégier",["Les associations orange et charbon","Les proportions originales des logotypes","Un espace de respiration autour du symbole","Une hiérarchie typographique claire","Les compositions asymétriques","Les images à angles droits","Les textures naturelles et le grain subtil"]],
-["À éviter",["Les couleurs hors palette pour les logos","La déformation des logotypes","Les fonds nuisant à la lisibilité","Les polices supplémentaires","La surcharge graphique","Les ombres et effets décoratifs superflus","Les textures excessives"]]
-].map(([heading,entries]) => <div key={heading as string}><h3>{heading}</h3><ul>{(entries as string[]).map(entry => <li key={entry}>{entry}</li>)}</ul></div>)}</div><p>Les proportions, la palette, la typographie et la lisibilité sont des règles de cohérence. L’asymétrie, le grain et les choix de composition restent des préférences créatives.</p><address className="bookContact"><img className="bookContactLogo" src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW STUDIO" /><span>Channy How</span><a href="mailto:channy@chow-studio.com">channy@chow-studio.com</a><a href="https://chow-studio.com">chow-studio.com</a><a href="https://www.instagram.com/hellochowstudio/">@hellochowstudio</a></address></section>)}
+    {chapter === 9 && (<section id="rules"><h2><span>09</span><span>Règles d’utilisation</span></h2><p>Des repères pour préserver la cohérence de l’identité sans limiter son expression.</p>
+      <div className="bookRuleExamples">{[
+        ["Couleurs", "Les associations orange et charbon", "Les couleurs hors palette pour les logos", "color"],
+        ["Proportions", "Les proportions originales", "La déformation des logotypes", "shape"],
+        ["Respiration", "Un espace libre autour du symbole", "Un symbole trop proche des bords", "space"],
+        ["Lisibilité", "Un contraste suffisant", "Un fond nuisant à la lisibilité", "contrast"],
+        ["Typographie", "Une hiérarchie claire", "Les polices supplémentaires", "type"],
+        ["Composition", "Une composition aérée", "La surcharge graphique", "layout"]
+      ].map(([title,good,bad,kind])=><div className="bookRuleExample" key={kind}><h3>{title}</h3><div className="bookRulePair">{[false,true].map(wrong=><figure key={String(wrong)}><div className="bookRuleVisual" data-kind={kind} data-wrong={wrong}>{kind==="type"?<div className="bookRuleType"><strong>Structure et instinct.</strong><span>Identité visuelle · Design web</span></div>:kind==="layout"?<div className="bookRuleLayout"><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="" />{wrong&&<><img src="/assets/photos/brand/CHOWSTUDIO_Brandmark_Horizontal_Orange.svg" alt=""/><span>CHOW STUDIO</span><span>IDENTITÉ VISUELLE</span></>}</div>:<img src="/assets/photos/brand/CHOWSTUDIO_Brandmark_Horizontal_Orange.svg" alt="" />}</div><figcaption><strong>{wrong?"À éviter":"À privilégier"}</strong><span>{wrong?bad:good}</span></figcaption></figure>)}</div></div>)}</div>
+      <p>Privilégier les images à angles droits, les textures naturelles et le grain subtil. Éviter les ombres et effets décoratifs superflus ainsi que les textures excessives.</p><p>Les proportions, la palette, la typographie et la lisibilité sont des règles de cohérence. L’asymétrie, le grain et les choix de composition restent des préférences créatives.</p></section>)}
+    {chapter === 10 && (<section id="contact" className="bookClosing"><h2><span>10</span><span>Contact</span></h2><div className="bookClosingStatement">Structure et instinct.</div><address className="bookContact"><img className="bookContactLogo" src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW STUDIO" /><span>Channy How</span><a href="mailto:channy@chow-studio.com">channy@chow-studio.com</a><a href="https://chow-studio.com">chow-studio.com</a><a href="https://www.instagram.com/hellochowstudio/">@hellochowstudio</a></address></section>)}
 
     </div>
     <nav className="bookBar" aria-label="Navigation de la charte">
       <a href="/" aria-label="Quitter la charte">×</a>
       <button type="button" disabled={chapter===0} onClick={()=>goTo(chapter-1)} aria-label="Chapitre précédent">←</button>
       <select aria-label="Choisir un chapitre" value={chapter} onChange={e=>goTo(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{String(i).padStart(2,"0")} · {label}</option>)}</select>
-      <span aria-live="polite">{String(chapter).padStart(2,"0")} / 09</span>
+      <span aria-live="polite">{String(chapter).padStart(2,"0")} / {String(chapters.length-1).padStart(2,"0")}</span>
       <button type="button" disabled={chapter===chapters.length-1} onClick={()=>goTo(chapter+1)} aria-label="Chapitre suivant">→</button>
     </nav>
   </article>;
