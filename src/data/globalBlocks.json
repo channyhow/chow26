@@ -613,13 +613,10 @@
     "className": "linkPage__campaign",
     "content": {
       "header": {
-        "title": "Appel à projets clôturé",
-        "subtitle": [
-          "La sélection des projets est en cours."
-        ],
+        "title": "Dans les coulisses du studio.",
         "text": [
           [
-            "Merci pour vos propositions ! Je prends le temps de découvrir les projets reçus. Les personnes sélectionnées seront contactées directement."
+            "Pour les curieux, un aperçu de l’univers graphique de CHOW Studio, de ses intentions et de son processus créatif. Une identité qui continue d’évoluer."
           ]
         ],
         "links": [
