@@ -48,7 +48,7 @@
 
 .linkPage__campaign .textBlock__subtitle p {
   @include type-ui-compact;
-  color: $color-special;
+  color: inherit;
 }
 
 .linkPage__campaign .textBlock__content {
@@ -74,7 +74,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: $color-primary;
+  color: var(--theme-primary);
   box-shadow: none;
 
   @include hover {
@@ -91,13 +91,13 @@
   margin-bottom: $margin-content;
   padding-top: 0;
   padding-bottom: $padding-group;
-  border-bottom: 1px solid $color-special;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   background: transparent;
-  color: $color-primary;
+  color: var(--theme-primary);
   font-weight: $font-weight-semibold;
 
   .actions__arrow {
-    color: $color-primary;
+    color: var(--theme-primary);
   }
 
   @include hover {
