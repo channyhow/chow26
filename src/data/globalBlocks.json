@@ -706,16 +706,17 @@
     "className": "home-preview home-preview--opencall",
     "content": {
       "header": {
-        "eyebrow": "CHOW Studio | Identité 2026",
-        "title": "Structure et instinct.",
+        "eyebrow": "La charte graphique est en ligne!",
+        "title": "Dans les coulisses du studio.",
         "text": [
-          "Une identité à la croisée de la rigueur graphique et de l’expression organique."
+          "Pour les curieux, un aperçu de l’univers graphique de CHOW Studio, de ses intentions et de son processus créatif. Une identité qui continue d’évoluer."
         ],
         "links": [
           {
-            "label": "Découvrir notre identité visuelle",
+            "label": "Explorer la charte graphique",
             "href": "/branding",
-            "intent": "navigate"
+            "intent": "navigate",
+            "variant": "cta"
           }
         ]
       },
