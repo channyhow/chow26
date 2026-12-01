@@ -889,3 +889,16 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
   max-width: none;
   @include desktop-up { font-size: $type-heading-lg; }
 }
+
+// Brandbook editorial: a square artwork, offset against the announcement.
+#home-opencall-preview .homeOpenCall__media {
+  --media-ratio: 1;
+  .media__frame { aspect-ratio: 1; }
+}
+#home-opencall-preview .homeOpenCall__statement { margin-bottom: 0; }
+#home-opencall-preview .homeOpenCall__details { align-content: start; }
+@include desktop-up {
+  #home-opencall-preview .homeOpenCall__statement { grid-column: 1 / span 6; grid-row: 1; align-self: end; }
+  #home-opencall-preview .homeOpenCall__media { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: center; }
+  #home-opencall-preview .homeOpenCall__details { grid-column: 2 / span 4; grid-row: 2; align-self: start; }
+}
