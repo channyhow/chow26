@@ -528,6 +528,11 @@
             "intent": "navigate"
           },
           {
+            "label": "Charte graphique",
+            "href": "/branding",
+            "intent": "navigate"
+          },
+          {
             "label": "Contact",
             "href": "/contact",
             "intent": "contact",
@@ -622,7 +627,12 @@
           "studio-service-identity",
           "studio-service-website",
           "mdk-case-study",
-          "linkpage-founder"
+          "linkpage-founder",
+          {
+            "label": "Charte graphique",
+            "href": "/branding",
+            "intent": "navigate"
+          }
         ]
       }
     }
@@ -706,6 +716,30 @@
         ]
       },
       "media": "appel-projets"
+    }
+  },
+  "home-branding-preview": {
+    "id": "home-branding-preview",
+    "type": "Section",
+    "layout": "split",
+    "splitVariant": "media-lead",
+    "className": "home-preview",
+    "content": {
+      "header": {
+        "eyebrow": "CHOW Studio | Identité 2026",
+        "title": "Structure et instinct.",
+        "text": [
+          "Une identité à la croisée de la rigueur graphique et de l’expression organique."
+        ],
+        "links": [
+          {
+            "label": "Découvrir notre identité visuelle",
+            "href": "/branding",
+            "intent": "navigate"
+          }
+        ]
+      },
+      "media": "chow-brand-preview"
     }
   }
 }
