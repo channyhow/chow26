@@ -77,7 +77,7 @@ export function BrandGuidePage() {
       .brandGuide.bookFullscreen .bookViewport { scroll-behavior:smooth; }
       .brandGuide.bookFullscreen .bookViewport > section > h2 { font-size:clamp(26px,3vw,42px); margin-bottom:24px; }
       .brandGuide.bookFullscreen .bookStatement { font-size:clamp(44px,6vw,84px); margin-block:24px; }
-      .brandGuide.bookFullscreen #direction { display:grid !important; gap:16px; }
+      .brandGuide.bookFullscreen[data-chapter="direction"] #direction { display:grid !important; gap:16px; }
       .brandGuide.bookFullscreen #direction p { margin:0; max-width:65ch; }
       .brandGuide.bookFullscreen .brandGuide__markSurface { aspect-ratio: 2.5 / 1 !important; padding:16px !important; }
       .brandGuide.bookFullscreen .brandGuide__markSurface img { max-height:110px !important; max-width:240px !important; }
@@ -154,6 +154,10 @@ export function BrandGuidePage() {
       .brandGuide.bookFullscreen #direction .bookDirectionTerritories { grid-column:1/-1; margin-top:24px; }
       .brandGuide.bookFullscreen #direction .bookDirectionTerritories h3 { margin:0 0 12px; }
       .brandGuide.bookFullscreen #direction > h2 { margin-bottom:12px; }
+    `}</style>
+    <style>{`
+      .brandGuide.bookFullscreen .bookViewport > section:not([id="${chapters[chapter]}"]) { display:none !important; }
+      .brandGuide.bookFullscreen:not([data-chapter="cover"]) .bookViewport > header { display:none !important; }
     `}</style>
     <SmoothScroll key={chapter} />
     <div className="bookViewport">
