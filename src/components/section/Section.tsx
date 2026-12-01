@@ -20,10 +20,10 @@ import { Split } from "@/components/layout/Split";
 import { HomeOpeningScene } from "@/components/section/HomeOpeningScene";
 import { HomeDigitalRotation } from "@/components/section/HomeDigitalRotation";
 import { StudioIntroMedia } from "@/components/section/StudioIntroMedia";
-import { LinkProjectRotation } from "@/components/section/LinkProjectRotation";
+
 import { useMobileMediaRotation } from "@/hooks/useMobileMediaRotation";
 import { forms } from "@/data";
-import { getActionHref } from "@/data/actionRegistry";
+import { getActionHref, resolveActions } from "@/data/actionRegistry";
 import { resolveCollection } from "@/data/resolve";
 import { resolveMedia, resolveMediaList } from "@/data/resolveMedia";
 import { resolveSplitComposition } from "@/data/splitCompositions";
@@ -323,7 +323,7 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
     body = <>{motionLayer(header ? <TextBlock content={header} className="section__header" motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media ? <Media media={media} className="section__media" /> : null, "reverse"))}</>;
   } else {
     const content = <>{media ? <Media media={media} className="section__media" /> : null}{form ? <Form schema={form} /> : null}{cardsCollection}</>;
-    body = <>{motionLayer(header ? <TextBlock content={header} className="section__header" copyVariant={isProjectStoryText ? "story-lead" : "default"} betweenGroups={block.id === "linkpage-navigation" ? <LinkProjectRotation /> : undefined} motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media || form || cardsCollection ? content : null, "reverse"))}</>;
+    body = <>{motionLayer(header ? <TextBlock content={block.id === "linkpage-navigation" ? {...header, links: resolveActions(header.links).map(action => ({...action, variant: "arrow" as const, priority: "secondary" as const}))} : header} className="section__header" copyVariant={isProjectStoryText ? "story-lead" : "default"} betweenGroups={block.id === "linkpage-navigation" ? <a href="/branding" aria-label="Explorer la charte graphique" style={{display:"grid",placeItems:"center",background:"#222224",aspectRatio:"16 / 9",width:"100%",padding:"12%",boxSizing:"border-box"}}><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW Studio" style={{display:"block",width:"55%",maxHeight:"100%",objectFit:"contain"}} /></a> : undefined} motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media || form || cardsCollection ? content : null, "reverse"))}</>;
   }
 
   const mediaOverlayScene = shouldTrackScroll && !isHomeOpening && layout === "media-overlay" ? <ScrollScene preset={scenePreset} intensity={sceneIntensity} range={sceneRange} className="section__scrollScene" decorative={false} progress={scrollProgress}><div className="section__inner">{body}</div></ScrollScene> : null;
