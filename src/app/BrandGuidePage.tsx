@@ -51,8 +51,8 @@ export function BrandGuidePage() {
 .editorialBook section {padding:clamp(32px,5vw,80px) var(--gutter) 110px;min-height:100dvh;max-width:none;margin:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:24px}
 .editorialBook section > h2 {display:flex;gap:12px;font-size:18px;font-weight:500;align-items:baseline}
 .editorialBook section > p {max-width:70ch}
-.editorialBook .bookCover {min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px 24px 100px}
-.editorialBook .bookCover h1 {width:min(76vw,960px);margin:0}
+.editorialBook .bookCover {background:#222224;color:#EFE8D7;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px 24px 100px}
+.editorialBook .bookCover h1 {width:min(64vw,420px);margin:0}
 .editorialBook .bookCover img {width:100%;display:block}
 .editorialBook .bookStrategy,.editorialBook .brandGuide__strategyGrid {display:grid;gap:0}
 .editorialBook .bookStrategy > div,.editorialBook .brandGuide__strategyGrid > div {display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);gap:12px 20px;border-top:1px solid #efe8d766;padding:20px 0!important;min-width:0}
@@ -187,7 +187,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
 
-      <h1><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Horizontal_Ivory.svg" alt="CHOW STUDIO" /></h1>
+      <h1><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW STUDIO" /></h1>
       <p>Identité visuelle · Design web</p>
 
     </header>)}
