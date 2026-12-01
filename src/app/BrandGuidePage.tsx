@@ -115,7 +115,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .brandGuide__imageryGrid figure:first-child {grid-column:span 7}
 .editorialBook .brandGuide__imageryGrid figure:nth-child(2) {grid-column:span 5}
 .editorialBook #applications figure {grid-column:1/9}
-.editorialBook #applications > p {grid-column:9/-1;align-self:end}
+.editorialBook #applications > p {grid-column:9/-1;align-self:start;margin:0}
 .editorialBook .brandGuide__palette--primary {grid-template-columns:repeat(3,minmax(0,1fr))}
 .editorialBook .brandGuide__palette--secondary {grid-template-columns:repeat(4,minmax(0,1fr))}
 .editorialBook .brandGuide__families {grid-template-columns:1fr 1fr}
@@ -183,6 +183,13 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 @media(min-width:768px){
 .editorialBook #typography .typeSpread{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.editorialBook #rules{display:flex;flex-direction:column;box-sizing:border-box}
+.editorialBook #rules .bookContact{margin-top:auto;align-self:flex-end;text-align:right;font-style:normal;display:flex;flex-direction:column;gap:4px;padding-top:48px;font-size:14px}
+.editorialBook .bookContact strong{font:500 24px/1.2 Oswald,sans-serif;margin-bottom:8px}
+.editorialBook .bookContact a{color:inherit;text-decoration:none}
+.editorialBook .bookContact a:hover{text-decoration:underline}
+@media(max-width:767px){.editorialBook #applications > p{grid-column:1/-1}.editorialBook #rules .bookContact{overflow-wrap:anywhere}}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -275,7 +282,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       <p>Papeterie mate et tactile. Le papier, les couleurs imprimées et les finitions restent soumis à validation sur épreuve.</p>
     </section>)}
     {chapter === 8 && (<section id="rhythm"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>08</span><span>Système graphique</span></h2><div className="brandGuide__rhythm">{[8,16,32,64,96,128].map((n,i) => <div key={n}><span>{n}px</span><i data-space={i}/></div>)}</div><p>Grille : 4 colonnes sur mobile, 8 sur tablette, 12 sur ordinateur. Gouttières : 16 à 64 px. Animation : décalage 60 ms, survol 180 ms, interface 360 ms, apparition 640 ms.</p></section>)}
-    {chapter === 9 && (<section id="rules"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Privilégier les grandes typographies, les filets fins, les images à angles droits, la lumière naturelle et le grain subtil. Éviter les flèches décoratives, les polices supplémentaires, les dégradés et les conteneurs superflus. Les logotypes vectoriels existent en orange, charbon, ivoire, noir et blanc.</p></section>)}
+    {chapter === 9 && (<section id="rules"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Privilégier les grandes typographies, les filets fins, les images à angles droits, la lumière naturelle et le grain subtil. Éviter les flèches décoratives, les polices supplémentaires, les dégradés et les conteneurs superflus. Les logotypes vectoriels existent en orange, charbon, ivoire, noir et blanc.</p><address className="bookContact"><strong>CHOW STUDIO</strong><span>Channy How</span><a href="mailto:channy@chow-studio.com">channy@chow-studio.com</a><a href="https://chow-studio.com">chow-studio.com</a><a href="https://www.instagram.com/hellochowstudio/">@hellochowstudio</a></address></section>)}
 
     </div>
     <nav className="bookBar" aria-label="Navigation de la charte">
