@@ -195,7 +195,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
 
       <h1><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW STUDIO" /></h1>
-      <p style={{ fontFamily: "Oswald, sans-serif", color: "#D85234" }}>Identité visuelle · Design web</p>
+      <p style={{ fontFamily: "Oswald, sans-serif", color: "#D2573B" }}>Identité visuelle · Design web</p>
 
     </header>)}
 
