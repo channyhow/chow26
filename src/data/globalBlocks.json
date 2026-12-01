@@ -706,26 +706,6 @@
     "className": "home-preview home-preview--opencall",
     "content": {
       "header": {
-        "eyebrow": "Appel à projets | clôturé",
-        "title": "3 projets d’identité visuelle. La sélection est en cours.",
-        "text": [
-          "Merci pour vos propositions. Les participations sont closes et je prends le temps d’étudier les projets reçus."
-        ],
-        "links": [
-          "home-opencall-contact"
-        ]
-      },
-      "media": "appel-projets"
-    }
-  },
-  "home-branding-preview": {
-    "id": "home-branding-preview",
-    "type": "Section",
-    "layout": "split",
-    "splitVariant": "media-lead",
-    "className": "home-preview",
-    "content": {
-      "header": {
         "eyebrow": "CHOW Studio | Identité 2026",
         "title": "Structure et instinct.",
         "text": [
