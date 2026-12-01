@@ -121,6 +121,54 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .brandGuide__families {grid-template-columns:1fr 1fr}
 }
 @media(max-width:480px){.editorialBook .bookBar span{display:none}.editorialBook .bookStrategy > div,.editorialBook .brandGuide__strategyGrid > div{grid-template-columns:1fr}.editorialBook .bookStrategy > div > p,.editorialBook .brandGuide__strategyGrid > div > p{grid-column:1}}
+
+.editorialBook {--rule:color-mix(in srgb,currentColor 30%,transparent);--gutter:clamp(20px,3vw,64px)}
+.editorialBook[data-chapter="strategy"],.editorialBook[data-chapter="palette"],.editorialBook[data-chapter="rules"]{--paper:#EFE8D7;--ink:#222224}
+.editorialBook section {padding-top:clamp(24px,3vw,56px);gap:clamp(20px,3vw,40px);max-width:1800px;margin-inline:auto}
+.editorialBook section > h2 {grid-column:1/-1!important;grid-row:auto!important;border-block:1px solid var(--rule);padding:12px 0;font:500 clamp(30px,5vw,76px)/1.1 Oswald,sans-serif;text-transform:uppercase;gap:clamp(12px,2vw,32px)}
+.editorialBook section > h2 span:first-child{opacity:.5}
+.editorialBook section > h3 {font-weight:500;margin:0!important}
+.editorialBook #strategy > .bookStrategy,.editorialBook #imagery > p:first-of-type {grid-row:auto}
+.editorialBook .bookStrategy > div,.editorialBook .brandGuide__strategyGrid > div {border-color:var(--rule)!important}
+.editorialBook .brandGuide__palette {grid-template-columns:1fr;gap:0}
+.editorialBook .brandGuide__swatch {min-height:84px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:clamp(12px,2vw,28px)}
+.editorialBook .brandGuide__swatch strong{font:500 clamp(20px,3vw,42px)/1.1 Oswald,sans-serif}
+.editorialBook .brandGuide__swatch small{font-size:12px}
+.editorialBook .brandGuide__families {grid-template-columns:1fr;gap:32px}
+.editorialBook .typeSpread{display:grid;grid-template-columns:1fr;gap:24px;align-items:stretch}
+.editorialBook .typeGlyph{display:grid;place-items:center;min-height:220px;aspect-ratio:4/3;background:#D85234;color:#222224;font-size:clamp(100px,20vw,300px);line-height:1;font-weight:500}
+.editorialBook .typeSpread--secondary .typeGlyph{background:#EFE8D7}
+.editorialBook .typeDetails{display:flex;flex-direction:column;gap:16px;min-width:0}
+.editorialBook .typeDetails h3{font:500 24px/1.2 "IBM Plex Sans",sans-serif}
+.editorialBook .typeAlphabet{overflow-wrap:anywhere;letter-spacing:.04em}
+.editorialBook .typeWeights{margin-top:auto}
+.editorialBook .typeWeights > div{display:grid;grid-template-columns:50px 1fr;align-items:baseline;border-top:1px solid var(--rule);padding:8px 0}
+.editorialBook .typeWeights span{font-size:clamp(18px,2vw,28px)}
+.editorialBook .bookSpecimen h3{margin-bottom:16px}
+.editorialBook .bookSpecimen .bookControls{padding:16px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.editorialBook .bookSample{min-height:160px;padding:clamp(16px,3vw,48px)}
+.editorialBook input[type="range"],.editorialBook input[type="checkbox"]{accent-color:#D85234}
+.editorialBook .brandGuide__samples{gap:0}
+.editorialBook .brandGuide__samples > div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);align-items:baseline;gap:16px;border-top:1px solid var(--rule);padding:14px 0}
+.editorialBook .brandGuide__samples [data-type]{margin:0;font-weight:500}
+.editorialBook .brandGuide__samples [data-type="display-xl"]{font-size:clamp(64px,8vw,128px)}
+.editorialBook .brandGuide__samples [data-type="display-lg"]{font-size:clamp(52px,6vw,96px)}
+.editorialBook .brandGuide__samples [data-type="heading-xl"]{font-size:clamp(44px,5vw,72px)}
+.editorialBook .brandGuide__samples [data-type="heading-lg"]{font-size:clamp(32px,3.5vw,48px)}
+.editorialBook .brandGuide__samples [data-type="heading-md"]{font-size:clamp(24px,2.5vw,32px)}
+.editorialBook .brandGuide__samples [data-type="heading-sm"]{font-size:clamp(20px,2vw,24px)}
+.editorialBook .brandGuide__samples [data-type="nav"],.editorialBook .brandGuide__samples [data-type="action"]{font-size:20px;letter-spacing:.015em}
+.editorialBook .brandGuide__samples [data-type="body"]{font:400 clamp(18px,1.5vw,22px)/1.5 "IBM Plex Sans",sans-serif}
+.editorialBook .brandGuide__samples [data-type="caption"]{font:400 13px/1.4 "IBM Plex Sans",sans-serif}
+@media(min-width:768px){
+.editorialBook .typeSpread{grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+.editorialBook .typeSpread--secondary .typeGlyph{grid-column:2;grid-row:1}
+.editorialBook .typeSpread--secondary .typeDetails{grid-column:1;grid-row:1}
+.editorialBook #strategy > .bookStrategy{grid-column:7/-1}
+.editorialBook #imagery > p:first-of-type{grid-column:7/-1}
+.editorialBook #applications > h3{grid-column:1/-1}
+}
+@media(max-width:600px){.editorialBook .brandGuide__samples > div{grid-template-columns:1fr;gap:6px}.editorialBook .brandGuide__swatch{grid-template-columns:1fr auto}.editorialBook .brandGuide__swatch small{grid-column:1/-1}}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -187,10 +235,10 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       </div>)}
       <p>Le symbole découle de la ligature H/T du logotype empilé. Préserver ses proportions. Réserver les formes géométriques aux usages fonctionnels et les formes texturées aux compositions expressives.</p></section>)}
     {chapter === 4 && (<section id="palette"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>04</span><span>Palette</span></h2><h3 style={{ marginBottom: "24px" }}>Couleurs signature</h3><div className="brandGuide__palette brandGuide__palette--primary">{[2,0,6].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>L’orange brûlé, le charbon et l’ivoire définissent la signature du studio sur ses supports imprimés et numériques.</p><h3 style={{ marginTop: "32px", marginBottom: "24px" }}>Neutres fonctionnels</h3><div className="brandGuide__palette brandGuide__palette--secondary">{[1,3,4,5].map(index => <Swatch key={colors[index]} name={colors[index]} index={index} />)}</div><p>La craie sert de fond numérique, le sable de surface éditoriale, la pierre aux informations secondaires et la brume aux séparateurs.</p></section>)}
-    {chapter === 5 && (<section id="typography"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>05</span><span>Typographie</span></h2><div className="brandGuide__families"><div><h3>OSWALD</h3><p>400 / 500 / 600 / 700</p></div><div><p className="brandGuide__plex">IBM Plex Sans</p><p>400 / 500 / 600 / 700</p></div></div><div className="bookSpecimen">
-      <div className={"bookSample"+(guides?" bookSample--guides":"")} style={{fontFamily: family+", sans-serif",fontSize:`clamp(20px, 8vw, ${size}px)`,fontWeight:weight}}>{sample}</div>
+    {chapter === 5 && (<section id="typography"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>05</span><span>Typographie</span></h2><div className="brandGuide__families">{[["Oswald","Titres, navigation et compositions expressives.","primary"],["IBM Plex Sans","Texte courant, informations et légendes.","secondary"]].map(([font,description,kind])=><div className={"typeSpread typeSpread--"+kind} key={font}><div className="typeGlyph" style={{fontFamily:font+", sans-serif"}}>Aa</div><div className="typeDetails"><h3>{font}</h3><p>{description}</p><p className="typeAlphabet" style={{fontFamily:font+", sans-serif"}}>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789</p><div className="typeWeights">{[400,500,600,700].map(w=><div key={w}><small>{w}</small><span style={{fontFamily:font+", sans-serif",fontWeight:w}}>Structure et instinct.</span></div>)}</div></div></div>)}</div><div className="bookSpecimen"><h3>Tester les typographies</h3>
+      <div className={"bookSample"+(guides?" bookSample--guides":"")} style={{fontFamily: family+", sans-serif",fontSize:`${size}px`,fontWeight:weight}}>{sample}</div>
       <div className="bookControls"><label>Texte <input value={sample} onChange={e=>setSample(e.target.value)} maxLength={160}/></label><label>Police <select value={family} onChange={e=>setFamily(e.target.value)}><option>Oswald</option><option>IBM Plex Sans</option></select></label><label>Taille : {size} px <input type="range" min={20} max={96} value={size} onChange={e=>setSize(Number(e.target.value))}/></label><label>Graisse <select value={weight} onChange={e=>setWeight(Number(e.target.value))}>{[400,500,600,700].map(w=><option key={w}>{w}</option>)}</select></label><label><input type="checkbox" checked={guides} onChange={e=>setGuides(e.target.checked)}/> Afficher les repères</label></div>
-    </div><div className="brandGuide__samples">{sizes.map(([label,role,size]) => <div key={role}><small>{label} / {size}</small><p data-type={role}>{role === "body" || role === "caption" ? "Une identité claire et cohérente." : "CHOW STUDIO"}</p></div>)}</div><p>Titres : interligne 115 %, approche Adobe −10. Navigation : 120 %, +15. Actions : 115 %, +15. Texte courant : 150 %, approche normale. Légendes : 140 %. Navigation et logotype textuel : Oswald 500.</p></section>)}
+    </div><h3>Hiérarchie typographique</h3><div className="brandGuide__samples">{sizes.map(([label,role,size]) => <div key={role}><small>{label} / {size}</small><p data-type={role}>{role === "body" || role === "caption" ? "Une identité claire et cohérente." : "CHOW STUDIO"}</p></div>)}</div><p>Titres : interligne 115 %, approche Adobe −10. Navigation : 120 %, +15. Actions : 115 %, +15. Texte courant : 150 %, approche normale. Légendes : 140 %. Navigation et logotype textuel : Oswald 500.</p></section>)}
     {chapter === 6 && (<section id="imagery"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>06</span><span>Photographie et textures</span></h2>
       <p>La géométrie rencontre la matière. Le symbole reste constant tandis que les images évoluent. Deux traitements structurent le système : la photographie immersive avec un symbole uni, et la photographie contenue dans le symbole sur un fond de couleur.</p>
       
