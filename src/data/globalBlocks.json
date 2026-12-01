@@ -528,6 +528,11 @@
             "intent": "navigate"
           },
           {
+            "label": "Charte graphique",
+            "href": "/branding",
+            "intent": "navigate"
+          },
+          {
             "label": "Contact",
             "href": "/contact",
             "intent": "contact",
@@ -622,7 +627,12 @@
           "studio-service-identity",
           "studio-service-website",
           "mdk-case-study",
-          "linkpage-founder"
+          "linkpage-founder",
+          {
+            "label": "Charte graphique",
+            "href": "/branding",
+            "intent": "navigate"
+          }
         ]
       }
     }
@@ -696,16 +706,20 @@
     "className": "home-preview home-preview--opencall",
     "content": {
       "header": {
-        "eyebrow": "Appel à projets | clôturé",
-        "title": "3 projets d’identité visuelle. La sélection est en cours.",
+        "eyebrow": "CHOW Studio | Identité 2026",
+        "title": "Structure et instinct.",
         "text": [
-          "Merci pour vos propositions. Les participations sont closes et je prends le temps d’étudier les projets reçus."
+          "Une identité à la croisée de la rigueur graphique et de l’expression organique."
         ],
         "links": [
-          "home-opencall-contact"
+          {
+            "label": "Découvrir notre identité visuelle",
+            "href": "/branding",
+            "intent": "navigate"
+          }
         ]
       },
-      "media": "appel-projets"
+      "media": "chow-brand-preview"
     }
   }
 }
