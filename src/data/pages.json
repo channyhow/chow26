@@ -510,10 +510,10 @@
     "id": "link",
     "slug": "/link",
     "seo": {
-      "title": "Appel à projets clôturé | Chow Studio",
-      "description": "L’appel à projets d’identité visuelle de Chow Studio est clôturé. La sélection des trois projets est en cours.",
-      "image": "kuro-grey",
-      "imageAlt": "Appel à projets de Chow Studio pour des projets d’identité visuelle.",
+      "title": "Liens | CHOW Studio",
+      "description": "Découvrez les services, les projets et la charte graphique de CHOW Studio.",
+      "image": "chow-brand-preview",
+      "imageAlt": "Identité visuelle de CHOW Studio.",
       "robots": {
         "index": true,
         "follow": true
