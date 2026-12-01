@@ -616,20 +616,25 @@
         "title": "Dans les coulisses du studio.",
         "text": [
           [
-            "Pour les curieux, un aperçu de l’univers graphique de CHOW Studio, de ses intentions et de son processus créatif. Une identité qui continue d’évoluer."
+            "Pour les curieux, découvrez notre univers graphique et les intentions derrière notre identité visuelle."
           ]
         ],
         "links": [
-          "talk-project",
+          {
+            "label": "Parler de votre projet",
+            "href": "/contact",
+            "intent": "contact",
+            "variant": "arrow"
+          },
           "studio-service-identity",
           "studio-service-website",
-          "mdk-case-study",
-          "linkpage-founder",
           {
-            "label": "Charte graphique",
-            "href": "/branding",
-            "intent": "navigate"
-          }
+            "label": "Découvrir les projets",
+            "href": "/projets",
+            "intent": "navigate",
+            "variant": "arrow"
+          },
+          "linkpage-founder"
         ]
       }
     }
