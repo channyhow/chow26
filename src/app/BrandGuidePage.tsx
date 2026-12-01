@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const colors = ["Charbon", "Craie", "Orange brûlé", "Sable", "Pierre", "Brume", "Ivoire chaud"];
 const sizes = [["Display XL", "display-xl", "64–128px"], ["Display L", "display-lg", "52–96px"], ["Heading XL", "heading-xl", "44–72px"], ["Heading L", "heading-lg", "32–48px"], ["Heading M", "heading-md", "24–32px"], ["Heading S", "heading-sm", "20–24px"], ["Navigation", "nav", "20px"], ["Action", "action", "20px"], ["Body", "body", "18–22px"], ["Caption", "caption", "12–13px"]];
@@ -17,13 +17,25 @@ function Swatch({ name, index }: { name: string; index: number }) {
   </button>;
 }
 export function BrandGuidePage() {
+  const chapters = ["cover","strategy","direction","logotypes","palette","typography","imagery","applications","rhythm","rules"];
+  const labels = ["Couverture","Identité et intentions","Direction artistique","Logotypes","Couleurs","Typographies","Photographie","Applications","Système graphique","Règles"];
+  const [chapter,setChapter] = useState(0);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest("input,select,textarea,button,a,[contenteditable]")) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setChapter(n=>Math.max(0,Math.min(9,n+(e.key==="ArrowRight"?1:-1)))); }
+    };
+    window.addEventListener("keydown",onKey);
+    return ()=>window.removeEventListener("keydown",onKey);
+  },[]);
+  useEffect(()=>{ document.querySelector(".bookViewport")?.scrollTo(0,0); },[chapter]);
   const [ink,setInk] = useState("Ivory");
   const [sample,setSample] = useState("Structure et instinct.");
   const [size,setSize] = useState(56);
   const [weight,setWeight] = useState(500);
   const [guides,setGuides] = useState(false);
   const [family,setFamily] = useState("Oswald");
-  return <article className="brandGuide" lang="fr">
+  return <article className="brandGuide bookFullscreen" lang="fr" data-chapter={chapters[chapter]}>
     <style>{` .brandGuide .brandGuide__nav { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 24px; padding-block: 12px; } .brandGuide .brandGuide__nav a { flex-shrink: 0; white-space: nowrap; } .brandGuide section { scroll-margin-top: 100px; } @media (max-width: 600px) { .brandGuide section > h2 { gap: 12px !important; } } `}</style>
     <style>{`
       .brandGuide .bookCover { background:#171717; color:#fff; min-height: min(78svh, 760px); padding:clamp(24px,5vw,72px); display:flex; flex-direction:column; justify-content:space-between; align-items:stretch; gap:24px; }
@@ -47,14 +59,31 @@ export function BrandGuidePage() {
       .brandGuide .bookEnd { padding-block:32px; border-top:1px solid currentColor; }
       @media(min-width:768px){ .brandGuide .bookContents { grid-template-columns:1fr 1fr; } }
     `}</style>
+    <style>{`
+      .brandGuide.bookFullscreen { position:fixed; inset:0; z-index:10000; width:100%; max-width:none; height:100dvh; margin:0; padding:0; display:flex; flex-direction:column; background:var(--book-bg,#171717); color:var(--book-fg,#f5f0e7); overflow:hidden; }
+      .brandGuide.bookFullscreen .bookViewport { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+      .brandGuide.bookFullscreen .bookViewport > section,.brandGuide.bookFullscreen .bookViewport > header { display:none; }
+      ${chapters.map(id=>`.brandGuide.bookFullscreen[data-chapter="${id}"] .bookViewport > ${id==="cover"?".bookCover":"#"+id}{display:${id==="cover"?"flex":"block"};}`).join("")}
+      .brandGuide.bookFullscreen .bookViewport > section { width:100%; max-width:1440px; box-sizing:border-box; margin:auto; padding:clamp(24px,6vw,96px); border:0; min-height:100%; }
+      .brandGuide.bookFullscreen .bookCover { min-height:100%; width:100%; box-sizing:border-box; margin:0; justify-content:center; }
+      .brandGuide.bookFullscreen .bookCover h1,.brandGuide.bookFullscreen .bookCover > p { margin:0 auto; }
+      .brandGuide.bookFullscreen .bookBar { display:flex; align-items:center; gap:12px; padding:12px clamp(16px,4vw,48px); border-top:1px solid #ffffff44; flex-shrink:0; }
+      .brandGuide.bookFullscreen .bookBar button,.brandGuide.bookFullscreen .bookBar select,.brandGuide.bookFullscreen .bookBar a { font:inherit; font-size:14px; color:inherit; background:transparent; border:1px solid #ffffff66; padding:10px; text-decoration:none; }
+      .brandGuide.bookFullscreen .bookBar select { flex:1; min-width:0; }
+      .brandGuide.bookFullscreen .bookBar option { color:#171717; background:#fff; }
+      .brandGuide.bookFullscreen .bookBar button:disabled { opacity:.35; }
+      .brandGuide.bookFullscreen .bookBar span { font-size:12px; white-space:nowrap; }
+      @media(max-width:600px){ .brandGuide.bookFullscreen .bookBar { gap:6px; padding:8px; } .brandGuide.bookFullscreen .bookBar button,.brandGuide.bookFullscreen .bookBar a { padding:8px; } }
+    `}</style>
+    <div className="bookViewport">
     <header className="brandGuide__hero bookCover">
-      <div className="bookMeta"><span>CHOW STUDIO</span><span>CHARTE DE MARQUE · 2026</span></div>
+
       <h1><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Horizontal_Ivory.svg" alt="CHOW STUDIO" /></h1>
       <p>Identité visuelle · Design web</p>
-      <div className="bookMeta"><span>Version 1.0</span><span>Décembre 2026</span></div>
+
     </header>
-    <nav aria-label="Sommaire de la charte" className="brandGuide__nav">{[["strategy","Stratégie"],["direction","Direction artistique"],["logotypes","Logotypes"],["palette","Couleurs"],["typography","Typographie"],["imagery","Photographie"],["applications","Applications"],["rhythm","Système graphique"],["rules","Règles"]].map(([id,label]) => <a key={id} href={"#" + id}>{label}</a>)}</nav>
-    <div className="bookContents"><p>Sommaire</p><div>{[["strategy","Identité et intentions"],["direction","Direction artistique"],["logotypes","Logotypes et déclinaisons"],["palette","Palette chromatique"],["typography","Typographies"],["imagery","Univers photographique"],["applications","Applications"],["rhythm","Système graphique"],["rules","Règles d’utilisation"]].map(([id,label],i)=><a key={id} href={"#"+id}><small>{String(i+1).padStart(2,"0")}</small>{label}</a>)}</div></div>
+
+
     <section id="strategy"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>01</span><span>Stratégie de marque</span></h2>
       <p>Fondements de la marque</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "32px", marginTop: "32px" }}>
@@ -91,7 +120,7 @@ export function BrandGuidePage() {
       </div>
       <h3 style={{ marginTop: "48px", marginBottom: "12px" }}>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p>
     </section>
-    <figure className="bookInterlude"><img src="/assets/photos/brand/Web/CHOWSTUDIO_Visual_Paper_Background.jpg" alt="Symbole CHOW Studio sur une texture orange" loading="lazy" /></figure>
+
     <section id="direction"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><h3 className="bookStatement">Structure et instinct.</h3><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p><h3 style={{ marginTop: "32px", marginBottom: "12px" }}>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></section>
     <section id="logotypes"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>03</span><span>Logotypes et symboles</span></h2>
       <div className="bookControls"><label htmlFor="bookInk">Couleur du symbole</label><select id="bookInk" value={ink} onChange={e=>setInk(e.target.value)}>{[["Ivory","Ivoire"],["Orange","Orange"],["Charcoal","Charbon"],["Black","Noir"],["White","Blanc"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
@@ -150,6 +179,14 @@ export function BrandGuidePage() {
     </section>
     <section id="rhythm"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>08</span><span>Système graphique</span></h2><div className="brandGuide__rhythm">{[8,16,32,64,96,128].map((n,i) => <div key={n}><span>{n}px</span><i data-space={i}/></div>)}</div><p>Grille : 4 colonnes sur mobile, 8 sur tablette, 12 sur ordinateur. Gouttières : 16 à 64 px. Animation : décalage 60 ms, survol 180 ms, interface 360 ms, apparition 640 ms.</p></section>
     <section id="rules"><h2 style={{ display: "flex", alignItems: "baseline", gap: "24px" }}><span style={{ fontVariantNumeric: "tabular-nums" }}>09</span><span>Règles d’utilisation</span></h2><p>Privilégier les grandes typographies, les filets fins, les images à angles droits, la lumière naturelle et le grain subtil. Éviter les flèches décoratives, les polices supplémentaires, les dégradés et les conteneurs superflus. Les logotypes vectoriels existent en orange, charbon, ivoire, noir et blanc.</p></section>
-    <footer className="bookMeta bookEnd"><span>CHOW STUDIO · 2026</span><a href="#strategy">Revenir au début de la charte</a></footer>
+
+    </div>
+    <nav className="bookBar" aria-label="Navigation de la charte">
+      <a href="/" aria-label="Quitter la charte">×</a>
+      <button type="button" disabled={chapter===0} onClick={()=>setChapter(n=>n-1)} aria-label="Chapitre précédent">←</button>
+      <select aria-label="Choisir un chapitre" value={chapter} onChange={e=>setChapter(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{String(i+1).padStart(2,"0")} · {label}</option>)}</select>
+      <span aria-live="polite">{String(chapter+1).padStart(2,"0")} / {chapters.length}</span>
+      <button type="button" disabled={chapter===chapters.length-1} onClick={()=>setChapter(n=>n+1)} aria-label="Chapitre suivant">→</button>
+    </nav>
   </article>;
 }
