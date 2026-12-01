@@ -87,15 +87,12 @@ export function BrandGuidePage() {
       <style>{`
         .brandGuide .brandGuide__imageryGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
         .brandGuide .brandGuide__imageryGrid figure { grid-column: span 2; margin: 0; min-width: 0; }
-        .brandGuide .brandGuide__imageryGrid figure:nth-child(-n+2) { grid-column: span 3; }
         .brandGuide .brandGuide__imageryGrid img { display: block; width: 100%; height: auto; }
         @media (max-width: 600px) { .brandGuide .brandGuide__imageryGrid { grid-template-columns: minmax(0, 1fr); } .brandGuide .brandGuide__imageryGrid figure, .brandGuide .brandGuide__imageryGrid figure:nth-child(-n+2) { grid-column: 1; } }
       `}</style>
       <div className="brandGuide__imageryGrid">
         {[
           ["Paper_Brandmark", "Matter / Contained"],
-          ["Sunset_Background", "Light / Immersive"],
-          ["Mineral_Brandmark", "Mineral / Contained"],
           ["Botanical_Background", "Life / Immersive"],
           ["Silhouettes_Background", "Presence / Immersive"]
         ].map(([asset, label]) => <figure key={asset}>
