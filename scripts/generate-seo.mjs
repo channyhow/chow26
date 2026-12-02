@@ -100,8 +100,6 @@ const llms = [
   "",
   "## Portfolio",
   "",
-  "Les projets présentés peuvent inclure des réalisations clients et des concepts de création. Se référer à chaque fiche pour connaître le contexte du projet.",
-  "",
   ...portfolioPages.map(pageLink),
   "",
   "## Expertise et zones d’intervention",
