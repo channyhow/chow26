@@ -17,6 +17,9 @@ export function SmoothScroll() {
       autoRaf: true,
     });
 
+    const resetScroll = () => lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+    window.addEventListener("chow:scroll-reset", resetScroll);
+
     // The opening owns a deliberate click-to-enter interaction.
     // Stop Lenis itself; native overflow and wheel interception cannot stop
     // a smooth-scroll animation already running.
@@ -37,6 +40,7 @@ export function SmoothScroll() {
     syncOpeningLock();
 
     return () => {
+      window.removeEventListener("chow:scroll-reset", resetScroll);
       observer.disconnect();
       lenis.destroy();
     };
