@@ -70,8 +70,8 @@
       ]
     },
     "pwa": {
-      "name": "Chow Studio",
-      "shortName": "Chow Studio",
+      "name": "CHOW STUDIO",
+      "shortName": "CHOW STUDIO",
       "description": "Studio indépendant de création de sites internet, d’identité visuelle et de communication graphique, partout en France.",
       "display": "standalone",
       "startUrl": "/"
@@ -102,7 +102,7 @@
     "credits": {
       "label": "Design et développement",
       "name": "Channy How-Choong",
-      "studio": "Chow Studio",
+      "studio": "CHOW STUDIO",
       "href": "https://chow-studio.com/"
     },
     "contentMode": "business"
