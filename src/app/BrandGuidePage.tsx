@@ -247,6 +247,12 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook #strategy .bookStrategySpread > .bookStrategy,.editorialBook #strategy .bookStrategySpread > .brandGuide__strategyGrid{grid-column:2}
 }
 @media(max-width:767px){.editorialBook #strategy .bookStrategyVisualPair{grid-template-columns:minmax(0,1fr)}}
+ .editorialBook #applications > p{grid-column:1/-1;max-width:70ch}
+.editorialBook .bookApplications{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.editorialBook #applications .bookApplications figure{grid-column:auto}
+.editorialBook .bookApplications img{display:block;width:100%;height:auto}
+.editorialBook .bookApplications figcaption{margin-top:12px}
+@media(min-width:768px){.editorialBook .bookApplications{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.editorialBook #applications .bookApplications figure:first-child{grid-column:1/-1}}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -334,9 +340,18 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       </div>
       <p style={{ marginTop: "24px" }}>Conserver les proportions et le placement du symbole. Choisir l’orange, le charbon ou l’ivoire selon le contraste photographique. Les couleurs des images ne font pas partie de la palette signature.</p>
     </section>)}
-    {chapter === 7 && (<section id="applications"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>07</span><span>Applications</span></h2><h3 style={{ marginBottom: "24px" }}>Papeterie</h3>
-      <figure style={{ margin: 0 }}><img src="/assets/photos/brand/chow-studio_cdv.jpg" alt="CHOW Studio Signature business cards, orange recto and charcoal verso" loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} /><figcaption style={{ marginTop: "12px" }}>Cartes de visite signature / Orange et charbon</figcaption></figure>
-      <p>Papeterie mate et tactile. Le papier, les couleurs imprimées et les finitions restent soumis à validation sur épreuve.</p>
+    {chapter === 7 && (<section id="applications"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>07</span><span>Applications</span></h2>
+      <p>Du papier au textile, l’identité s’exprime à travers la matière, les contrastes et les variations d’échelle.</p>
+      <div className="bookApplications">
+        {[
+          ["magazine", "Édition", "Magazine Structure & Instinct, composition orange et charbon"],
+          ["embossed-detail-logotype", "Matière / Logotype", "Logotype orange en relief sur papier charbon"],
+          ["embossed-detail", "Matière / Symbole", "Symbole charbon en relief sur papier orange"],
+          ["cdv", "Papeterie", "Cartes de visite orange et charbon"],
+          ["totebag", "Textile", "Tote bag ivoire avec symbole charbon surdimensionné"]
+        ].map(([asset,label,alt]) => <figure key={asset}><img src={`/assets/photos/brand/chow-studio_${asset}.jpg`} alt={alt} loading="lazy" /><figcaption>{label}</figcaption></figure>)}
+      </div>
+      <p>Les mises en situation explorent les possibilités de l’identité. Les matières, couleurs et finitions imprimées restent à valider sur épreuve.</p>
     </section>)}
     {chapter === 8 && (<section id="rhythm"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>08</span><span>Système graphique</span></h2><div className="brandGuide__rhythm">{[8,16,32,64,96,128].map((n,i) => <div key={n}><span>{n}px</span><i data-space={i}/></div>)}</div><p>Grille : 4 colonnes sur mobile, 8 sur tablette, 12 sur ordinateur. Gouttières : 16 à 64 px. Animation : décalage 60 ms, survol 180 ms, interface 360 ms, apparition 640 ms.</p></section>)}
     {chapter === 9 && (<section id="rules"><h2><span>09</span><span>Règles d’utilisation</span></h2><p>Des repères pour préserver la cohérence de l’identité sans limiter son expression.</p>
