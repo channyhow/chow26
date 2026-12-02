@@ -199,7 +199,7 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
     const contactStory = motionLayer(<TextBlock content={header} titleVariant="contact" motionEnabled={sectionMotionEnabled} />, "forward", "homeContact__story", "quiet", "editorial-text");
     body = <article className="homeEditorialComposition homeContact__composition"><div className="homeContact__index" aria-hidden="true">Contact</div>{contactStory}{contactMedia}</article>;
   } else if (isHomeOpenCall && header) {
-    body = <article className="homeEditorialComposition homeOpenCall__composition"><div className="homeOpenCall__details"><TextBlock content={{ eyebrow: header.title, text: header.text }} className="homeOpenCall__context" copyVariant="prominent" motionEnabled={sectionMotionEnabled} /><Actions links={header.links} className="homeOpenCall__action" /></div><div className="homeBrandPreview__marks"><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Charcoal.svg" alt="CHOW Studio" /><img src="/assets/photos/brand/CHOWSTUDIO_Brandmark_Horizontal_Textured_Charcoal.svg" alt="" /></div></article>;
+    body = <article className="homeEditorialComposition homeOpenCall__composition"><div className="homeOpenCall__details"><TextBlock content={{ eyebrow: header.title, text: header.text }} className="homeOpenCall__context" copyVariant="prominent" motionEnabled={sectionMotionEnabled} /><Actions links={header.links} className="homeOpenCall__action" /></div><MediaRotation className="homeBrandPreview__rotation" items={mediaItems} interval={4500} sizes="(min-width: 64rem) 58vw, 100vw" /></article>;
   } else if (isHomeFeaturedProject && splitItem) {
     const featuredMedia = splitItemMedia ? <div className="homeFeaturedProject__media">{<ScrollScene preset="parallax" intensity="quiet" direction="reverse" className="homeFeaturedProject__mediaMotion" enabled={sectionMotionEnabled} progress={scrollProgress}><Media media={splitItemMedia} priority sizes="(min-width: 64rem) 66vw, 100vw" /></ScrollScene>}</div> : null;
     const featuredStory = {
@@ -220,7 +220,7 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
           {mediaItems.map((item) => <Media key={item.id} media={item} sizes="(min-width: 64rem) 42vw, 100vw" />)}
         </div>
       : null;
-    const splitSecondary = block.id === "home-opencall-preview" && mediaItems.length > 1 ? <MediaRotation items={mediaItems} interval={4500} sizes="(min-width: 64rem) 55vw, 100vw" /> : homeServiceMedia ?? (splitItemMedia ? <Media media={splitItemMedia} sizes="(min-width: 64rem) 50vw, 100vw" /> : secondary);
+    const splitSecondary = homeServiceMedia ?? (splitItemMedia ? <Media media={splitItemMedia} sizes="(min-width: 64rem) 50vw, 100vw" /> : secondary);
     // Multiple media share the same media region; a single image remains unchanged.
     const studioMediaItems = resolveMediaList(splitItem?.media);
     const studioMedia = studioMediaItems.length > 1
