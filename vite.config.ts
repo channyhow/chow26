@@ -1,4 +1,6 @@
 import { fileURLToPath, URL } from "node:url";
+import { existsSync } from "node:fs";
+import { resolve, sep } from "node:path";
 
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -48,6 +50,26 @@ function muxTokenDevPlugin(): Plugin {
           res.setHeader("Content-Type", "application/json; charset=utf-8");
           res.end(JSON.stringify({ error: "Video unavailable" }));
         }
+      });
+    },
+  };
+}
+
+function staticPreviewRoutes(): Plugin {
+  return {
+    name: "chow-static-preview-routes",
+    configurePreviewServer(server) {
+      const out = resolve(server.config.root, server.config.build.outDir);
+      server.middlewares.use((req, _res, next) => {
+        if (req.method === "GET" || req.method === "HEAD") {
+          const url = new URL(req.url ?? "/", "http://localhost");
+          const path = url.pathname;
+          const file = resolve(out, "." + path, "index.html");
+          if (path !== "/" && !path.endsWith("/") && file.startsWith(out + sep) && existsSync(file)) {
+            req.url = path + "/" + url.search;
+          }
+        }
+        next();
       });
     },
   };
@@ -182,7 +204,7 @@ export default defineConfig(({ mode }) => {
   if (mode === "development") Object.assign(process.env, loadEnv(mode, process.cwd(), "MUX_"));
 
   return {
-    plugins: [seoIndexPlugin(), muxTokenDevPlugin(), react()],
+    plugins: [staticPreviewRoutes(), seoIndexPlugin(), muxTokenDevPlugin(), react()],
     resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
     build: { target: "es2022", cssCodeSplit: true, sourcemap: false },
   };
