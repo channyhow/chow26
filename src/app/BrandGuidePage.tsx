@@ -253,6 +253,20 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .bookApplications img{display:block;width:100%;height:auto}
 .editorialBook .bookApplications figcaption{margin-top:12px}
 @media(min-width:768px){.editorialBook .bookApplications{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.editorialBook #applications .bookApplications figure:first-child{grid-column:1/-1}}
+ 
+.editorialBook #strategy .bookStrategyVisualPair{margin-block:clamp(12px,3vw,48px);align-items:start}
+.editorialBook #strategy .bookStrategyClosingVisual{display:grid;grid-template-columns:minmax(0,1fr);margin-block:clamp(16px,4vw,64px)}
+@media(min-width:768px){
+.editorialBook #strategy .bookStrategyVisualPair{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.editorialBook #strategy .bookStrategyVisualPair > figure:first-child{grid-column:1/8}
+.editorialBook #strategy .bookStrategyVisualPair > figure:nth-child(2){grid-column:8/-1;margin-top:clamp(24px,6vw,112px)}
+.editorialBook #strategy .bookStrategyVisualPair--detail > figure:first-child{grid-column:2/7;margin-top:clamp(24px,5vw,80px)}
+.editorialBook #strategy .bookStrategyVisualPair--detail > figure:nth-child(2){grid-column:7/-1;margin-top:0}
+.editorialBook #strategy .bookStrategyVisualPair--expressive > figure:first-child{grid-column:1/9}
+.editorialBook #strategy .bookStrategyVisualPair--expressive > figure:nth-child(2){grid-column:9/-1;margin-top:clamp(24px,8vw,144px)}
+.editorialBook #strategy .bookStrategyClosingVisual{grid-template-columns:repeat(12,minmax(0,1fr))}
+.editorialBook #strategy .bookStrategyClosingVisual > figure{grid-column:5/-1}
+}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -286,12 +300,12 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
           ["Simplicité", "Retirer ce qui ne sert pas l’idée sans lui enlever son caractère."]
         ].map(([label, description]) => <div key={label}><h4>{label}</h4>{label === "Simplicité" && <small style={{ display: "block", marginBottom: "8px" }}>Principe de travail</small>}<p>{description}</p></div>)}
       </div>
-      </div><div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
+      </div><div className="bookStrategyVisualPair bookStrategyVisualPair--detail"><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_embossed-detail-logotype.jpg" alt="Logotype orange en relief sur papier charbon" loading="lazy" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_embossed-detail.jpg" alt="Symbole charbon en relief sur papier orange" loading="lazy" /></figure></div><div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
       <div className="brandGuide__strategyGrid">
         {["Structure / Organicité", "Technique / Sensibilité", "Audace / Retenue", "Numérique / Matière", "Maîtrise / Spontanéité", "Contemporain / Intemporel"].map(pair => <div key={pair} className="bookPersonalityRow"><h4><span>{pair.split(" / ")[0]}</span><span aria-hidden="true">/</span><span>{pair.split(" / ")[1]}</span></h4></div>)}
       </div>
-      </div><div className="bookStrategySpread"><h3>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p></div>
-    </section>)}
+      </div><div className="bookStrategyVisualPair bookStrategyVisualPair--expressive"><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_magazine.jpg" alt="Composition éditoriale CHOW STUDIO" loading="lazy" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_totebag.jpg" alt="Symbole CHOW STUDIO sur textile" loading="lazy" /></figure></div><div className="bookStrategySpread"><h3>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p></div>
+    <div className="bookStrategyClosingVisual"><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_cdv.jpg" alt="Cartes de visite signature CHOW STUDIO" loading="lazy" /></figure></div></section>)}
 
     {chapter === 2 && (<section id="direction"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><div className="bookStatement"><h3>Structure et instinct.</h3></div><div className="bookDirectionCopy"><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p></div><div className="bookDirectionTerritories"><h3>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></div></section>)}
     {chapter === 3 && (<section id="logotypes"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>03</span><span>Logotypes et symboles</span></h2>
