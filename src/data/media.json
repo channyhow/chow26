@@ -463,5 +463,35 @@
     "type": "image",
     "src": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg",
     "alt": "Identité visuelle de CHOW STUDIO sur fond charbon."
+  },
+  "chow-magazine": {
+    "id": "chow-magazine",
+    "type": "image",
+    "src": "/assets/photos/brand/chow-studio_magazine.jpg",
+    "alt": "Magazine Structure & Instinct"
+  },
+  "chow-embossed": {
+    "id": "chow-embossed",
+    "type": "image",
+    "src": "/assets/photos/brand/chow-studio_embossed-detail.jpg",
+    "alt": "Symbole en relief sur papier orange"
+  },
+  "chow-embossed-logotype": {
+    "id": "chow-embossed-logotype",
+    "type": "image",
+    "src": "/assets/photos/brand/chow-studio_embossed-detail-logotype.jpg",
+    "alt": "Logotype en relief sur papier charbon"
+  },
+  "chow-cdv": {
+    "id": "chow-cdv",
+    "type": "image",
+    "src": "/assets/photos/brand/chow-studio_cdv.jpg",
+    "alt": "Cartes de visite CHOW STUDIO"
+  },
+  "chow-totebag": {
+    "id": "chow-totebag",
+    "type": "image",
+    "src": "/assets/photos/brand/chow-studio_totebag.jpg",
+    "alt": "Symbole CHOW STUDIO sur tote bag"
   }
 }
