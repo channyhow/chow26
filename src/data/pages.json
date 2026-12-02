@@ -515,7 +515,7 @@
       "image": "chow-brand-preview",
       "imageAlt": "Identité visuelle de CHOW Studio.",
       "robots": {
-        "index": true,
+        "index": false,
         "follow": true
       }
     },
