@@ -725,7 +725,15 @@
           }
         ]
       },
-      "media": "chow-brand-preview"
+      "media": [
+        "chow-brand-preview",
+        "chow-magazine",
+        "chow-embossed-logotype",
+        "chow-social-preview",
+        "chow-totebag",
+        "chow-embossed",
+        "chow-cdv"
+      ]
     }
   }
 }
