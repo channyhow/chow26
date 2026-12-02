@@ -16,7 +16,7 @@ export function HomeOpeningScene({ header }: HomeOpeningSceneProps) {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) { setExpanded(true); return; }
-    const timer = window.setTimeout(() => setExpanded(true), 650);
+    const timer = window.setTimeout(() => setExpanded(true), 850);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -28,6 +28,11 @@ export function HomeOpeningScene({ header }: HomeOpeningSceneProps) {
               {Array.from({ length: 12 }, (_, index) => (
                 <span key={index} className="homeOpeningScene__mediaPanel" />
               ))}
+            </div>
+            <div className="homeOpeningScene__brandMotion">
+              <div className="homeOpeningScene__brandLines" />
+              <img className="homeOpeningScene__brandmark homeOpeningScene__brandmark--geometric" src="/assets/photos/brand/CHOWSTUDIO_Brandmark_Horizontal_Charcoal.svg" alt="" />
+              <img className="homeOpeningScene__brandmark homeOpeningScene__brandmark--textured" src="/assets/photos/brand/CHOWSTUDIO_Brandmark_Horizontal_Textured_Charcoal.svg" alt="" />
             </div>
           </div>
         </div>
