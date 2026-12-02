@@ -233,6 +233,19 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .bookClosingStatement{font:500 clamp(48px,10vw,160px)/1 Oswald,sans-serif;text-transform:uppercase;max-width:12ch;color:#D2573B}
 .editorialBook .bookClosing .bookContact{margin-top:auto;align-self:flex-end;text-align:right;font-style:normal;display:flex;flex-direction:column;gap:4px;padding-top:48px;overflow-wrap:anywhere}
 @media(max-width:767px){.editorialBook .bookRuleExamples{grid-template-columns:minmax(0,1fr)}}
+
+/* Strategy: distinct editorial spreads, separated by existing brand imagery. */
+.editorialBook #strategy .bookStrategySpread{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;padding-block:clamp(16px,3vw,48px)}
+.editorialBook #strategy .bookStrategySpread > h3{font:500 24px/1.2 Oswald,sans-serif;margin:0!important}
+.editorialBook #strategy .bookStrategySpread > p{max-width:65ch}
+.editorialBook #strategy .bookStrategy > div:first-child,.editorialBook #strategy .brandGuide__strategyGrid > div:first-child{border-top:0!important;padding-top:0!important}
+.editorialBook #strategy .bookStrategyImage{width:100%;margin:0}
+.editorialBook #strategy .bookStrategyImage img{display:block;width:100%;aspect-ratio: 2 / 1;object-fit:cover}
+@media(min-width:768px){
+.editorialBook #strategy .bookStrategySpread{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.editorialBook #strategy .bookStrategySpread > .bookStrategy,.editorialBook #strategy .bookStrategySpread > .brandGuide__strategyGrid{grid-column:2}
+}
+@media(max-width:767px){.editorialBook #strategy .bookStrategyImage img{aspect-ratio:1}}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -245,17 +258,17 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 
     {chapter === 1 && (<section id="strategy"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>01</span><span>Stratégie de marque</span></h2>
 
-      <div className="bookStrategy">
+      <div className="bookStrategySpread"><h3>Identité et intentions</h3><div className="bookStrategy">
       {[
         ["Positionnement", "Studio créatif indépendant à la croisée de l’identité visuelle, du design web et du développement front-end. Une approche artistique et éditoriale soutenue par la rigueur technique.", "Création de sites internet, identité visuelle et communication digitale."],
         ["Vision", "Un paysage visuel et numérique où les entreprises indépendantes peuvent exprimer leur singularité à travers un design réfléchi, distinctif et cohérent.", ""],
         ["Mission", "Traduire le caractère et les besoins de chaque entreprise en une identité visuelle et une présence numérique authentiques, efficaces et cohérentes.", ""],
-        ["Public cible", "Entreprises indépendantes, TPE, entrepreneurs et projets créatifs souhaitant une présence visuelle et numérique sur mesure, notamment en France et à La Réunion.", ""],
+        ["Public cible", "Entreprises indépendantes, TPE, entrepreneurs et projets créatifs souhaitant une présence visuelle et numérique sur mesure, partout en France, avec un ancrage en Île-de-France et à la Réunion.", ""],
         ["Différenciation", "Direction artistique et développement front-end sur mesure au sein d’une même pratique indépendante. La création et la réalisation technique se nourrissent mutuellement.", ""]
-      ].map(([label, description, note]) => <div key={label} style={{ borderTop: "1px solid currentColor", paddingTop: "16px" }}><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
-      </div>
-      
-      <h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
+      ].map(([label, description, note]) => <div key={label} ><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
+      </div></div>
+      <figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_ORANGE.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure>
+      <div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
       <div className="brandGuide__strategyGrid">
         {[
           ["Intention", "Chaque décision graphique répond à une intention."],
@@ -266,11 +279,11 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
           ["Simplicité", "Retirer ce qui ne sert pas l’idée sans lui enlever son caractère."]
         ].map(([label, description]) => <div key={label}><h4>{label}</h4>{label === "Simplicité" && <small style={{ display: "block", marginBottom: "8px" }}>Principe de travail</small>}<p>{description}</p></div>)}
       </div>
-      <h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
+      </div><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure><div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
       <div className="brandGuide__strategyGrid">
         {["Structure / Organicité", "Technique / Sensibilité", "Audace / Retenue", "Numérique / Matière", "Maîtrise / Spontanéité", "Contemporain / Intemporel"].map(pair => <div key={pair} className="bookPersonalityRow"><h4><span>{pair.split(" / ")[0]}</span><span aria-hidden="true">/</span><span>{pair.split(" / ")[1]}</span></h4></div>)}
       </div>
-      <h3 style={{ marginTop: "48px", marginBottom: "12px" }}>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p>
+      </div><div className="bookStrategySpread"><h3>Ton éditorial</h3><p>Clair, direct, réfléchi et accessible. Privilégier un langage concret, sans jargon technique, promesses excessives ni discours générique.</p></div>
     </section>)}
 
     {chapter === 2 && (<section id="direction"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><div className="bookStatement"><h3>Structure et instinct.</h3></div><div className="bookDirectionCopy"><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p></div><div className="bookDirectionTerritories"><h3>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></div></section>)}
