@@ -325,7 +325,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
         <div className="brandGuide__marks" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "24px" }}>
           {marks.map(({ asset, label }) => <figure key={asset} style={{ margin: 0, minWidth: 0 }}>
             <div className="brandGuide__markSurface" style={{ aspectRatio: "16 / 9", height: "auto", minHeight: 0, padding: "24px", boxSizing: "border-box", display: "grid", placeItems: "center", background: ink === "Charcoal" || ink === "Black" ? "#EFE8D7" : "#222224" }}>
-              <img style={{ width: "68%", maxWidth: "320px", height: "auto", maxHeight: "180px", objectFit: "contain" }} src={`/assets/photos/brand/CHOWSTUDIO_${asset}_${ink}.svg`} alt={`CHOW Studio ${label}`} />
+              <img style={{ width: "68%", maxWidth: "320px", height: "auto", maxHeight: "180px", objectFit: "contain" }} src={`/assets/photos/brand/CHOWSTUDIO_${asset}_${ink}.svg`} alt={`CHOW STUDIO ${label}`} />
             </div>
             <figcaption style={{ marginTop: "12px" }}>{label} <a className="bookDownload" href={`/assets/photos/brand/CHOWSTUDIO_${asset}_${ink}.svg`} download>Télécharger SVG</a></figcaption>
           </figure>)}
@@ -348,7 +348,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
           ["Botanical_Background", "Vivant / Immersif"],
           ["Silhouettes_Background", "Présence / Immersif"]
         ].map(([asset, label]) => <figure key={asset}>
-          <img src={`/assets/photos/brand/Web/CHOWSTUDIO_Visual_${asset}.jpg`} alt={`CHOW Studio imagery study: ${label}`} loading="lazy" width={800} height={800} />
+          <img src={`/assets/photos/brand/Web/CHOWSTUDIO_Visual_${asset}.jpg`} alt={`CHOW STUDIO imagery study: ${label}`} loading="lazy" width={800} height={800} />
           <figcaption style={{ marginTop: "12px" }}>{label}</figcaption>
         </figure>)}
       </div>
