@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /link
 Disallow: /system
-Disallow: /branding
+Disallow: /branding/moodboards
 Disallow: /netlify-forms.html
 Sitemap: https://chow-studio.com/sitemap.xml

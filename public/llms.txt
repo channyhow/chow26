@@ -1,77 +1,50 @@
-# Chow Studio
+# CHOW STUDIO
 
-> Studio indépendant de communication visuelle et digitale, sites internet et identités visuelles entre Paris et La Réunion.
+> Studio indépendant de design graphique et web. Création de sites internet, identité visuelle et supports de communication en Île-de-France, à la Réunion et partout en France.
 
-## Identity
+CHOW STUDIO est un studio indépendant fondé par Channy How-Choong, qui réunit design graphique, direction artistique et développement web sur mesure.
+Le studio accompagne les entreprises, TPE et indépendants dans la création ou l’évolution de leur communication visuelle.
+Basé en Île-de-France, le studio intervient partout en France, avec un ancrage particulier à la Réunion.
 
-- Canonical site: https://chow-studio.com
-- Language: fr
-- Content type: Independent design, identity and frontend studio website
-- Creator: Channy How-Choong · Chow Studio
-- Creator website: https://chow-studio.com/
+## Services
 
-## Public pages
+- Création et refonte de sites internet: Création et refonte de sites vitrines sur mesure : structure, UX/UI, design web, développement frontend responsive, accessibilité et SEO.
+- Identité visuelle: Création ou évolution de logos, identités visuelles, chartes graphiques et systèmes visuels cohérents avec le positionnement du projet.
+- Supports de communication: Conception de supports de communication imprimés et digitaux cohérents avec l’identité de la marque, du visuel de campagne aux déclinaisons graphiques.
 
-- Chow Studio | Design web, identité visuelle & frontend: https://chow-studio.com | Chow Studio conçoit des sites web, identités visuelles et expériences digitales sur mesure entre Paris et La Réunion.
-- Projets sélectionnés | Chow Studio: https://chow-studio.com/projets | Découvrez les projets de Chow Studio en design web, identité visuelle, UX/UI, direction artistique et développement frontend.
-- Studio, services & approche | Chow Studio: https://chow-studio.com/studio | Découvrez Chow Studio, ses services, son approche du design et du développement frontend, et la pratique de Channy How-Choong entre Paris et La Réunion.
-- Parler d’un projet | Chow Studio: https://chow-studio.com/contact | Vous avez besoin d’un site, d’une identité visuelle ou d’une refonte ? Présentez votre projet à Chow Studio et commençons par clarifier le besoin.
-- Mentions légales & conditions de vente | Chow Studio: https://chow-studio.com/mentions-legales | Mentions légales, propriété intellectuelle et conditions de vente des prestations de Chow Studio.
-- Conditions générales de vente | Chow Studio: https://chow-studio.com/cgv | Consultez les conditions générales de vente de Chow Studio pour les prestations de design, identité visuelle, UX/UI et développement frontend destinées aux clients professionnels.
-- Confidentialité & données personnelles | Chow Studio: https://chow-studio.com/confidentialite | Politique de confidentialité de Chow Studio : données collectées, finalités, conservation, prestataires et droits RGPD.
-- Atmosphere | Site d’architecture intérieure | Chow Studio: https://chow-studio.com/projets/atmosphere | Étude de cas web pour un studio d’architecture intérieure : direction artistique éditoriale, hiérarchie des projets et expérience responsive par Chow Studio.
-- Mois du Kèr | Logo & identité visuelle | Chow Studio: https://chow-studio.com/projets/mois-du-ker | Le Kèr, imaginé autour du lien à La Réunion, devient le point de départ de l’identité visuelle d’une campagne de prévention cardiovasculaire.
-- Kuro | Web design pour restaurant | Chow Studio: https://chow-studio.com/projets/kuro | Étude de cas d’un site de restaurant japonais à Paris : direction visuelle, UX de réservation et intégration frontend par Chow Studio.
-- Sasha Yoga Flow | Site yoga & réservation | Chow Studio: https://chow-studio.com/projets/sashayogaflow | Étude de cas web pour Sasha Yoga Flow : expérience mobile-first, présentation des cours et parcours vers la réservation conçus par Chow Studio.
-- Maloya | Concept de site pour groupe de musique | Chow Studio: https://chow-studio.com/projets/maloya | Concept de plateforme musicale immersive : vidéo, dates, contenus et expérience mobile réunis dans une direction digitale par Chow Studio.
-- Ravine | Identité visuelle | Chow Studio: https://chow-studio.com/projets/ravine-branding | Étude de cas d’identité visuelle : logo, typographie, palette et déclinaisons print et digitales conçues comme un système cohérent.
-- Ravine | Web design éditorial | Chow Studio: https://chow-studio.com/projets/ravine-web | Exploration web éditoriale autour de La Réunion : storytelling, direction artistique et développement frontend par Chow Studio.
-- RandoRunOi | Direction visuelle trail | Chow Studio: https://chow-studio.com/projets/randorunoi | Série de cinq affiches pour des événements de trail à La Réunion : direction visuelle, territoire et cohérence de campagne par Chow Studio.
-- Structure | Concept de site d’architecture | Chow Studio: https://chow-studio.com/projets/structure | Concept web pour studio d’architecture : grille, hiérarchie et navigation directe explorées par Chow Studio.
-- Contraste | Concept web architecture | Chow Studio: https://chow-studio.com/projets/contraste | Concept de site pour cabinet d’architecture : espaces blancs, hiérarchie des projets et direction visuelle sobre par Chow Studio.
+## Pages principales
 
-## Services represented
+- [Création de sites internet et identité visuelle](https://chow-studio.com/): Studio indépendant de design graphique et web. Création de sites internet, identité visuelle et supports de communication en Île-de-France, à la Réunion et partout en France.
+- [Portfolio design graphique et web](https://chow-studio.com/projets): Découvrez les projets de CHOW STUDIO en identité visuelle, direction artistique, branding et création de sites internet sur mesure.
+- [Design graphique, branding et création web](https://chow-studio.com/studio): Création de logos, chartes graphiques, sites vitrines sur mesure, refonte de sites internet et supports de communication pour les professionnels.
+- [Contact et devis](https://chow-studio.com/contact): Un projet de site internet, d’identité visuelle ou de communication visuelle ? Échangeons sur vos besoins. Prestations partout en France.
+- [Identité visuelle et charte graphique](https://chow-studio.com/branding): Explorez l’univers graphique de CHOW STUDIO : stratégie de marque, logotype, typographies, couleurs, direction artistique et système graphique.
 
-- Création et refonte de sites internet
-- Identité visuelle
-- Supports de communication
+## Portfolio
 
-## Topics
+- [Atmosphere | Web design pour studio d’architecture intérieure](https://chow-studio.com/projets/atmosphere): Étude de cas web pour un studio d’architecture intérieure : direction artistique éditoriale, hiérarchie des projets et expérience responsive par CHOW STUDIO.
+- [Mois du Kèr | Création de logo et identité visuelle à la Réunion](https://chow-studio.com/projets/mois-du-ker): Le Kèr, imaginé autour du lien à la Réunion, devient le point de départ de l’identité visuelle d’une campagne de prévention cardiovasculaire.
+- [Kuro | Web design pour restaurant japonais](https://chow-studio.com/projets/kuro): Étude de cas d’un site de restaurant japonais à Paris : direction visuelle, UX de réservation et intégration frontend par CHOW STUDIO.
+- [Sasha Yoga Flow | Site internet pour studio de yoga](https://chow-studio.com/projets/sashayogaflow): Étude de cas web pour Sasha Yoga Flow : expérience mobile-first, présentation des cours et parcours vers la réservation conçus par CHOW STUDIO.
+- [Maloya | Site internet pour groupe de musique](https://chow-studio.com/projets/maloya): Plateforme musicale immersive : vidéo, dates, contenus et expérience mobile réunis dans une direction digitale par CHOW STUDIO.
+- [Ravine | Identité visuelle et direction artistique](https://chow-studio.com/projets/ravine-branding): Étude de cas d’identité visuelle : logo, typographie, palette et déclinaisons print et digitales conçues comme un système cohérent.
+- [Ravine | Web design éditorial autour de la Réunion](https://chow-studio.com/projets/ravine-web): Exploration web éditoriale autour de la Réunion : storytelling, direction artistique et développement frontend par CHOW STUDIO.
+- [RandoRunOi | Création d’affiches de trail à la Réunion](https://chow-studio.com/projets/randorunoi): Série de cinq affiches pour des événements de trail à la Réunion : direction visuelle, territoire et cohérence de campagne par CHOW STUDIO.
+- [Structure | Web design pour studio d’architecture](https://chow-studio.com/projets/structure): Web design pour studio d’architecture : grille, hiérarchie et navigation directe explorées par CHOW STUDIO.
+- [Contraste | Web design pour cabinet d’architecture](https://chow-studio.com/projets/contraste): Web design pour cabinet d’architecture : espaces blancs, hiérarchie des projets et direction visuelle sobre par CHOW STUDIO.
 
-- Communication visuelle
-- Communication digitale
-- Création de site internet
-- Création de site web sur mesure
-- Refonte de site internet
-- Identité visuelle
-- Création de logo
-- Charte graphique
-- Supports de communication
-- Design web
-- UX/UI design
-- Développement frontend React
-- Design responsive
-- SEO
+## Expertise et zones d’intervention
 
-## Service areas
+- Expertise : Communication visuelle, Communication digitale, Création de site internet, Création de site web sur mesure, Refonte de site internet, Identité visuelle, Création de logo, Charte graphique, Supports de communication, Design web, UX/UI design, Développement frontend React, Design responsive, SEO.
+- Zones d’intervention : France, Île-de-France, la Réunion.
 
-- Paris
-- Île-de-France
-- La Réunion
-- France
+## Contact
 
-## Geographic focus
+- [Présenter un projet ou demander un devis](https://chow-studio.com/contact)
+- E-mail : hello@chow-studio.com
 
-- Paris
-- Île-de-France
-- La Réunion
-- France
+## Optional
 
-## Contact and attribution
-
-- Contact page: https://chow-studio.com/contact
-- Email: hello@chow-studio.com
-- Studio base: Paris, FR
-- Site created by: Channy How-Choong · Chow Studio
-
-This file is generated from src/data/site.json, src/data/pages.json and src/data/collections.json. Keep those sources accurate.
+- [Mentions légales & conditions de vente](https://chow-studio.com/mentions-legales): Mentions légales, propriété intellectuelle et conditions de vente des prestations de CHOW STUDIO.
+- [Conditions générales de vente](https://chow-studio.com/cgv): Consultez les conditions générales de vente de CHOW STUDIO pour les prestations de design, identité visuelle, UX/UI et développement frontend destinées aux clients professionnels.
+- [Confidentialité & données personnelles](https://chow-studio.com/confidentialite): Politique de confidentialité de CHOW STUDIO : données collectées, finalités, conservation, prestataires et droits RGPD.
