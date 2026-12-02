@@ -150,7 +150,7 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
     });
     body = <div className="studioIntro__composition">
       <StudioIntroMedia items={introItems} />
-      {header ? <div className="studioIntro__story"><TextBlock content={{ subtitle: header.subtitle, text: header.text, links: header.links }} subtitleVariant="editorial" className="studioIntro__details" motionEnabled={sectionMotionEnabled} /></div> : null}
+      {header ? <div className="studioIntro__story"><TextBlock content={{ title: header.title, subtitle: header.subtitle, text: header.text, links: header.links }} titleAs="h1" subtitleVariant="editorial" className="studioIntro__details" motionEnabled={sectionMotionEnabled} /></div> : null}
     </div>;
   } else if (isProjectHero) {
     const projectStatement = header?.subtitle ? <TextBlock content={{ subtitle: header.subtitle }} subtitleVariant="hero" className="projectHero__statement" motionEnabled={sectionMotionEnabled} /> : null;
@@ -212,7 +212,7 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
     body = <article className="homeEditorialComposition homeFeaturedProject__composition"><div className="homeFeaturedProject__index"><span>Ce mois-ci</span></div>{featuredMedia}{featuredStoryLayer}</article>;
   } else if (layout === "split") {
     const primaryContent = splitItem ? { ...splitItem, media: undefined, offers: undefined } : header;
-    const primary = primaryContent ? <TextBlock content={primaryContent} subtitleVariant={block.id === "home-services" ? "editorial" : "default"} metaVariant={isServiceCollection ? "rows" : "default"} copyVariant={isProjectStoryMedia ? "story" : "default"} motionEnabled={sectionMotionEnabled} /> : null;
+    const primary = primaryContent ? <TextBlock content={primaryContent} titleAs={block.id === "contact-default" ? "h1" : "h2"} subtitleVariant={block.id === "home-services" ? "editorial" : "default"} metaVariant={isServiceCollection ? "rows" : "default"} copyVariant={isProjectStoryMedia ? "story" : "default"} motionEnabled={sectionMotionEnabled} /> : null;
     const isHomeServices = block.id === "home-services";
     const homeServiceMedia = isHomeServices && mediaItems.length > 1
       ? <div className="homeServices__mediaList">
@@ -323,7 +323,7 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
     body = <>{motionLayer(header ? <TextBlock content={header} className="section__header" motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media ? <Media media={media} className="section__media" /> : null, "reverse"))}</>;
   } else {
     const content = <>{media ? <Media media={media} className="section__media" /> : null}{form ? <Form schema={form} /> : null}{cardsCollection}</>;
-    body = <>{motionLayer(header ? <TextBlock content={block.id === "linkpage-navigation" ? {...header, links: resolveActions(header.links).map(action => ({...action, variant: "arrow" as const, priority: "secondary" as const}))} : header} className="section__header" copyVariant={isProjectStoryText ? "story-lead" : "default"} betweenGroups={block.id === "linkpage-navigation" ? <a href="/branding" aria-label="Explorer la charte graphique" style={{display:"grid",placeItems:"center",background:"#222224",aspectRatio:"16 / 9",width:"100%",padding:"12%",boxSizing:"border-box"}}><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW Studio" style={{display:"block",width:"55%",maxHeight:"100%",objectFit:"contain"}} /></a> : undefined} motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media || form || cardsCollection ? content : null, "reverse"))}</>;
+    body = <>{motionLayer(header ? <TextBlock content={block.id === "linkpage-navigation" ? {...header, links: resolveActions(header.links).map(action => ({...action, variant: "arrow" as const, priority: "secondary" as const}))} : header} titleAs={block.id === "project-gallery" ? "h1" : "h2"} className="section__header" copyVariant={isProjectStoryText ? "story-lead" : "default"} betweenGroups={block.id === "linkpage-navigation" ? <a href="/branding" aria-label="Explorer la charte graphique" style={{display:"grid",placeItems:"center",background:"#222224",aspectRatio:"16 / 9",width:"100%",padding:"12%",boxSizing:"border-box"}}><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW Studio" style={{display:"block",width:"55%",maxHeight:"100%",objectFit:"contain"}} /></a> : undefined} motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media || form || cardsCollection ? content : null, "reverse"))}</>;
   }
 
   const mediaOverlayScene = shouldTrackScroll && !isHomeOpening && layout === "media-overlay" ? <ScrollScene preset={scenePreset} intensity={sceneIntensity} range={sceneRange} className="section__scrollScene" decorative={false} progress={scrollProgress}><div className="section__inner">{body}</div></ScrollScene> : null;
