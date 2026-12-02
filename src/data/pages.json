@@ -3,8 +3,8 @@
     "id": "home",
     "slug": "/",
     "seo": {
-      "title": "Chow Studio | Design web, identité visuelle & frontend",
-      "description": "Chow Studio conçoit des sites web, identités visuelles et expériences digitales sur mesure entre Paris et La Réunion.",
+      "title": "Création de sites internet et identité visuelle | CHOW Studio",
+      "description": "Studio indépendant de création de sites internet, logos et supports de communication. Basé en Île-de-France, CHOW Studio accompagne les entreprises partout en France, notamment à La Réunion.",
       "image": "/assets/photos/work/atmosphere/atmosphere__laptop.jpg"
     },
     "blocks": [
@@ -112,7 +112,7 @@
     "slug": "/studio",
     "seo": {
       "title": "Studio, services & approche | Chow Studio",
-      "description": "Découvrez Chow Studio, ses services, son approche du design et du développement frontend, et la pratique de Channy How-Choong entre Paris et La Réunion.",
+      "description": "Découvrez les services de CHOW Studio : création et refonte de sites internet, identité visuelle et supports de communication pour les entreprises partout en France.",
       "image": "/assets/photos/portrait shot.jpg"
     },
     "blocks": [
