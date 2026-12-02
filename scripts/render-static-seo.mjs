@@ -18,7 +18,8 @@ const defaults = site.seo;
 const baseUrl = site.url.replace(/\/$/, "");
 const shell = await readFile(resolve(root, "dist/index.html"), "utf8");
 const projectPages = (collections.projects ?? []).map((project) => ({ id: `project-${project.id}`, slug: project.href, seo: project.seo, project }));
-const routes = [...pages, ...projectPages];
+const brandbook = { id: "brandbook", slug: "/branding", seo: { title: "Identité visuelle & charte graphique | CHOW Studio", description: "Découvrez la direction artistique et le système graphique de CHOW Studio.", image: "chow-brand-preview" } };
+const routes = [...pages, ...projectPages, brandbook];
 
 const escapeAttribute = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const replaceMeta = (html, attribute, key, content) => {
