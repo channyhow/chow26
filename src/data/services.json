@@ -1,9 +1,9 @@
 [
   {
     "id": "identity",
-    "eyebrow": "Identité visuelle · Logo",
-    "title": "Créer une identité claire et reconnaissable",
-    "subtitle": "Une identité claire pour rendre votre activité **reconnaissable et cohérente**, du logo aux supports essentiels.",
+    "eyebrow": "Identité visuelle · Logo · Branding",
+    "title": "Une identité visuelle qui vous distingue.",
+    "subtitle": "Création ou refonte de votre identité visuelle : logo, couleurs, typographies et charte graphique. Un univers graphique reconnaissable, cohérent et adapté à votre activité.",
     "media": [
       "flo-logo",
       "flo-wordmark"
@@ -16,7 +16,7 @@
       {
         "id": "identity-essential",
         "eyebrow": "01 · Identité essentielle",
-        "title": "Créer une base claire",
+        "title": "Poser les bases de votre identité",
         "meta": [
           {
             "label": "Comprend",
@@ -38,12 +38,12 @@
           "identity-essential-contact"
         ],
         "surface": "subtle",
-        "subtitle": "Pour lancer ou clarifier votre projet avec l’essentiel pour communiquer."
+        "subtitle": "Pour lancer votre activité ou renouveler votre image avec les éléments essentiels pour communiquer."
       },
       {
         "id": "identity-complete",
         "eyebrow": "02 · Identité complète",
-        "title": "Déployer une identité complète",
+        "title": "Construire un univers graphique",
         "meta": [
           {
             "label": "Comprend",
@@ -66,7 +66,7 @@
           "identity-complete-contact"
         ],
         "surface": "soft",
-        "subtitle": "Pour construire un système visuel capable de s’adapter à plusieurs supports."
+        "subtitle": "Pour développer une identité distinctive, capable de s’adapter à l’ensemble de vos supports de communication."
       }
     ],
     "featured": true,
@@ -74,8 +74,8 @@
   },
   {
     "id": "website",
-    "eyebrow": "Site internet · Refonte",
-    "title": "Un site pensé autour de votre activité",
+    "eyebrow": "Site internet · Création · Refonte",
+    "title": "Un site internet pensé pour votre activité.",
     "media": [
       "flo-laptop",
       "flo-mobile1"
@@ -90,7 +90,7 @@
       {
         "id": "website-showcase",
         "eyebrow": "01 · Site vitrine",
-        "title": "Présenter clairement votre activité",
+        "title": "Présenter votre activité",
         "meta": [
           {
             "label": "Comprend",
@@ -112,12 +112,12 @@
           "talk-website"
         ],
         "surface": "subtle",
-        "subtitle": "Pour présenter votre activité avec un site clair, sur mesure et directement opérationnel."
+        "subtitle": "Un site professionnel pour présenter vos services, valoriser votre savoir-faire et faciliter la prise de contact."
       },
       {
         "id": "website-custom",
         "eyebrow": "02 · Site sur mesure",
-        "title": "Construire une expérience plus complète",
+        "title": "Aller plus loin",
         "meta": [
           {
             "label": "Peut inclure",
@@ -140,15 +140,15 @@
           "talk-website"
         ],
         "surface": "soft",
-        "subtitle": "Pour les projets avec plus de contenus, des parcours spécifiques ou des fonctionnalités métier."
+        "subtitle": "Un site adapté à vos besoins spécifiques : gestion de contenu, réservation, paiement en ligne ou fonctionnalités personnalisées."
       }
     ],
-    "subtitle": "Je clarifie la structure, conçois l’interface et développe un **site sur mesure** pour présenter votre activité et guider vos visiteurs."
+    "subtitle": "Création et refonte de sites internet sur mesure, adaptés aux ordinateurs, tablettes et mobiles. Un design à votre image, une navigation intuitive et une structure pensée pour votre visibilité en ligne."
   },
   {
     "id": "integrations",
-    "eyebrow": "Supports · Print · Digital · Motion",
-    "title": "Faire vivre votre identité sur vos supports",
+    "eyebrow": "Communication visuelle · Print · Digital",
+    "title": "Faire vivre votre identité sur tous vos supports.",
     "media": [
       "flo-business-card",
       "flo-wall"
@@ -164,7 +164,7 @@
       {
         "id": "integrations-supports",
         "eyebrow": "01 · Supports de communication",
-        "title": "Décliner votre identité",
+        "title": "Communiquer avec cohérence",
         "meta": [
           {
             "label": "Peut inclure",
@@ -185,12 +185,12 @@
           "evolve-website"
         ],
         "surface": "subtle",
-        "subtitle": "Des supports imprimés et digitaux cohérents, pensés pour vos usages et votre public."
+        "subtitle": "Des supports imprimés et digitaux conçus pour votre activité, vos événements et vos campagnes."
       },
       {
         "id": "integrations-motion",
-        "eyebrow": "02 · Templates & motion",
-        "title": "Faire évoluer vos contenus",
+        "eyebrow": "02 · Templates & motion design",
+        "title": "Donner vie à votre communication",
         "meta": [
           {
             "label": "Peut inclure",
@@ -210,9 +210,9 @@
           "evolve-website"
         ],
         "surface": "soft",
-        "subtitle": "Des formats réutilisables ou animés pour faire vivre votre identité au fil de vos communications."
+        "subtitle": "Des formats graphiques réutilisables et des contenus animés pour faire évoluer votre communication au quotidien."
       }
     ],
-    "subtitle": "Je décline votre identité sur les **supports qui comptent pour votre activité**, pour une communication cohérente à chaque point de contact."
+    "subtitle": "Cartes de visite, affiches, flyers, visuels pour les réseaux sociaux : des supports de communication qui prolongent votre identité visuelle et renforcent la cohérence de votre image."
   }
 ]
