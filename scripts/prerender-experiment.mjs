@@ -25,6 +25,18 @@ try {
     const snapshot = await page.locator("#root").evaluate(el => {
       const copy = el.cloneNode(true);
       copy.querySelectorAll("script, iframe, .loader").forEach(node => node.remove());
+      // Normalize transient animation state only in the static snapshot.
+      copy.querySelectorAll("[style]").forEach(node => {
+        if (node.style.opacity === "0") node.style.removeProperty("opacity");
+        if (node.matches(".textBlock, .textBlock *, .section__scrollLayer")) {
+          node.style.removeProperty("transform");
+          node.style.removeProperty("filter");
+        }
+      });
+      copy.querySelectorAll("header.header, header.header *").forEach(node => {
+        node.removeAttribute("inert");
+      });
+      copy.querySelectorAll("header.header").forEach(node => node.removeAttribute("data-hidden"));
       return { html: copy.innerHTML, text: copy.textContent.trim(), headings: copy.querySelectorAll("h1,h2").length };
     });
     if (snapshot.text.length < 150 || !snapshot.headings) throw new Error("Incomplete content: " + route);
