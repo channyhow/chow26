@@ -70,43 +70,53 @@ const sitemap = [
 ].join("\n");
 
 const areas = (seo.areaServed ?? []).map((area) => area.name).filter(Boolean);
-const projectLocations = (seo.projectLocations ?? []).filter(Boolean);
 const expertise = (seo.knowsAbout ?? []).filter(Boolean);
-const services = (seo.services ?? []).map((service) => service.name).filter(Boolean);
+const services = (seo.services ?? []).filter((service) => service.name);
+const pageLink = (page) => {
+  const url = page.seo?.canonical ?? `${baseUrl}${page.slug}`;
+  const label = (page.seo?.title ?? page.id).replace(/\\s*\\|\\s*CHOW STUDIO$/i, "");
+  return `- [${label}](${url})${page.seo?.description ? `: ${page.seo.description}` : ""}`;
+};
+const mainPages = indexablePages.filter((page) => ["/", "/studio", "/projets", "/contact", "/branding"].includes(page.slug));
+const portfolioPages = indexablePages.filter((page) => page.id.startsWith("project-"));
+const otherPages = indexablePages.filter((page) => !mainPages.includes(page) && !portfolioPages.includes(page));
 
 const llms = [
   `# ${site.name}`,
   "",
-  `> ${site.baseline}`,
+  `> ${seo.defaultDescription}`,
   "",
-  "## Identity",
+  `CHOW STUDIO est un studio indépendant fondé par ${site.credits.name}, qui réunit design graphique, direction artistique et développement web sur mesure.`,
+  "Le studio accompagne les entreprises, TPE et indépendants dans la création ou l’évolution de leur communication visuelle.",
+  "Basé en Île-de-France, le studio intervient partout en France, avec un ancrage particulier à la Réunion.",
   "",
-  `- Canonical site: ${baseUrl}`,
-  `- Language: ${site.defaultLocale}`,
-  "- Content type: Independent design, identity and frontend studio website",
-  `- Creator: ${site.credits.name} · ${site.credits.studio}`,
-  ...(site.credits.href ? [`- Creator website: ${site.credits.href}`] : []),
+  "## Services",
   "",
-  "## Public pages",
+  ...services.map((service) => `- ${service.name}${service.description ? `: ${service.description}` : ""}`),
   "",
-  ...indexablePages.map((page) => {
-    const url = page.seo?.canonical ?? `${baseUrl}${page.slug === "/" ? "" : page.slug}`;
-    const description = page.seo?.description ? ` | ${page.seo.description}` : "";
-    return `- ${page.seo?.title ?? page.id}: ${url}${description}`;
-  }),
-  ...(services.length ? ["", "## Services represented", "", ...services.map((service) => `- ${service}`)] : []),
-  ...(expertise.length ? ["", "## Topics", "", ...expertise.map((item) => `- ${item}`)] : []),
-  ...(areas.length ? ["", "## Service areas", "", ...areas.map((area) => `- ${area}`)] : []),
-  ...(projectLocations.length ? ["", "## Geographic focus", "", ...projectLocations.map((location) => `- ${location}`)] : []),
+  "## Pages principales",
   "",
-  "## Contact and attribution",
+  ...mainPages.map(pageLink),
   "",
-  `- Contact page: ${baseUrl}/contact`,
-  ...(site.contact.email ? [`- Email: ${site.contact.email}`] : []),
-  `- Studio base: ${site.contact.address.city}, ${site.contact.address.country}`,
-  `- Site created by: ${site.credits.name} · ${site.credits.studio}`,
+  "## Portfolio",
   "",
-  "This file is generated from src/data/site.json, src/data/pages.json and src/data/collections.json. Keep those sources accurate.",
+  "Les projets présentés peuvent inclure des réalisations clients et des concepts de création. Se référer à chaque fiche pour connaître le contexte du projet.",
+  "",
+  ...portfolioPages.map(pageLink),
+  "",
+  "## Expertise et zones d’intervention",
+  "",
+  `- Expertise : ${expertise.join(", ")}.`,
+  `- Zones d’intervention : ${areas.join(", ")}.`,
+  "",
+  "## Contact",
+  "",
+  `- [Présenter un projet ou demander un devis](${baseUrl}/contact)`,
+  ...(site.contact.email ? [`- E-mail : ${site.contact.email}`] : []),
+  "",
+  "## Optional",
+  "",
+  ...otherPages.map(pageLink),
   "",
 ].join("\n");
 
