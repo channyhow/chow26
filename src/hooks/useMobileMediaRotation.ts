@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 /** One autoplay index for responsive media sequences; no carousel dependency. */
-export function useMobileMediaRotation(count: number, interval = 4500) {
+export function useMobileMediaRotation(count: number, interval = 3500) {
   const [active, setActive] = useState(0);
   const [enabled, setEnabled] = useState(false);
   const [paused, setPaused] = useState(false);
