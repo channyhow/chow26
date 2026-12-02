@@ -922,3 +922,18 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
 [data-page-id="home"] #home-opencall-preview {
   padding-block-end: clamp(80px, 12vw, 240px);
 }
+
+// Static HTML remains readable when the opening interaction cannot run.
+@media (scripting: none) {
+  html:has(.homeOpeningScene[data-expanded="false"]),
+  html:has(.homeOpeningScene[data-expanded="false"]) body {
+    overflow: visible !important;
+    overscroll-behavior: auto;
+  }
+  .homeOpeningScene .homeOpeningScene__mediaLink { display: none; }
+  .homeOpeningScene .homeOpeningScene__statementReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
