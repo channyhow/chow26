@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Media } from "@/components/content/Media";
 import { TextBlock } from "@/components/content/TextBlock";
@@ -15,18 +15,17 @@ export function HomeOpeningScene({ header, media }: HomeOpeningSceneProps) {
   const [expanded, setExpanded] = useState(false);
   const openingMedia = media[0];
 
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !openingMedia) { setExpanded(true); return; }
+    const timer = window.setTimeout(() => setExpanded(true), 650);
+    return () => window.clearTimeout(timer);
+  }, [openingMedia]);
+
   return (
     <div className="homeOpeningScene" data-expanded={expanded}>
       {openingMedia ? (
-        <button
-          type="button"
-          className="homeOpeningScene__mediaLink"
-          aria-expanded={expanded}
-          aria-controls="home-opening-statement"
-          aria-label="Découvrir le message de Chow Studio"
-          disabled={expanded}
-          onClick={() => setExpanded(true)}
-        >
+        <div className="homeOpeningScene__mediaLink" aria-hidden="true">
           <div className="homeOpeningScene__mediaStage">
             <Media
               media={openingMedia}
@@ -40,7 +39,7 @@ export function HomeOpeningScene({ header, media }: HomeOpeningSceneProps) {
               ))}
             </div>
           </div>
-        </button>
+        </div>
       ) : null}
 
       {header ? (
