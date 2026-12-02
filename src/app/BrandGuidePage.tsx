@@ -240,12 +240,13 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook #strategy .bookStrategySpread > p{max-width:65ch}
 .editorialBook #strategy .bookStrategy > div:first-child,.editorialBook #strategy .brandGuide__strategyGrid > div:first-child{border-top:0!important;padding-top:0!important}
 .editorialBook #strategy .bookStrategyImage{width:100%;margin:0}
-.editorialBook #strategy .bookStrategyImage img{display:block;width:100%;aspect-ratio: 2 / 1;object-fit:cover}
+.editorialBook #strategy .bookStrategyVisualPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:clamp(24px,5vw,80px)}
+.editorialBook #strategy .bookStrategyImage img{display:block;width:100%;height:auto}
 @media(min-width:768px){
 .editorialBook #strategy .bookStrategySpread{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
 .editorialBook #strategy .bookStrategySpread > .bookStrategy,.editorialBook #strategy .bookStrategySpread > .brandGuide__strategyGrid{grid-column:2}
 }
-@media(max-width:767px){.editorialBook #strategy .bookStrategyImage img{aspect-ratio:1}}
+@media(max-width:767px){.editorialBook #strategy .bookStrategyVisualPair{grid-template-columns:minmax(0,1fr)}}
     `}</style>
     <div className="bookViewport">
     {chapter === 0 && (<header className="brandGuide__hero bookCover">
@@ -267,7 +268,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
         ["Différenciation", "Direction artistique et développement front-end sur mesure au sein d’une même pratique indépendante. La création et la réalisation technique se nourrissent mutuellement.", ""]
       ].map(([label, description, note]) => <div key={label} ><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
       </div></div>
-      <figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_ORANGE.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure>
+      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_ORANGE.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure></div>
       <div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
       <div className="brandGuide__strategyGrid">
         {[
@@ -279,7 +280,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
           ["Simplicité", "Retirer ce qui ne sert pas l’idée sans lui enlever son caractère."]
         ].map(([label, description]) => <div key={label}><h4>{label}</h4>{label === "Simplicité" && <small style={{ display: "block", marginBottom: "8px" }}>Principe de travail</small>}<p>{description}</p></div>)}
       </div>
-      </div><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure><div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
+      </div><div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Personnalité</h3>
       <div className="brandGuide__strategyGrid">
         {["Structure / Organicité", "Technique / Sensibilité", "Audace / Retenue", "Numérique / Matière", "Maîtrise / Spontanéité", "Contemporain / Intemporel"].map(pair => <div key={pair} className="bookPersonalityRow"><h4><span>{pair.split(" / ")[0]}</span><span aria-hidden="true">/</span><span>{pair.split(" / ")[1]}</span></h4></div>)}
       </div>
