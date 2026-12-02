@@ -89,7 +89,7 @@ export function App() {
     return () => window.clearTimeout(timeout);
   }, []);
 
-  if (normalizePath(location.pathname) === "/branding") return <Suspense fallback={null}><Seo seo={{ title: "CHOW Studio | Charte de marque", robots: internalRobots }} slug="/branding" /><BrandGuidePage /></Suspense>;
+  if (normalizePath(location.pathname) === "/branding") return <Suspense fallback={null}><Seo seo={{ title: "Identité visuelle & charte graphique | CHOW Studio", description: "Découvrez la direction artistique et le système graphique de CHOW Studio.", image: "chow-brand-preview" }} slug="/branding" /><BrandGuidePage /></Suspense>;
 
   return <SiteShell>
     <ScrollManager />
