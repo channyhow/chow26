@@ -93,7 +93,7 @@ export function App() {
 
   return <SiteShell>
     <ScrollManager />
-    <AnimatePresence>{showInitialLoader && <RouteLoader />}</AnimatePresence>
+    <AnimatePresence>{showInitialLoader && normalizePath(location.pathname) !== "/" && <RouteLoader />}</AnimatePresence>
     <div className="routeTransition" key={location.pathname}>
       <Routes location={location}>
         <Route path="/system" element={<Suspense fallback={<RouteLoader />}><Seo seo={{ title: "System", robots: internalRobots }} slug="/system" /><SystemPage /><SystemReference /></Suspense>} />
