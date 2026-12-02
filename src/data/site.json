@@ -1,7 +1,7 @@
 {
   "site": {
     "id": "chow-studio",
-    "name": "Chow Studio",
+    "name": "CHOW STUDIO",
     "baseline": "Studio indépendant de création de sites internet, d’identité visuelle et de communication graphique, partout en France.",
     "url": "https://chow-studio.com",
     "defaultLocale": "fr",
@@ -9,10 +9,10 @@
       "fr"
     ],
     "seo": {
-      "defaultTitle": "Création de sites internet et identité visuelle | CHOW Studio",
-      "defaultDescription": "Studio indépendant de création de sites internet, logos et supports de communication. Basé en Île-de-France, CHOW Studio accompagne les entreprises partout en France, notamment à La Réunion.",
+      "defaultTitle": "Création de sites internet et identité visuelle | CHOW STUDIO",
+      "defaultDescription": "Studio indépendant de design graphique et web. Création de sites internet, identité visuelle et supports de communication en Île-de-France, à la Réunion et partout en France.",
       "defaultImage": "home-cover",
-      "imageAlt": "CHOW Studio, création de sites internet et identité visuelle",
+      "imageAlt": "CHOW STUDIO, création de sites internet et identité visuelle",
       "siteType": "website",
       "organizationType": "ProfessionalService",
       "twitterCard": "summary_large_image",
