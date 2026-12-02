@@ -74,7 +74,7 @@ const expertise = (seo.knowsAbout ?? []).filter(Boolean);
 const services = (seo.services ?? []).filter((service) => service.name);
 const pageLink = (page) => {
   const url = page.seo?.canonical ?? `${baseUrl}${page.slug}`;
-  const label = (page.seo?.title ?? page.id).replace(/\\s*\\|\\s*CHOW STUDIO$/i, "");
+  const label = (page.seo?.title ?? page.id).replace(/\s*\|\s*CHOW STUDIO$/i, "");
   return `- [${label}](${url})${page.seo?.description ? `: ${page.seo.description}` : ""}`;
 };
 const mainPages = indexablePages.filter((page) => ["/", "/studio", "/projets", "/contact", "/branding"].includes(page.slug));
