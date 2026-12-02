@@ -155,6 +155,7 @@
   .siteFooter__meta {
     display: grid;
     justify-content: stretch;
+    text-align: center;
     max-width: 100%;
     @include footer-meta-type;
   }
