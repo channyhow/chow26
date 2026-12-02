@@ -21,12 +21,17 @@ const internalRobots = { index: false, follow: false } as const;
 function normalizePath(pathname: string) { if (pathname === "/") return pathname; return pathname.replace(/\/+$/, ""); }
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useLayoutEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      return;
+      const reset = () => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        window.dispatchEvent(new Event("chow:scroll-reset"));
+      };
+      reset();
+      const frame = window.requestAnimationFrame(reset);
+      return () => window.cancelAnimationFrame(frame);
     }
 
     const id = decodeURIComponent(hash.slice(1));
@@ -39,7 +44,8 @@ function ScrollManager() {
       if (!target) return false;
 
       const targetTop = target.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: targetTop, left: 0, behavior: "auto" });
+      window.scrollTo({ top: targetTop, left: 0, behavior: "instant" });
+      window.dispatchEvent(new Event("chow:scroll-reset"));
       return true;
     };
 
@@ -66,7 +72,7 @@ function ScrollManager() {
       window.cancelAnimationFrame(frame);
       settleTimers.forEach(window.clearTimeout);
     };
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }
