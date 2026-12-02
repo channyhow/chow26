@@ -10,7 +10,7 @@ type MediaRotationProps = {
   sizes?: string;
 };
 
-export function MediaRotation({ items, className, interval = 4500, sizes = "100vw" }: MediaRotationProps) {
+export function MediaRotation({ items, className, interval = 3500, sizes = "100vw" }: MediaRotationProps) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
