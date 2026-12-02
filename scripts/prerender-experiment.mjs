@@ -10,8 +10,9 @@ const root = process.cwd();
 const pages = JSON.parse(await readFile(resolve(root, "src/data/pages.json"), "utf8"));
 const media = JSON.parse(await readFile(resolve(root, "src/data/media.json"), "utf8"));
 const collections = JSON.parse(await readFile(resolve(root, "src/data/collections.json"), "utf8"));
-const routes = [...pages, ...(collections.projects ?? []).map(p => ({ slug: p.href, seo: p.seo }))]
-  .filter(p => p.seo?.robots?.index !== false && p.slug !== "/link")
+const site = JSON.parse(await readFile(resolve(root, "src/data/site.json"), "utf8")).site;
+const routes = [...pages, { slug: "/branding" }, ...(collections.projects ?? []).map(p => ({ slug: p.href, seo: p.seo }))]
+  .filter(p => p.slug === "/link" || p.seo?.robots?.index !== false)
   .map(p => p.slug);
 let server;
 let browser;
@@ -30,11 +31,25 @@ try {
     if (!route.startsWith("/") || route.includes("..")) throw new Error("Invalid route: " + route);
     const response = await page.goto(new URL(route, origin).href, { waitUntil: "domcontentloaded" });
     if (!response?.ok()) throw new Error("Route failed: " + route);
-    await page.locator("#root main .page, #root main article, #root main h1").first().waitFor({ state: "attached", timeout: 20000 });
+    await page.locator("#root main .page, #root main article, #root main h1, #root article.editorialBook").first().waitFor({ state: "attached", timeout: 20000 });
     await page.locator("#root .loader").first().waitFor({ state: "detached", timeout: 20000 });
-    const snapshot = await page.locator("#root").evaluate((el, media) => {
+    const snapshot = await page.locator("#root").evaluate((el, { media, route, email }) => {
       const copy = el.cloneNode(true);
       copy.querySelectorAll("script, iframe, .loader").forEach(node => node.remove());
+      if (route === "/contact") {
+        const section = copy.querySelector("#contact-default") || copy.querySelector("main");
+        if (section) {
+          const p = document.createElement("p");
+          p.className = "staticContactFallback";
+          p.style.cssText = "padding:1rem; text-align:center";
+          p.append("Vous pouvez également me contacter directement par email à ");
+          const link = document.createElement("a");
+          link.href = "mailto:" + email;
+          link.textContent = email;
+          p.append(link, ".");
+          section.prepend(p);
+        }
+      }
       // Use existing poster artwork instead of inactive native video controls.
       copy.querySelectorAll("video[poster]").forEach(video => {
         const image = document.createElement("img");
@@ -81,7 +96,7 @@ try {
       });
       copy.querySelectorAll("header.header").forEach(node => node.removeAttribute("data-hidden"));
       return { html: copy.innerHTML, text: copy.textContent.trim(), headings: copy.querySelectorAll("h1,h2").length };
-    }, media);
+    }, { media, route, email: site.contact.email });
     if (snapshot.text.length < 150 || !snapshot.headings) throw new Error("Incomplete content: " + route);
     const file = resolve(root, "dist", route.slice(1), "index.html");
     const shell = await readFile(file, "utf8");
