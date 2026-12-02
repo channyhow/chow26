@@ -876,7 +876,7 @@
 }
 
 
-// Brandmark-only opening: deliberate scale, graphic colour, graceful exit.
+// Brandmark assembly: two opposing strokes meet without zooming.
 .homeOpeningScene__brandMotion {
   position: absolute;
   inset: 0;
@@ -884,34 +884,33 @@
   place-items: center;
   overflow: hidden;
   pointer-events: none;
-  transition: opacity 850ms ease;
+  transition: opacity 650ms ease;
 }
 .homeOpeningScene__brandmark {
-  width: min(94%, 120svh);
-  aspect-ratio: 1489.21 / 1100;
-  background-color: $color-accent;
-  mask: url("/assets/photos/brand/CHOWSTUDIO_Brandmark_Horizontal_Orange.svg") center / contain no-repeat;
-  animation: opening-graphic-scale 1650ms cubic-bezier(.22, 1, .36, 1) both,
-             opening-graphic-color 1650ms linear both;
+  display: block;
+  width: min(86%, 105svh);
+  height: auto;
+  overflow: visible;
+  fill: $color-accent;
+  animation: opening-ink 2050ms linear both;
 }
-@keyframes opening-graphic-scale {
-  0% { transform: scale(.64); }
-  100% { transform: scale(1.12); }
+.homeOpeningScene__stroke {
+  animation: opening-assemble 1450ms cubic-bezier(.22, 1, .36, 1) both;
 }
-@keyframes opening-graphic-color {
-  0%, 45% { background-color: $color-accent; }
-  46%, 100% { background-color: currentColor; }
+.homeOpeningScene__stroke--left { --entry-x: -110vw; }
+.homeOpeningScene__stroke--right { --entry-x: 110vw; }
+@keyframes opening-assemble {
+  from { transform: translateX(var(--entry-x)); }
+  to { transform: translateX(0); }
+}
+@keyframes opening-ink {
+  0%, 78% { fill: $color-accent; }
+  79%, 100% { fill: currentColor; }
 }
 .homeOpeningScene[data-expanded="true"] {
   .homeOpeningScene__brandMotion { opacity: 0; }
-  .homeOpeningScene__brandmark {
-    animation: opening-graphic-exit 1100ms cubic-bezier(.4, 0, .2, 1) both;
-    background-color: currentColor;
-  }
-}
-@keyframes opening-graphic-exit {
-  from { transform: scale(1.12); }
-  to { transform: scale(1.65); }
+  .homeOpeningScene__mediaStage { transition-delay: 450ms; }
+  .homeOpeningScene__statementReveal { transition-delay: 850ms; }
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .homeOpeningScene .homeOpeningScene__mediaLink { display: none; }
