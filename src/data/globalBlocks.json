@@ -304,9 +304,9 @@
     "className": "home-preview home-preview--contact",
     "content": {
       "header": {
-        "title": "Quelque chose doit évoluer ?",
+        "title": "Un projet en tête ?",
         "text": [
-          "Un **site internet** à créer ou refaire, une **identité visuelle** à clarifier, des **supports de communication** à concevoir ou des **outils digitaux** à ajouter. Parlez-moi de ce dont votre activité a besoin."
+          "Un logo à créer, un site internet à repenser ou une communication visuelle à faire évoluer ? Parlons de votre projet."
         ],
         "links": [
           "talk-project"
