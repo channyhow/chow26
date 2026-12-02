@@ -8,6 +8,7 @@ import { preview } from "vite";
 let origin = process.env.PRERENDER_ORIGIN;
 const root = process.cwd();
 const pages = JSON.parse(await readFile(resolve(root, "src/data/pages.json"), "utf8"));
+const media = JSON.parse(await readFile(resolve(root, "src/data/media.json"), "utf8"));
 const collections = JSON.parse(await readFile(resolve(root, "src/data/collections.json"), "utf8"));
 const routes = [...pages, ...(collections.projects ?? []).map(p => ({ slug: p.href, seo: p.seo }))]
   .filter(p => p.seo?.robots?.index !== false && p.slug !== "/link")
@@ -23,18 +24,53 @@ try {
   browser = await chromium.launch();
   const context = await browser.newContext({ reducedMotion: "reduce", serviceWorkers: "block", viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
+  // Never capture expiring signed Mux credentials or depend on external players.
+  await context.route("**/.netlify/functions/mux-token?*", route => route.abort());
   for (const route of new Set(routes)) {
     if (!route.startsWith("/") || route.includes("..")) throw new Error("Invalid route: " + route);
     const response = await page.goto(new URL(route, origin).href, { waitUntil: "domcontentloaded" });
     if (!response?.ok()) throw new Error("Route failed: " + route);
     await page.locator("#root main .page, #root main article, #root main h1").first().waitFor({ state: "attached", timeout: 20000 });
     await page.locator("#root .loader").first().waitFor({ state: "detached", timeout: 20000 });
-    const snapshot = await page.locator("#root").evaluate(el => {
+    const snapshot = await page.locator("#root").evaluate((el, media) => {
       const copy = el.cloneNode(true);
       copy.querySelectorAll("script, iframe, .loader").forEach(node => node.remove());
+      // Use existing poster artwork instead of inactive native video controls.
+      copy.querySelectorAll("video[poster]").forEach(video => {
+        const image = document.createElement("img");
+        image.className = video.className;
+        image.setAttribute("style", video.getAttribute("style") || "");
+        image.src = video.getAttribute("poster");
+        const record = Object.values(media).find(item => item.src === video.getAttribute("src"));
+        image.alt = record?.alt || "";
+        image.loading = "lazy";
+        video.replaceWith(image);
+      });
+      // Mux containers cannot initialize without JavaScript. Match their accessible
+      // labels to the existing media registry and use project-specific artwork.
+      const fallbackKeys = {
+        "atmosphere_mobile-vid": "atmosphere-mobile-solo",
+        "mdk-logo-evolution": "mdk-seo",
+        "mdk-color-palette": "mdk-poster",
+        "mdk-heartbeat": "mdk-seo",
+        "mdk-heart-sea": "mdk-wall-poster",
+        "mdk-rings": "mdk-poster"
+      };
+      copy.querySelectorAll('.media[data-media-type="mux"] [role="img"]').forEach(container => {
+        const record = Object.values(media).find(item => item.type === "mux" && item.alt === container.getAttribute("aria-label"));
+        const fallback = record && media[fallbackKeys[record.id]];
+        container.replaceChildren();
+        if (!fallback?.src) return;
+        const image = document.createElement("img");
+        image.src = fallback.src;
+        image.alt = "";
+        image.loading = "lazy";
+        image.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+        container.append(image);
+      });
       // Normalize transient animation state only in the static snapshot.
       copy.querySelectorAll("[style]").forEach(node => {
-        if (node.style.opacity === "0") node.style.removeProperty("opacity");
+        if (node.style.opacity && Number(node.style.opacity) < 1) node.style.opacity = "1";
         if (node.matches(".textBlock, .textBlock *, .section__scrollLayer")) {
           node.style.removeProperty("transform");
           node.style.removeProperty("filter");
@@ -45,7 +81,7 @@ try {
       });
       copy.querySelectorAll("header.header").forEach(node => node.removeAttribute("data-hidden"));
       return { html: copy.innerHTML, text: copy.textContent.trim(), headings: copy.querySelectorAll("h1,h2").length };
-    });
+    }, media);
     if (snapshot.text.length < 150 || !snapshot.headings) throw new Error("Incomplete content: " + route);
     const file = resolve(root, "dist", route.slice(1), "index.html");
     const shell = await readFile(file, "utf8");
