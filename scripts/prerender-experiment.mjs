@@ -1,19 +1,26 @@
-// Experimental browser prerender. Run after npm run build against a local preview.
+// Experimental browser prerender. Starts its own preview unless PRERENDER_ORIGIN is set.
 // Requires Playwright and its Chromium browser; deliberately not wired into postbuild yet.
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
+import { preview } from "vite";
 
-const origin = process.env.PRERENDER_ORIGIN || "http://127.0.0.1:4173";
+let origin = process.env.PRERENDER_ORIGIN;
 const root = process.cwd();
 const pages = JSON.parse(await readFile(resolve(root, "src/data/pages.json"), "utf8"));
 const collections = JSON.parse(await readFile(resolve(root, "src/data/collections.json"), "utf8"));
 const routes = [...pages, ...(collections.projects ?? []).map(p => ({ slug: p.href, seo: p.seo }))]
   .filter(p => p.seo?.robots?.index !== false && p.slug !== "/link")
   .map(p => p.slug);
-const browser = await chromium.launch();
+let server;
+let browser;
 const snapshots = [];
 try {
+  if (!origin) {
+    server = await preview({ preview: { host: "127.0.0.1", port: 4174, strictPort: true, open: false } });
+    origin = "http://127.0.0.1:4174";
+  }
+  browser = await chromium.launch();
   const context = await browser.newContext({ reducedMotion: "reduce", serviceWorkers: "block", viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   for (const route of new Set(routes)) {
@@ -52,5 +59,7 @@ try {
   }
   console.log(process.argv.includes("--write") ? "Snapshots written" : "Dry run complete; no files modified");
 } finally {
-  await browser.close();
+  try { await browser?.close(); } finally {
+    if (server) await new Promise((resolve, reject) => server.httpServer.close(error => error ? reject(error) : resolve()));
+  }
 }
