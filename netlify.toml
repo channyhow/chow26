@@ -1,5 +1,5 @@
 [build]
-  command = "npx --no-install playwright install --with-deps chromium && npm run build:prerender"
+  command = "npx --no-install playwright install chromium && npm run build:prerender"
   publish = "dist"
 
 [build.environment]
