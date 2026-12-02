@@ -870,8 +870,9 @@
     visibility: hidden;
     transition: opacity 450ms ease, visibility 450ms;
     &[data-active="true"] { opacity: 1; visibility: visible; z-index: 1; }
-    > * { width: 100%; height: 100%; margin: 0; }
-    img, picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+    > .media, .media__frame { width: 100%; height: 100%; margin: 0; padding: 0; aspect-ratio: auto; min-height: 0; max-height: none; }
+    .media__frame { position: relative; overflow: hidden; }
+    .media__asset { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover !important; object-position: center center !important; }
   }
   @media (prefers-reduced-motion: reduce) { .mediaRotation__slide { transition: none; } }
 }
@@ -881,7 +882,7 @@
   gap: clamp(24px, 4vw, 64px);
   min-height: 0;
 }
-#home-opencall-preview .homeOpenCall__details { grid-area: auto; min-width: 0; align-self: end; }
+#home-opencall-preview .homeOpenCall__details { grid-area: auto; min-width: 0; align-self: center; }
 #home-opencall-preview .homeBrandPreview__rotation { grid-row: 1; }
 @include desktop-up {
   #home-opencall-preview .homeOpenCall__composition { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.5vw, 24px); }
