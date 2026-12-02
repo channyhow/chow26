@@ -96,12 +96,12 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/branding"
+  for = "/branding/moodboards"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/liens"
+  for = "/link"
   [headers.values]
     X-Robots-Tag = "noindex, follow"
 
