@@ -2,14 +2,6 @@
 @use "../foundation/typography" as *;
 @use "../foundation/tokens" as *;
 
-// Keep the document locked before the opening interaction, including
-// before React's effect runs. This rule disappears as soon as it expands.
-html:has(.homeOpeningScene[data-expanded="false"]),
-html:has(.homeOpeningScene[data-expanded="false"]) body {
-  overflow: hidden !important;
-  overscroll-behavior: none;
-}
-
 /* Home owns composition and deliberate art direction only.
    Panel mechanics and shared interaction stay foundation-owned. */
 
@@ -38,7 +30,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
   background: transparent;
   color: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: default;
   container-type: inline-size;
 
   &:focus-visible {
@@ -83,15 +75,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
 }
 // Opening hover uses the brand accent; expanded panels retain the soft beige surface.
 
-.homeOpeningScene[data-expanded="false"] .homeOpeningScene__mediaLink {
-  &:hover,
-  &:focus-visible {
-    .homeOpeningScene__media { opacity: $opacity-muted; }
-    .homeOpeningScene__mediaPanel { background-color: $color-accent; }
-  }
-}
-
-.homeOpeningScene[data-expanded="false"] .homeOpeningScene__mediaPanel:hover {
+.homeOpeningScene[data-expanded="false"] .homeOpeningScene__mediaPanel {
   background-color: $color-accent;
 }
 
@@ -106,7 +90,7 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
   .homeOpeningScene__statementReveal {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 1050ms;
+    transition-delay: 450ms;
   }
   .homeOpeningScene__mediaStage {
     height: calc((100cqw - 11 * #{$space-3}) / 12);
@@ -936,4 +920,11 @@ html:has(.homeOpeningScene[data-expanded="false"]) body {
     transform: none;
     transition: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homeOpeningScene__mediaStage,
+  .homeOpeningScene__media,
+  .homeOpeningScene__mediaPanel,
+  .homeOpeningScene__statementReveal { transition: none !important; }
 }
