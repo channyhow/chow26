@@ -69,7 +69,7 @@ const sitemap = [
   "",
 ].join("\n");
 
-const areas = (seo.areaServed ?? []).map((area) => area.name).filter(Boolean);
+const areas = (seo.areaServed ?? []).map((area) => area.name === "La Réunion" ? "la Réunion" : area.name).filter(Boolean);
 const expertise = (seo.knowsAbout ?? []).filter(Boolean);
 const services = (seo.services ?? []).filter((service) => service.name);
 const pageLink = (page) => {
