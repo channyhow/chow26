@@ -18,6 +18,7 @@ import { EditorialGrid, EditorialGridItem } from "@/components/layout/EditorialG
 import { ScrollScene } from "@/components/layout/ScrollScene";
 import { Split } from "@/components/layout/Split";
 import { HomeOpeningScene } from "@/components/section/HomeOpeningScene";
+import { MediaRotation } from "@/components/content/MediaRotation";
 import { HomeDigitalRotation } from "@/components/section/HomeDigitalRotation";
 import { StudioIntroMedia } from "@/components/section/StudioIntroMedia";
 
@@ -219,7 +220,7 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
           {mediaItems.map((item) => <Media key={item.id} media={item} sizes="(min-width: 64rem) 42vw, 100vw" />)}
         </div>
       : null;
-    const splitSecondary = homeServiceMedia ?? (splitItemMedia ? <Media media={splitItemMedia} sizes="(min-width: 64rem) 50vw, 100vw" /> : secondary);
+    const splitSecondary = block.id === "home-opencall-preview" && mediaItems.length > 1 ? <MediaRotation items={mediaItems} interval={4500} sizes="(min-width: 64rem) 55vw, 100vw" /> : homeServiceMedia ?? (splitItemMedia ? <Media media={splitItemMedia} sizes="(min-width: 64rem) 50vw, 100vw" /> : secondary);
     // Multiple media share the same media region; a single image remains unchanged.
     const studioMediaItems = resolveMediaList(splitItem?.media);
     const studioMedia = studioMediaItems.length > 1
