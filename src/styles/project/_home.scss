@@ -44,65 +44,23 @@
   width: 100%;
   height: calc(100svh - (2 * #{$padding-block}));
   overflow: hidden;
-  transition: height 1500ms cubic-bezier(.76, 0, .18, 1) 260ms;
+  transition: height 1100ms cubic-bezier(.76, 0, .18, 1);
 }
-.homeOpeningScene__mediaGrid {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: $space-3;
-  pointer-events: none;
-}
-.homeOpeningScene__mediaPanel {
-  min-width: 0;
-  background: transparent;
-  transition: background-color 750ms cubic-bezier(.22, 1, .36, 1) 320ms;
-}
-// Opening hover uses the brand accent; expanded panels retain the soft beige surface.
-
-.homeOpeningScene[data-expanded="false"] .homeOpeningScene__mediaPanel {
-  background-color: $color-accent;
-}
-
 .homeOpeningScene__statementReveal {
-  padding-top: $margin-group;
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 900ms $ease-soft, transform 900ms $ease-soft;
+  transition: opacity 850ms $ease-soft, transform 850ms $ease-soft;
 }
-
 .homeOpeningScene[data-expanded="true"] {
+  .homeOpeningScene__mediaStage { height: 0; }
   .homeOpeningScene__statementReveal {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 450ms;
-  }
-  .homeOpeningScene__mediaStage {
-    height: calc((100cqw - 11 * #{$space-3}) / 12);
-  }
-  .homeOpeningScene__mediaGrid {
-    grid-template-rows: 1fr;
-  }
-  .homeOpeningScene__mediaPanel {
-    aspect-ratio: 1;
-    background-color: $color-surface-beige;
+    transition-delay: 400ms;
   }
 }
 @include mobile-down {
-  .homeOpeningScene__mediaGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .homeOpeningScene__mediaPanel:nth-child(n + 7) { display: none; }
-  .homeOpeningScene[data-expanded="true"] .homeOpeningScene__mediaStage {
-    height: calc((100cqw - 5 * #{$space-3}) / 6);
-  }
   .homeOpeningScene__statementReveal { padding-bottom: $space-4; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .homeOpeningScene__mediaStage,
-  .homeOpeningScene__mediaPanel,
-  .homeOpeningScene__statementReveal { transition: none; }
 }
 // One or several Home service mockups share the same editorial media column.
 #home-services .homeServices__mediaList {
@@ -918,10 +876,7 @@
 }
 
 
-// Experimental opening: oversized graphic mark on the existing theme surface.
-.homeOpeningScene[data-expanded="false"] .homeOpeningScene__mediaPanel {
-  background: transparent;
-}
+// Brandmark-only opening: deliberate scale, graphic colour, graceful exit.
 .homeOpeningScene__brandMotion {
   position: absolute;
   inset: 0;
@@ -929,34 +884,40 @@
   place-items: center;
   overflow: hidden;
   pointer-events: none;
-  transition: opacity 400ms ease;
+  transition: opacity 850ms ease;
 }
 .homeOpeningScene__brandmark {
-  width: min(94%, 145vh);
+  width: min(94%, 120svh);
   aspect-ratio: 1489.21 / 1100;
   background-color: $color-accent;
   mask: url("/assets/photos/brand/CHOWSTUDIO_Brandmark_Horizontal_Orange.svg") center / contain no-repeat;
-  animation: opening-graphic-color 1250ms linear both;
+  animation: opening-graphic-scale 1650ms cubic-bezier(.22, 1, .36, 1) both,
+             opening-graphic-color 1650ms linear both;
+}
+@keyframes opening-graphic-scale {
+  0% { transform: scale(.64); }
+  100% { transform: scale(1.12); }
 }
 @keyframes opening-graphic-color {
-  0%, 32% { background-color: $color-accent; }
-  33%, 65% { background-color: currentColor; }
-  66%, 100% { background-color: $color-accent; }
+  0%, 45% { background-color: $color-accent; }
+  46%, 100% { background-color: currentColor; }
 }
 .homeOpeningScene[data-expanded="true"] {
   .homeOpeningScene__brandMotion { opacity: 0; }
   .homeOpeningScene__brandmark {
-    animation: opening-graphic-exit 400ms cubic-bezier(.76, 0, .18, 1) both;
+    animation: opening-graphic-exit 1100ms cubic-bezier(.4, 0, .2, 1) both;
+    background-color: currentColor;
   }
-  .homeOpeningScene__mediaStage { transition: height 550ms cubic-bezier(.76, 0, .18, 1) 400ms; }
-  .homeOpeningScene__statementReveal { transition-delay: 550ms; transition-duration: 450ms; }
 }
 @keyframes opening-graphic-exit {
-  from { transform: scale(1); }
-  to { transform: scale(1.35); }
+  from { transform: scale(1.12); }
+  to { transform: scale(1.65); }
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {
-  .homeOpeningScene__brandMotion { display: none; }
-  .homeOpeningScene[data-expanded="true"] .homeOpeningScene__mediaStage,
-  .homeOpeningScene[data-expanded="true"] .homeOpeningScene__statementReveal { transition: none; }
+  .homeOpeningScene .homeOpeningScene__mediaLink { display: none; }
+  .homeOpeningScene .homeOpeningScene__statementReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
