@@ -285,11 +285,10 @@
     "color": "accent",
     "content": {
       "header": {
-        "eyebrow": "Parler d’un projet",
-        "title": "Quelques lignes suffisent pour commencer.",
+        "title": "Parlons de votre projet.",
         "text": [
-          "Vous avez un projet de **site internet**, d’**identité visuelle** ou de **supports de communication** ? Que votre idée soit déjà précise ou encore en réflexion, vous n’avez pas besoin de tout définir avant de me contacter.",
-          "Racontez-moi **ce que vous avez en tête**, votre univers, ce qui existe déjà et ce que vous aimeriez créer ou faire évoluer. Ces premières informations me permettront de mieux comprendre **votre vision**, vos besoins et de préparer notre premier échange."
+          "Un projet de **site internet**, d’**identité visuelle** ou de **communication visuelle** ?",
+          "Présentez-moi votre activité et vos besoins. Nous définirons ensemble la suite."
         ]
       },
       "form": "contact"
