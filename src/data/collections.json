@@ -51,8 +51,8 @@
         "atmosphere-mobile-solo"
       ],
       "seo": {
-        "title": "Atmosphere | Site d’architecture intérieure | Chow Studio",
-        "description": "Étude de cas web pour un studio d’architecture intérieure : direction artistique éditoriale, hiérarchie des projets et expérience responsive par Chow Studio.",
+        "title": "Atmosphere | Web design pour studio d’architecture intérieure | CHOW STUDIO",
+        "description": "Étude de cas web pour un studio d’architecture intérieure : direction artistique éditoriale, hiérarchie des projets et expérience responsive par CHOW STUDIO.",
         "image": "atmosphere-laptop"
       },
       "subtitle": "Une présence digitale qui laisse l’architecture prendre la parole."
@@ -113,8 +113,8 @@
         "mdk-logo-evolution"
       ],
       "seo": {
-        "title": "Mois du Kèr | Logo & identité visuelle | Chow Studio",
-        "description": "Le Kèr, imaginé autour du lien à La Réunion, devient le point de départ de l’identité visuelle d’une campagne de prévention cardiovasculaire.",
+        "title": "Mois du Kèr | Création de logo et identité visuelle à la Réunion | CHOW STUDIO",
+        "description": "Le Kèr, imaginé autour du lien à la Réunion, devient le point de départ de l’identité visuelle d’une campagne de prévention cardiovasculaire.",
         "image": "mdk-seo",
         "imageAlt": "Mois du Kèr | identité visuelle de la campagne de prévention cardiovasculaire."
       },
@@ -172,8 +172,8 @@
         "kuro-mobile"
       ],
       "seo": {
-        "title": "Kuro | Web design pour restaurant | Chow Studio",
-        "description": "Étude de cas d’un site de restaurant japonais à Paris : direction visuelle, UX de réservation et intégration frontend par Chow Studio.",
+        "title": "Kuro | Web design pour restaurant japonais | CHOW STUDIO",
+        "description": "Étude de cas d’un site de restaurant japonais à Paris : direction visuelle, UX de réservation et intégration frontend par CHOW STUDIO.",
         "image": "kuro-seo",
         "imageAlt": "Kuro | web design et expérience de réservation pour un restaurant japonais."
       },
@@ -231,15 +231,15 @@
         "sasha-mobile"
       ],
       "seo": {
-        "title": "Sasha Yoga Flow | Site yoga & réservation | Chow Studio",
-        "description": "Étude de cas web pour Sasha Yoga Flow : expérience mobile-first, présentation des cours et parcours vers la réservation conçus par Chow Studio.",
+        "title": "Sasha Yoga Flow | Site internet pour studio de yoga | CHOW STUDIO",
+        "description": "Étude de cas web pour Sasha Yoga Flow : expérience mobile-first, présentation des cours et parcours vers la réservation conçus par CHOW STUDIO.",
         "image": "sasha-laptop"
       },
       "subtitle": "Un parcours plus simple, du premier cours à la réservation."
     },
     {
       "id": "maloya",
-      "eyebrow": "Musique · 2026 · Concept",
+      "eyebrow": "Musique · 2026",
       "title": "Maloya",
       "text": [
         "Une plateforme immersive où vidéos, concerts et univers visuel trouvent la même scène.",
@@ -289,8 +289,8 @@
         "maloya-mobile"
       ],
       "seo": {
-        "title": "Maloya | Concept de site pour groupe de musique | Chow Studio",
-        "description": "Concept de plateforme musicale immersive : vidéo, dates, contenus et expérience mobile réunis dans une direction digitale par Chow Studio.",
+        "title": "Maloya | Site internet pour groupe de musique | CHOW STUDIO",
+        "description": "Plateforme musicale immersive : vidéo, dates, contenus et expérience mobile réunis dans une direction digitale par CHOW STUDIO.",
         "image": "maloya-tablet"
       },
       "subtitle": "Une scène digitale pour réunir musique, images et mouvement."
@@ -344,7 +344,7 @@
         "ravine-homepage"
       ],
       "seo": {
-        "title": "Ravine | Identité visuelle | Chow Studio",
+        "title": "Ravine | Identité visuelle et direction artistique | CHOW STUDIO",
         "description": "Étude de cas d’identité visuelle : logo, typographie, palette et déclinaisons print et digitales conçues comme un système cohérent.",
         "image": "ravine-business-card"
       },
@@ -352,7 +352,7 @@
     },
     {
       "id": "ravine-web",
-      "eyebrow": "Éditorial digital · La Réunion · 2024",
+      "eyebrow": "Éditorial digital · la Réunion · 2024",
       "title": "Ravine | Web",
       "text": [
         "Une exploration web inspirée par les paysages et les récits de La Réunion, entre structure et immersion.",
@@ -398,15 +398,15 @@
         "ravine-desktop"
       ],
       "seo": {
-        "title": "Ravine | Web design éditorial | Chow Studio",
-        "description": "Exploration web éditoriale autour de La Réunion : storytelling, direction artistique et développement frontend par Chow Studio.",
+        "title": "Ravine | Web design éditorial autour de la Réunion | CHOW STUDIO",
+        "description": "Exploration web éditoriale autour de la Réunion : storytelling, direction artistique et développement frontend par CHOW STUDIO.",
         "image": "ravine-laptop"
       },
       "subtitle": "Un paysage réunionnais traduit en expérience digitale."
     },
     {
       "id": "randorunoi",
-      "eyebrow": "Trail & territoire · La Réunion · 2025",
+      "eyebrow": "Trail & territoire · la Réunion · 2025",
       "title": "RandoRunOi",
       "text": [
         "Une série d’affiches ancrée dans les reliefs réunionnais.",
@@ -459,15 +459,15 @@
         "randorun-masters"
       ],
       "seo": {
-        "title": "RandoRunOi | Direction visuelle trail | Chow Studio",
-        "description": "Série de cinq affiches pour des événements de trail à La Réunion : direction visuelle, territoire et cohérence de campagne par Chow Studio.",
+        "title": "RandoRunOi | Création d’affiches de trail à la Réunion | CHOW STUDIO",
+        "description": "Série de cinq affiches pour des événements de trail à la Réunion : direction visuelle, territoire et cohérence de campagne par CHOW STUDIO.",
         "image": "randorun-poster"
       },
       "subtitle": "Une série d’affiches portée par les reliefs de La Réunion."
     },
     {
       "id": "structure",
-      "eyebrow": "Architecture · 2026 · Concept",
+      "eyebrow": "Architecture · 2026",
       "title": "Structure",
       "text": [
         "Une exploration rationnelle : grille nette, hiérarchie franche, navigation directe."
@@ -512,15 +512,15 @@
         "structure-mobile-multi"
       ],
       "seo": {
-        "title": "Structure | Concept de site d’architecture | Chow Studio",
-        "description": "Concept web pour studio d’architecture : grille, hiérarchie et navigation directe explorées par Chow Studio.",
+        "title": "Structure | Web design pour studio d’architecture | CHOW STUDIO",
+        "description": "Web design pour studio d’architecture : grille, hiérarchie et navigation directe explorées par CHOW STUDIO.",
         "image": "structure-laptop"
       },
       "subtitle": "Une grille claire pour laisser parler l’architecture."
     },
     {
       "id": "contraste",
-      "eyebrow": "Architecture · 2026 · Concept",
+      "eyebrow": "Architecture · 2026",
       "title": "Contraste",
       "text": [
         "Une interface sobre et mesurée, construite autour des espaces blancs et du rythme des projets."
@@ -565,8 +565,8 @@
         "contraste-mobile"
       ],
       "seo": {
-        "title": "Contraste | Concept web architecture | Chow Studio",
-        "description": "Concept de site pour cabinet d’architecture : espaces blancs, hiérarchie des projets et direction visuelle sobre par Chow Studio.",
+        "title": "Contraste | Web design pour cabinet d’architecture | CHOW STUDIO",
+        "description": "Web design pour cabinet d’architecture : espaces blancs, hiérarchie des projets et direction visuelle sobre par CHOW STUDIO.",
         "image": "contraste-laptop"
       },
       "subtitle": "L’espace et le contraste au service des projets."
