@@ -19,13 +19,14 @@ const site = siteData.site;
 const seo = site.seo;
 const pwa = site.pwa;
 const baseUrl = site.url.replace(/\/$/, "");
-const privateRoutes = ["/link", "/system", "/branding", "/netlify-forms.html"];
+const privateRoutes = ["/system", "/branding/moodboards", "/netlify-forms.html"];
 const projectPages = (collections.projects ?? []).map((project) => ({
   id: `project-${project.id}`,
   slug: project.href,
   seo: project.seo,
 }));
-const indexablePages = [...pages, ...projectPages].filter(
+const brandbook = { id: "brandbook", slug: "/branding", seo: { title: "Identité visuelle & charte graphique | CHOW Studio", description: "Découvrez la direction artistique et le système graphique de CHOW Studio.", image: "chow-brand-preview" } };
+const indexablePages = [...pages, ...projectPages, brandbook].filter(
   (page) => page.seo?.robots?.index !== false && !privateRoutes.includes(page.slug),
 );
 
