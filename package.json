@@ -16,7 +16,8 @@
     "security:audit": "node scripts/security-audit.mjs && npm audit --audit-level=high",
     "check": "npm run typecheck && npm run lint && npm run security:audit && npm run build",
     "content:audit": "node scripts/audit-content.mjs",
-    "postbuild": "node scripts/render-static-seo.mjs"
+    "postbuild": "node scripts/render-static-seo.mjs",
+    "build:prerender": "npm run build && node scripts/prerender-experiment.mjs --write"
   },
   "dependencies": {
     "clsx": "2.1.1",
