@@ -107,7 +107,7 @@ function seoIndexPlugin(): Plugin {
         "@type": "Person",
         "@id": creatorId,
         name: site.credits.name,
-        ...(sameAs.length ? { sameAs } : {}),
+        jobTitle: "Designer graphique et web",
         worksFor: { "@id": businessId },
       }
     : undefined;
@@ -121,6 +121,7 @@ function seoIndexPlugin(): Plugin {
     ...(site.contact.email ? { email: site.contact.email } : {}),
     ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
     image: imageUrl,
+    logo: `${siteUrl}/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg`,
     ...(sameAs.length ? { sameAs } : {}),
     ...(creator ? { founder: { "@id": creatorId } } : {}),
     ...(site.contact.address.city || site.contact.address.country
@@ -148,6 +149,8 @@ function seoIndexPlugin(): Plugin {
                 name: service.name,
                 ...(service.description ? { description: service.description } : {}),
                 provider: { "@id": businessId },
+                areaServed,
+                audience: { "@type": "BusinessAudience", audienceType: "Entreprises, TPE et indépendants" },
               },
             })),
           },
