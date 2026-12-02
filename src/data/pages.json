@@ -3,8 +3,8 @@
     "id": "home",
     "slug": "/",
     "seo": {
-      "title": "Création de sites internet et identité visuelle | CHOW Studio",
-      "description": "Studio indépendant de création de sites internet, logos et supports de communication. Basé en Île-de-France, CHOW Studio accompagne les entreprises partout en France, notamment à La Réunion.",
+      "title": "Création de sites internet et identité visuelle | CHOW STUDIO",
+      "description": "Studio indépendant de design graphique et web. Création de sites internet, identité visuelle et supports de communication en Île-de-France, à la Réunion et partout en France.",
       "image": "/assets/photos/work/atmosphere/atmosphere__laptop.jpg"
     },
     "blocks": [
@@ -62,8 +62,8 @@
     "id": "projects",
     "slug": "/projets",
     "seo": {
-      "title": "Projets sélectionnés | Chow Studio",
-      "description": "Découvrez les projets de Chow Studio en design web, identité visuelle, UX/UI, direction artistique et développement frontend.",
+      "title": "Portfolio design graphique et web | CHOW STUDIO",
+      "description": "Découvrez les projets de CHOW STUDIO en identité visuelle, direction artistique, branding et création de sites internet sur mesure.",
       "image": "/assets/photos/work/sashayogaflow/laptop_natural_bgsasha.jpg"
     },
     "blocks": [
@@ -111,8 +111,8 @@
     "id": "studio",
     "slug": "/studio",
     "seo": {
-      "title": "Studio, services & approche | Chow Studio",
-      "description": "Découvrez les services de CHOW Studio : création et refonte de sites internet, identité visuelle et supports de communication pour les entreprises partout en France.",
+      "title": "Design graphique, branding et création web | CHOW STUDIO",
+      "description": "Création de logos, chartes graphiques, sites vitrines sur mesure, refonte de sites internet et supports de communication pour les professionnels.",
       "image": "/assets/photos/portrait shot.jpg"
     },
     "blocks": [
@@ -202,8 +202,8 @@
     "id": "approach-legacy",
     "slug": "/approche",
     "seo": {
-      "title": "Studio | Chow Studio",
-      "description": "Services, approche et studio Chow Studio.",
+      "title": "Studio | CHOW STUDIO",
+      "description": "Services, approche et studio CHOW STUDIO.",
       "robots": {
         "index": false,
         "follow": true
@@ -282,8 +282,8 @@
     "id": "journal-archive",
     "slug": "/journal",
     "seo": {
-      "title": "Journal | Chow Studio",
-      "description": "Archives éditoriales de Chow Studio.",
+      "title": "Journal | CHOW STUDIO",
+      "description": "Archives éditoriales de CHOW STUDIO.",
       "robots": {
         "index": false,
         "follow": false
@@ -334,7 +334,7 @@
     "id": "journal-site-clair",
     "slug": "/journal/site-web-clair",
     "seo": {
-      "title": "Rendre un site web plus clair avant de le redesign | Chow Studio",
+      "title": "Rendre un site web plus clair avant de le redesign | CHOW STUDIO",
       "description": "Navigation, hiérarchie et contenu : les questions à résoudre avant une refonte visuelle.",
       "robots": {
         "index": false,
@@ -372,7 +372,7 @@
     "id": "journal-identite-systeme",
     "slug": "/journal/identite-visuelle-systeme",
     "seo": {
-      "title": "Une identité visuelle doit fonctionner comme un système | Chow Studio",
+      "title": "Une identité visuelle doit fonctionner comme un système | CHOW STUDIO",
       "description": "Logo, typographie, couleur, image et règles d’usage : une identité visuelle pensée comme système.",
       "robots": {
         "index": false,
@@ -410,7 +410,7 @@
     "id": "journal-design-developpement",
     "slug": "/journal/design-et-developpement",
     "seo": {
-      "title": "Pourquoi rapprocher design et développement frontend | Chow Studio",
+      "title": "Pourquoi rapprocher design et développement frontend | CHOW STUDIO",
       "description": "Design, UX et développement frontend pensés ensemble.",
       "robots": {
         "index": false,
@@ -448,8 +448,8 @@
     "id": "contact",
     "slug": "/contact",
     "seo": {
-      "title": "Parler d’un projet | Chow Studio",
-      "description": "Vous avez besoin d’un site, d’une identité visuelle ou d’une refonte ? Présentez votre projet à Chow Studio et commençons par clarifier le besoin."
+      "title": "Contact et devis | CHOW STUDIO",
+      "description": "Un projet de site internet, d’identité visuelle ou de communication visuelle ? Échangeons sur vos besoins. Prestations partout en France."
     },
     "blocks": [
       {
@@ -510,10 +510,10 @@
     "id": "link",
     "slug": "/link",
     "seo": {
-      "title": "Liens | CHOW Studio",
-      "description": "Découvrez les services, les projets et la charte graphique de CHOW Studio.",
+      "title": "Liens | CHOW STUDIO",
+      "description": "Découvrez les services, les projets et la charte graphique de CHOW STUDIO.",
       "image": "chow-brand-preview",
-      "imageAlt": "Identité visuelle de CHOW Studio.",
+      "imageAlt": "Identité visuelle de CHOW STUDIO.",
       "robots": {
         "index": false,
         "follow": true
@@ -565,8 +565,8 @@
     "slug": "/mentions-legales",
     "variant": "editorial",
     "seo": {
-      "title": "Mentions légales & conditions de vente | Chow Studio",
-      "description": "Mentions légales, propriété intellectuelle et conditions de vente des prestations de Chow Studio."
+      "title": "Mentions légales & conditions de vente | CHOW STUDIO",
+      "description": "Mentions légales, propriété intellectuelle et conditions de vente des prestations de CHOW STUDIO."
     },
     "blocks": [
       {
@@ -614,8 +614,8 @@
     "slug": "/cgv",
     "variant": "editorial",
     "seo": {
-      "title": "Conditions générales de vente | Chow Studio",
-      "description": "Consultez les conditions générales de vente de Chow Studio pour les prestations de design, identité visuelle, UX/UI et développement frontend destinées aux clients professionnels."
+      "title": "Conditions générales de vente | CHOW STUDIO",
+      "description": "Consultez les conditions générales de vente de CHOW STUDIO pour les prestations de design, identité visuelle, UX/UI et développement frontend destinées aux clients professionnels."
     },
     "blocks": [
       {
@@ -785,8 +785,8 @@
     "slug": "/confidentialite",
     "variant": "editorial",
     "seo": {
-      "title": "Confidentialité & données personnelles | Chow Studio",
-      "description": "Politique de confidentialité de Chow Studio : données collectées, finalités, conservation, prestataires et droits RGPD."
+      "title": "Confidentialité & données personnelles | CHOW STUDIO",
+      "description": "Politique de confidentialité de CHOW STUDIO : données collectées, finalités, conservation, prestataires et droits RGPD."
     },
     "blocks": [
       {
@@ -834,8 +834,8 @@
     "slug": "/404",
     "variant": "editorial",
     "seo": {
-      "title": "Page introuvable | Chow Studio",
-      "description": "Cette page Chow Studio est introuvable.",
+      "title": "Page introuvable | CHOW STUDIO",
+      "description": "Cette page CHOW STUDIO est introuvable.",
       "robots": {
         "index": false,
         "follow": false
