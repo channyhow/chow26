@@ -34,9 +34,17 @@
   align-content: start;
   gap: $flow-tight;
   min-width: 0;
+  width: max-content;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.siteFooter__baseline { @include type-ui-compact; }
+.siteFooter__baseline {
+  @include type-ui-compact;
+  font-family: "Oswald", sans-serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
 
 @mixin footer-meta-type {
   @include type-nav($font-weight-regular);
@@ -59,7 +67,8 @@
   
   display: grid;
   gap: $flow-tight;
-  max-width: 28rem;
+  width: max-content;
+  max-width: 100%;
 }
 
 .siteFooter__nav,
@@ -145,5 +154,6 @@
 
 :is(.siteFooter__nav, .siteFooter__social, .siteFooter__legal) .actions__link { @include type-nav($font-weight-regular); font-size: clamp(1.125rem, 0.4vw + 1rem, 1.25rem); line-height: 1.4; }
 
+.siteFooter__name { width: 0; min-width: 100%; }
 .siteFooter__name picture { display: block; }
 .siteFooter__name img { display: block; width: 100%; max-width: 100%; height: auto; }
