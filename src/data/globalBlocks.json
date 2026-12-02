@@ -6,7 +6,10 @@
     "motion": "none",
     "content": {
       "header": {
-        "title": "Une présence claire, cohérente et singulière."
+        "title": "Des identités visuelles et des sites internet qui vous ressemblent.",
+        "text": [
+          "CHOW STUDIO accompagne les entreprises et les indépendants dans la création de leur identité visuelle, de leur site internet et de leurs supports de communication."
+        ]
       },
       "media": "appel-projets-opening"
     }
@@ -508,8 +511,9 @@
     "content": {
       "header": {
         "eyebrow": [
-          "Chow Studio",
-          "Sites internet  | Identités visuelles  | Supports de communication  | Paris  | la Réunion"
+          "CHOW STUDIO",
+          "STUDIO INDÉPENDANT DE DESIGN GRAPHIQUE ET WEB",
+          "Île-de-France · la Réunion · Partout en France"
         ],
         "links": [
           {
@@ -570,7 +574,7 @@
             "value": "Channy How"
           },
           {
-            "label": "© 2026 Chow Studio | Tous droits réservés"
+            "label": "© 2026 CHOW STUDIO | Tous droits réservés"
           }
         ]
       }
