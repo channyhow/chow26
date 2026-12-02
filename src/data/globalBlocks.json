@@ -86,14 +86,14 @@
       "header": {
         "links": [
           {
-            "label": "Site internet",
-            "href": "/studio#studio-service-website",
+            "label": "Identité visuelle",
+            "href": "/studio#studio-service-identity",
             "intent": "navigate",
             "variant": "arrow"
           },
           {
-            "label": "Identité visuelle",
-            "href": "/studio#studio-service-identity",
+            "label": "Création et refonte de sites internet",
+            "href": "/studio#studio-service-website",
             "intent": "navigate",
             "variant": "arrow"
           },
@@ -104,12 +104,10 @@
             "variant": "arrow"
           }
         ],
-        "title": "Une identité qui vous ressemble.",
+        "title": "Une image cohérente, sur tous vos supports.",
         "text": [
-          "Logo, couleurs, typographies : une **identité visuelle** claire pour que l’on vous reconnaisse.",
-          "Des éléments cohérents, faciles à utiliser au quotidien.",
-          "Cartes de visite, affiches, réseaux sociaux : votre identité s’adapte à tous vos supports.",
-          "Un **site internet** à votre image, simple à parcourir et pensé pour donner envie de vous contacter."
+          "De votre logo à votre site internet, chaque élément contribue à la manière dont votre entreprise est perçue.",
+          "Une **identité visuelle** reconnaissable, des supports de communication adaptés à vos besoins et un **site internet sur mesure**, pensé pour présenter votre activité et faciliter la prise de contact."
         ]
       },
       "media": [
