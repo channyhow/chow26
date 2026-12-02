@@ -25,7 +25,7 @@ const projectPages = (collections.projects ?? []).map((project) => ({
   slug: project.href,
   seo: project.seo,
 }));
-const brandbook = { id: "brandbook", slug: "/branding", seo: { title: "Identité visuelle & charte graphique | CHOW Studio", description: "Découvrez la direction artistique et le système graphique de CHOW Studio.", image: "chow-brand-preview" } };
+const brandbook = { id: "brandbook", slug: "/branding", seo: { title: "Identité visuelle et charte graphique | CHOW STUDIO", description: "Explorez l’univers graphique de CHOW STUDIO : stratégie de marque, logotype, typographies, couleurs, direction artistique et système graphique.", image: "chow-brand-preview" } };
 const indexablePages = [...pages, ...projectPages, brandbook].filter(
   (page) => page.seo?.robots?.index !== false && !privateRoutes.includes(page.slug),
 );
