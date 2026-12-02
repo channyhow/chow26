@@ -5,7 +5,8 @@
     "seo": {
       "title": "Création de sites internet et identité visuelle | CHOW STUDIO",
       "description": "Studio indépendant de design graphique et web. Création de sites internet, identité visuelle et supports de communication en Île-de-France, à la Réunion et partout en France.",
-      "image": "/assets/photos/work/atmosphere/atmosphere__laptop.jpg"
+      "image": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg",
+      "imageAlt": "Identité visuelle de CHOW STUDIO sur fond charbon."
     },
     "blocks": [
       {
@@ -64,7 +65,8 @@
     "seo": {
       "title": "Portfolio design graphique et web | CHOW STUDIO",
       "description": "Découvrez les projets de CHOW STUDIO en identité visuelle, direction artistique, branding et création de sites internet sur mesure.",
-      "image": "/assets/photos/work/sashayogaflow/laptop_natural_bgsasha.jpg"
+      "image": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg",
+      "imageAlt": "Identité visuelle de CHOW STUDIO sur fond charbon."
     },
     "blocks": [
       {
@@ -113,7 +115,8 @@
     "seo": {
       "title": "Design graphique, branding et création web | CHOW STUDIO",
       "description": "Création de logos, chartes graphiques, sites vitrines sur mesure, refonte de sites internet et supports de communication pour les professionnels.",
-      "image": "/assets/photos/portrait shot.jpg"
+      "image": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg",
+      "imageAlt": "Identité visuelle de CHOW STUDIO sur fond charbon."
     },
     "blocks": [
       {
@@ -449,7 +452,9 @@
     "slug": "/contact",
     "seo": {
       "title": "Contact et devis | CHOW STUDIO",
-      "description": "Un projet de site internet, d’identité visuelle ou de communication visuelle ? Échangeons sur vos besoins. Prestations partout en France."
+      "description": "Un projet de site internet, d’identité visuelle ou de communication visuelle ? Échangeons sur vos besoins. Prestations partout en France.",
+      "image": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg",
+      "imageAlt": "Identité visuelle de CHOW STUDIO sur fond charbon."
     },
     "blocks": [
       {
@@ -512,8 +517,8 @@
     "seo": {
       "title": "Liens | CHOW STUDIO",
       "description": "Découvrez les services, les projets et la charte graphique de CHOW STUDIO.",
-      "image": "chow-brand-preview",
-      "imageAlt": "Identité visuelle de CHOW STUDIO.",
+      "image": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg",
+      "imageAlt": "Identité visuelle de CHOW STUDIO sur fond charbon.",
       "robots": {
         "index": false,
         "follow": true
