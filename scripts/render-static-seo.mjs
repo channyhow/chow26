@@ -18,7 +18,7 @@ const defaults = site.seo;
 const baseUrl = site.url.replace(/\/$/, "");
 const shell = await readFile(resolve(root, "dist/index.html"), "utf8");
 const projectPages = (collections.projects ?? []).map((project) => ({ id: `project-${project.id}`, slug: project.href, seo: project.seo, project }));
-const brandbook = { id: "brandbook", slug: "/branding", seo: { title: "Identité visuelle & charte graphique | CHOW Studio", description: "Découvrez la direction artistique et le système graphique de CHOW Studio.", image: "chow-brand-preview" } };
+const brandbook = { id: "brandbook", slug: "/branding", seo: { title: "Identité visuelle et charte graphique | CHOW STUDIO", description: "Explorez l’univers graphique de CHOW STUDIO : stratégie de marque, logotype, typographies, couleurs, direction artistique et système graphique.", image: "chow-brand-preview" } };
 const routes = [...pages, ...projectPages, brandbook];
 
 const escapeAttribute = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
