@@ -862,8 +862,18 @@
   min-width: 0;
   width: 100%;
   align-self: center;
-  .mediaRotation__stage { aspect-ratio: 3 / 2; }
-  .mediaRotation__slide img { width: 100%; height: 100%; object-fit: cover; }
+  .mediaRotation__stage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+  .mediaRotation__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 450ms ease, visibility 450ms;
+    &[data-active="true"] { opacity: 1; visibility: visible; z-index: 1; }
+    > * { width: 100%; height: 100%; margin: 0; }
+    img, picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mediaRotation__slide { transition: none; } }
 }
 #home-opencall-preview .homeOpenCall__composition {
   display: grid;
