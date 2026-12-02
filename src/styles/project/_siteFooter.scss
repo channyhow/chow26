@@ -118,7 +118,8 @@
   .siteFooter__legal { grid-column: 5 / span 2; }
   .siteFooter__identity {
     grid-column: 8 / span 5;
-    max-width: none;
+    justify-self: end;
+    max-width: 100%;
   }
 
   .siteFooter__meta {
