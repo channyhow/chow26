@@ -95,7 +95,7 @@ export function App() {
     return () => window.clearTimeout(timeout);
   }, []);
 
-  if (normalizePath(location.pathname) === "/branding") return <Suspense fallback={null}><Seo seo={{ title: "Identité visuelle & charte graphique | CHOW Studio", description: "Découvrez la direction artistique et le système graphique de CHOW Studio.", image: "chow-brand-preview" }} slug="/branding" /><BrandGuidePage /></Suspense>;
+  if (normalizePath(location.pathname) === "/branding") return <Suspense fallback={null}><Seo seo={{ title: "Identité visuelle et charte graphique | CHOW STUDIO", description: "Explorez l’univers graphique de CHOW STUDIO : stratégie de marque, logotype, typographies, couleurs, direction artistique et système graphique.", image: "chow-brand-preview" }} slug="/branding" /><BrandGuidePage /></Suspense>;
 
   return <SiteShell>
     <ScrollManager />
@@ -103,7 +103,7 @@ export function App() {
     <div className="routeTransition" key={location.pathname}>
       <Routes location={location}>
         <Route path="/system" element={<Suspense fallback={<RouteLoader />}><Seo seo={{ title: "System", robots: internalRobots }} slug="/system" /><SystemPage /><SystemReference /></Suspense>} />
-        <Route path="/branding" element={<Suspense fallback={<RouteLoader />}><Seo seo={{ title: "Identité visuelle & charte graphique | CHOW Studio", description: "Découvrez l’identité visuelle de CHOW Studio, sa direction artistique, son système graphique et ses applications à travers une charte graphique interactive.", image: "chow-brand-preview" }} slug="/branding" /><BrandGuidePage /></Suspense>} />
+        <Route path="/branding" element={<Suspense fallback={<RouteLoader />}><Seo seo={{ title: "Identité visuelle et charte graphique | CHOW STUDIO", description: "Découvrez l’identité visuelle de CHOW Studio, sa direction artistique, son système graphique et ses applications à travers une charte graphique interactive.", image: "chow-brand-preview" }} slug="/branding" /><BrandGuidePage /></Suspense>} />
         <Route path="/branding/moodboards" element={<Suspense fallback={<RouteLoader />}><Seo seo={{ title: "Branding", robots: internalRobots }} slug="/branding/moodboards" /><BrandingPage /></Suspense>} />
         <Route path="/projets/:slug" element={<Suspense fallback={<RouteLoader />}><ProjectDetailPage /></Suspense>} />
         <Route path="*" element={<RoutedPage />} />
