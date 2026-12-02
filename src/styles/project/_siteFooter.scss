@@ -139,7 +139,15 @@
   .siteFooter__main { row-gap: $space-3; }
 
   .siteFooter__legal { grid-column: 1 / -1; }
-  .siteFooter__identity { grid-column: 1 / -1; }
+  .siteFooter__identity {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-self: stretch;
+  }
+  .siteFooter__baselines {
+    width: 100%;
+    text-align: center;
+  }
   .siteFooter__name { font-size: clamp(2rem, 9vw, 4rem); }
   .siteFooter__baseline { overflow-wrap: anywhere; }
   .siteFooter__legal { opacity: 1; }
