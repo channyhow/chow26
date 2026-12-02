@@ -97,6 +97,9 @@ function seoIndexPlugin(): Plugin {
     .map((id) => actions[id]?.href)
     .filter((href): href is string => Boolean(href && /^https?:\/\//.test(href)));
 
+  const personalProfiles = sameAs.filter((href) => /linkedin\.com\/in\//i.test(href));
+  const businessProfiles = sameAs.filter((href) => !personalProfiles.includes(href));
+
   const areaServed = (seo.areaServed ?? [])
     .filter((area) => area.name)
     .map((area) => ({ "@type": areaTypeMap[area.kind] ?? "Place", name: area.name }));
@@ -107,6 +110,7 @@ function seoIndexPlugin(): Plugin {
         "@type": "Person",
         "@id": creatorId,
         name: site.credits.name,
+        ...(personalProfiles.length ? { sameAs: personalProfiles } : {}),
         jobTitle: "Designer graphique et web",
         worksFor: { "@id": businessId },
       }
@@ -120,9 +124,9 @@ function seoIndexPlugin(): Plugin {
     description: seo.defaultDescription,
     ...(site.contact.email ? { email: site.contact.email } : {}),
     ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
-    image: imageUrl,
+    image: `${siteUrl}${media["chow-brand-preview"].src}`,
     logo: `${siteUrl}/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg`,
-    ...(sameAs.length ? { sameAs } : {}),
+    ...(businessProfiles.length ? { sameAs: businessProfiles } : {}),
     ...(creator ? { founder: { "@id": creatorId } } : {}),
     ...(site.contact.address.city || site.contact.address.country
       ? {
@@ -130,7 +134,7 @@ function seoIndexPlugin(): Plugin {
             "@type": "PostalAddress",
             ...(site.contact.address.street ? { streetAddress: site.contact.address.street } : {}),
             ...(site.contact.address.postalCode ? { postalCode: site.contact.address.postalCode } : {}),
-            ...(site.contact.address.city ? { addressLocality: site.contact.address.city } : {}),
+            addressRegion: "Île-de-France",
             ...(site.contact.address.country ? { addressCountry: site.contact.address.country } : {}),
           },
         }
