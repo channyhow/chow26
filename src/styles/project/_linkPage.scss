@@ -14,31 +14,14 @@
   background: transparent;
 }
 
-.linkPage__campaign .section__inner {
+.linkPage__campaign[data-layout="text"] .section__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
   width: min(100%, #{$container-max});
   align-content: start;
   padding-block: calc(#{$header-height} + #{$space-3}) $space-4;
-}
-
-.linkPage__campaign .section__header.textBlock {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  column-gap: $layout-gap;
-  row-gap: $margin-block;
-}
-
-.linkPage__campaign .textBlock__header,
-.linkPage__campaign .textBlock__content {
-  grid-column: 1;
-  width: min(100%, #{$container-narrow});
-}
-
-.linkPage__campaign .textBlock__footer {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  padding-top: 0;
 }
 
 .linkPage__campaign .textBlock__title {
@@ -106,27 +89,6 @@
   }
 }
 
-@include tablet-down {
-  .linkPage__campaign .section__header.textBlock {
-    grid-template-columns: 1fr;
-    align-content: start;
-    align-items: start;
-    row-gap: $space-3;
-  }
-
-  .linkPage__campaign .textBlock__header,
-  .linkPage__campaign .textBlock__content,
-  .linkPage__campaign .textBlock__footer {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .linkPage__campaign .textBlock__footer {
-    margin-top: 0;
-    padding-top: 0;
-  }
-}
-
 @include mobile-down {
   .linkPage__campaign .section__inner {
     padding-block: calc(#{$header-height} + #{$space-2}) $space-3;
@@ -171,13 +133,18 @@
 
 /* Brand preview shares the homepage media sequence and landscape ratio. */
 .linkPage__brandLayout {
+  width: 100%;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $layout-gap;
   align-items: center;
 }
 .linkPage__brandIntro { display: grid; min-width: 0; gap: $space-3; }
-.linkPage__brandIntro .section__header.textBlock { display: flex; flex-direction: column; gap: $space-2; }
+.linkPage__campaign .linkPage__brandIntro .section__header.textBlock { display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0; gap: $space-2; }
+.linkPage__brandLinks { min-width: 0; width: 100%; }
+.linkPage__brandRotation { width: 100%; min-width: 0; }
+.linkPage__brandRotation .mediaRotation__stage { width: 100%; }
 .linkPage__brandMedia { display: block; min-width: 0; width: 100%; }
 .linkPage__brandRotation {
   .mediaRotation__stage { position: relative; aspect-ratio: $ratio-landscape; overflow: hidden; }
