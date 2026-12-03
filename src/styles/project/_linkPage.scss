@@ -12,6 +12,7 @@
   position: relative;
   width: 100%;
   background: transparent;
+  min-height: 100svh;
 }
 
 .linkPage__campaign[data-layout="text"] .section__inner {
@@ -20,6 +21,8 @@
   align-items: stretch;
   justify-content: center;
   width: min(100%, #{$container-max});
+  min-height: 100svh;
+  box-sizing: border-box;
   align-content: start;
   padding-block: calc(#{$header-height} + #{$space-3}) $space-4;
 }
@@ -136,8 +139,8 @@
   width: 100%;
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $layout-gap;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: $space-4;
   align-items: center;
 }
 .linkPage__brandIntro { display: grid; min-width: 0; gap: $space-3; }
@@ -147,7 +150,7 @@
 .linkPage__brandRotation .mediaRotation__stage { width: 100%; }
 .linkPage__brandMedia { display: block; min-width: 0; width: 100%; }
 .linkPage__brandRotation {
-  .mediaRotation__stage { position: relative; aspect-ratio: $ratio-landscape; overflow: hidden; }
+  .mediaRotation__stage { position: relative; aspect-ratio: $ratio-wide; overflow: hidden; }
   .mediaRotation__slide {
     position: absolute; inset: 0; opacity: 0; visibility: hidden;
     transition: opacity 450ms ease, visibility 450ms;
@@ -161,3 +164,8 @@
 @include tablet-down {
   .linkPage__brandLayout { grid-template-columns: minmax(0, 1fr); gap: $space-3; }
 }
+
+#linkpage-navigation .linkPage__brandRotation .mediaRotation__stage { aspect-ratio: $ratio-wide; }
+.linkPage__brandCta { @include type-ui-compact; display: inline-flex; align-items: center; gap: .6em; width: fit-content; color: inherit; text-transform: uppercase; text-decoration: none; }
+.linkPage__brandCta:hover { color: var(--accent); }
+.linkPage__brandIntro { gap: $space-2; }
