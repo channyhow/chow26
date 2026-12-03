@@ -455,13 +455,13 @@
   "chow-brand-preview": {
     "id": "chow-brand-preview",
     "type": "image",
-    "src": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_ORANGE.jpg",
-    "alt": "Symbole CHOW Studio sur fond orange texturé."
+    "src": "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background.jpg",
+    "alt": "Symbole CHOW STUDIO sur fond orange texturé."
   },
   "chow-social-preview": {
     "id": "chow-social-preview",
     "type": "image",
-    "src": "/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg",
+    "src": "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Brandmark.jpg",
     "alt": "Identité visuelle de CHOW STUDIO sur fond charbon."
   },
   "chow-magazine": {
