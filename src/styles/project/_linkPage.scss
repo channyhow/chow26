@@ -166,5 +166,8 @@
 }
 
 #linkpage-navigation .linkPage__brandRotation .mediaRotation__stage { aspect-ratio: $ratio-wide; }
-.linkPage__brandCta { justify-self: start; }
+.linkPage__brandCta {
+  justify-self: start;
+  .actions__link { color: $color-accent; }
+}
 .linkPage__brandIntro { gap: $space-2; }
