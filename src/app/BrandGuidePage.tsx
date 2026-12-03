@@ -288,7 +288,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
         ["Différenciation", "Direction artistique et développement front-end sur mesure au sein d’une même pratique indépendante. La création et la réalisation technique se nourrissent mutuellement.", ""]
       ].map(([label, description, note]) => <div key={label} ><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
       </div></div>
-      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_ORANGE.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/chow-studio_visuals_CHOWSTUDIO_CHARCOAL.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure></div>
+      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Brandmark.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure></div>
       <div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
       <div className="brandGuide__strategyGrid">
         {[
@@ -348,7 +348,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
           ["Botanical_Background", "Vivant / Immersif"],
           ["Silhouettes_Background", "Présence / Immersif"]
         ].map(([asset, label]) => <figure key={asset}>
-          <img src={`/assets/photos/brand/Web/CHOWSTUDIO_Visual_${asset}.jpg`} alt={`CHOW STUDIO imagery study: ${label}`} loading="lazy" width={800} height={800} />
+          <img src={`/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_${asset}.jpg`} alt={`Composition photographique CHOW STUDIO : ${label}`} loading="lazy" />
           <figcaption style={{ marginTop: "12px" }}>{label}</figcaption>
         </figure>)}
       </div>
