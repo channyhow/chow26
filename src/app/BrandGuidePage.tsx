@@ -93,9 +93,17 @@ export function BrandGuidePage() {
 .editorialBook .brandGuide__rhythm {display:grid;gap:12px}
 .editorialBook .brandGuide__rhythm i {display:block;background:#D2573B;height:16px}
 ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+'px}').join("")}
-.editorialBook .bookBar {position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px 8px;background:#39393B;color:#EFE8D7;border-radius:32px;max-width:calc(100% - 24px);font-size:13px;box-shadow:0 2px 12px #0002}
-.editorialBook .bookBar button,.editorialBook .bookBar a,.editorialBook .bookBar select {border:0;min-height:44px;padding:8px;text-decoration:none}
-.editorialBook .bookBar select {min-width:0;width:clamp(100px,24vw,220px)}
+.editorialBook .bookBar {position:fixed;z-index:20;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;background:#39393B;color:#EFE8D7;border:1px solid #ffffff20;border-radius:36px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;font-size:15px;box-shadow:0 4px 20px #0003}
+.editorialBook .bookBar .bookBarExit {border-right:1px solid #ffffff26;border-radius:0;margin-right:2px}
+.editorialBook .bookBar .bookBarChapter {display:flex;flex-direction:column;justify-content:center;min-width:0;width:clamp(110px,36vw,220px);gap:0}
+.editorialBook .bookBar .bookBarProgress {font-family:"IBM Plex Sans",sans-serif;font-size:10px;line-height:1.2;opacity:.72;font-variant-numeric:tabular-nums;padding-left:8px}
+.editorialBook .bookBar svg {width:20px;height:20px;display:block}
+.editorialBook .bookBar :is(button,a,select):focus-visible {outline:2px solid #D85234;outline-offset:-2px}
+.editorialBook .bookBar :is(button,a):not(:disabled):hover {color:#D85234;background:#ffffff0b}
+.editorialBook .bookBar select option {background:#39393B;color:#EFE8D7}
+.editorialBook .bookBar button,.editorialBook .bookBar a {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;text-decoration:none;cursor:pointer}
+.editorialBook .bookBar button:disabled {cursor:default}
+.editorialBook .bookBar select {min-width:0;width:100%;height:28px;padding:0 8px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .editorialBook .bookBar span {white-space:nowrap}
 .editorialBook .bookBar button:disabled {opacity:.35}
 @media(min-width:768px){
@@ -121,7 +129,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .brandGuide__palette--secondary {grid-template-columns:repeat(4,minmax(0,1fr))}
 .editorialBook .brandGuide__families {grid-template-columns:1fr 1fr}
 }
-@media(max-width:480px){.editorialBook .bookBar span{display:none}.editorialBook .bookStrategy > div,.editorialBook .brandGuide__strategyGrid > div{grid-template-columns:1fr}.editorialBook .bookStrategy > div > p,.editorialBook .brandGuide__strategyGrid > div > p{grid-column:1}}
+@media(max-width:480px){.editorialBook .bookStrategy > div,.editorialBook .brandGuide__strategyGrid > div{grid-template-columns:1fr}.editorialBook .bookStrategy > div > p,.editorialBook .brandGuide__strategyGrid > div > p{grid-column:1}}
 
 .editorialBook {--rule:color-mix(in srgb,currentColor 30%,transparent);--gutter:clamp(20px,3vw,64px)}
 .editorialBook[data-chapter="strategy"],.editorialBook[data-chapter="palette"],.editorialBook[data-chapter="rules"]{--paper:#EFE8D7;--ink:#222224}
@@ -382,11 +390,10 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 
     </div>
     <nav className="bookBar" aria-label="Navigation de la charte">
-      <a href="/" aria-label="Quitter la charte">×</a>
-      <button type="button" disabled={chapter===0} onClick={()=>goTo(chapter-1)} aria-label="Chapitre précédent">←</button>
-      <select aria-label="Choisir un chapitre" value={chapter} onChange={e=>goTo(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{String(i).padStart(2,"0")} · {label}</option>)}</select>
-      <span aria-live="polite">{String(chapter).padStart(2,"0")} / {String(chapters.length-1).padStart(2,"0")}</span>
-      <button type="button" disabled={chapter===chapters.length-1} onClick={()=>goTo(chapter+1)} aria-label="Chapitre suivant">→</button>
+      <a className="bookBarExit" href="/" aria-label="Quitter la charte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+      <button type="button" disabled={chapter===0} onClick={()=>goTo(chapter-1)} aria-label="Chapitre précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+      <div className="bookBarChapter"><span className="bookBarProgress" aria-live="polite">{String(chapter).padStart(2,"0")} / {String(chapters.length-1).padStart(2,"0")}</span><select aria-label="Choisir un chapitre" value={chapter} onChange={e=>goTo(Number(e.target.value))}>{labels.map((label,i)=><option key={label} value={i}>{label}</option>)}</select></div>
+      <button type="button" disabled={chapter===chapters.length-1} onClick={()=>goTo(chapter+1)} aria-label="Chapitre suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
     </nav>
   </article>;
 }
