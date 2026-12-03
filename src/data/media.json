@@ -493,5 +493,17 @@
     "type": "image",
     "src": "/assets/photos/brand/chow-studio_totebag.jpg",
     "alt": "Symbole CHOW STUDIO sur tote bag"
+  },
+  "chow-textured-logotype-sunset": {
+    "id": "chow-textured-logotype-sunset",
+    "type": "image",
+    "src": "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Sunset_Background_2.jpg",
+    "alt": "Logotype CHOW STUDIO sur un coucher de soleil"
+  },
+  "chow-textured-logotype-botanical": {
+    "id": "chow-textured-logotype-botanical",
+    "type": "image",
+    "src": "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Botanical_Background_2.jpg",
+    "alt": "Logotype CHOW STUDIO sur une composition végétale"
   }
 }
