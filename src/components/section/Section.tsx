@@ -29,6 +29,7 @@ import { resolveCollection } from "@/data/resolve";
 import { resolveMedia, resolveMediaList } from "@/data/resolveMedia";
 import { resolveSplitComposition } from "@/data/splitCompositions";
 import siteData from "@/data/site.json";
+import globalBlocksData from "@/data/globalBlocks.json";
 import { motionConfig } from "@/motion/config";
 import type { MotionIntensity, ScrollMotionPreset, SectionBlock } from "@/types/content";
 import type { FormSchema } from "@/types/forms";
@@ -322,9 +323,12 @@ export function Section({ block, suppressSceneMotion = false, visualContext = "o
     body = <>{header ? <TextBlock content={header} className="section__header" motionEnabled={sectionMotionEnabled} /> : null}{region(switcherItems.length ? <ContentSwitcher items={switcherItems} /> : null)}</>;
   } else if (layout === "media") {
     body = <>{motionLayer(header ? <TextBlock content={header} className="section__header" motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media ? <Media media={media} className="section__media" /> : null, "reverse"))}</>;
+  } else if (block.id === "linkpage-navigation" && header) {
+    const brandMedia = resolveMediaList(globalBlocksData["home-opencall-preview"].content.media);
+    body = <div className="linkPage__brandLayout"><div className="linkPage__brandIntro"><a className="linkPage__brandMedia" href="/branding" aria-label="Explorer la charte graphique"><MediaRotation className="linkPage__brandRotation" items={brandMedia} interval={2500} sizes="(min-width: 64rem) 50vw, 100vw" /></a><TextBlock content={{...header, links: undefined}} className="section__header" motionEnabled={sectionMotionEnabled} /></div><div className="linkPage__brandLinks"><Actions links={resolveActions(header.links).map(action => ({...action, variant: "arrow" as const, priority: "secondary" as const}))} /></div></div>;
   } else {
     const content = <>{media ? <Media media={media} className="section__media" /> : null}{form ? <Form schema={form} /> : null}{cardsCollection}</>;
-    body = <>{motionLayer(header ? <TextBlock content={block.id === "linkpage-navigation" ? {...header, links: resolveActions(header.links).map(action => ({...action, variant: "arrow" as const, priority: "secondary" as const}))} : header} titleAs={block.id === "project-gallery" ? "h1" : "h2"} className="section__header" copyVariant={isProjectStoryText ? "story-lead" : "default"} betweenGroups={block.id === "linkpage-navigation" ? <a href="/branding" aria-label="Explorer la charte graphique" style={{display:"grid",placeItems:"center",background:"#222224",aspectRatio:"16 / 9",width:"100%",padding:"12%",boxSizing:"border-box"}}><img src="/assets/photos/brand/CHOWSTUDIO_Logo_Stacked_Orange.svg" alt="CHOW Studio" style={{display:"block",width:"55%",maxHeight:"100%",objectFit:"contain"}} /></a> : undefined} motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media || form || cardsCollection ? content : null, "reverse"))}</>;
+    body = <>{motionLayer(header ? <TextBlock content={header} titleAs={block.id === "project-gallery" ? "h1" : "h2"} className="section__header" copyVariant={isProjectStoryText ? "story-lead" : "default"} motionEnabled={sectionMotionEnabled} /> : null, "forward")}{region(motionLayer(media || form || cardsCollection ? content : null, "reverse"))}</>;
   }
 
   const mediaOverlayScene = shouldTrackScroll && !isHomeOpening && layout === "media-overlay" ? <ScrollScene preset={scenePreset} intensity={sceneIntensity} range={sceneRange} className="section__scrollScene" decorative={false} progress={scrollProgress}><div className="section__inner">{body}</div></ScrollScene> : null;
