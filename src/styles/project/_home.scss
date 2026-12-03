@@ -862,7 +862,7 @@
   min-width: 0;
   width: 100%;
   align-self: center;
-  .mediaRotation__stage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+  .mediaRotation__stage { position: relative; aspect-ratio: $ratio-landscape; overflow: hidden; }
   .mediaRotation__slide {
     position: absolute;
     inset: 0;
@@ -886,8 +886,8 @@
 #home-opencall-preview .homeBrandPreview__rotation { grid-row: 1; }
 @include desktop-up {
   #home-opencall-preview .homeOpenCall__composition { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.5vw, 24px); }
-  #home-opencall-preview .homeBrandPreview__rotation { grid-column: 1 / span 7; grid-row: 1; }
-  #home-opencall-preview .homeOpenCall__details { grid-column: 9 / -1; grid-row: 1; }
+  #home-opencall-preview .homeBrandPreview__rotation { grid-column: 1 / span 6; grid-row: 1; }
+  #home-opencall-preview .homeOpenCall__details { grid-column: 8 / -1; grid-row: 1; }
 }
 
 // Balance the brandbook preview's vertical breathing room.
