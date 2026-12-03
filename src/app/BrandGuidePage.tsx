@@ -288,7 +288,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
         ["Différenciation", "Direction artistique et développement front-end sur mesure au sein d’une même pratique indépendante. La création et la réalisation technique se nourrissent mutuellement.", ""]
       ].map(([label, description, note]) => <div key={label} ><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
       </div></div>
-      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Brandmark.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure></div>
+      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background_2.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Brandmark.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure></div>
       <div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
       <div className="brandGuide__strategyGrid">
         {[
@@ -338,21 +338,21 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
       <div className="bookControls"><label>Texte <input value={sample} onChange={e=>setSample(e.target.value)} maxLength={160}/></label><label>Police <select value={family} onChange={e=>setFamily(e.target.value)}><option>Oswald</option><option>IBM Plex Sans</option></select></label><label>Taille : {size} px <input type="range" min={20} max={96} value={size} onChange={e=>setSize(Number(e.target.value))}/></label><label>Graisse <select value={weight} onChange={e=>setWeight(Number(e.target.value))}>{[400,500,600,700].map(w=><option key={w}>{w}</option>)}</select></label><label><input type="checkbox" checked={guides} onChange={e=>setGuides(e.target.checked)}/> Afficher les repères</label></div>
     </div><h3>Hiérarchie typographique</h3><div className="brandGuide__samples">{sizes.map(([label,role,size]) => <div key={role}><small>{label} / {size}</small><p data-type={role}>{role === "body" || role === "caption" ? "Une identité claire et cohérente." : "CHOW STUDIO"}</p></div>)}</div><p>Titres : interligne 115 %, approche Adobe −10. Navigation : 120 %, +15. Actions : 115 %, +15. Texte courant : 150 %, approche normale. Légendes : 140 %. Navigation et logotype textuel : Oswald 500.</p></section>)}
     {chapter === 6 && (<section id="imagery"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>06</span><span>Photographie et textures</span></h2>
-      <p>La géométrie rencontre la matière. Le symbole reste constant tandis que les images évoluent. Deux traitements structurent le système : la photographie immersive avec un symbole uni, et la photographie contenue dans le symbole sur un fond de couleur.</p>
+      <p>La géométrie rencontre la matière. Le symbole et le logotype alternent tandis que les images évoluent. Deux traitements structurent le système : la photographie immersive avec un signe uni, et la photographie contenue dans le symbole ou le logotype sur un fond de couleur.</p>
       
       <div className="brandGuide__imageryGrid" role="region" aria-label="Compositions photographiques">
         {[
           ["Paper_Brandmark", "Matière / Contenu"],
-          ["Sunset_Background", "Lumière / Immersif"],
+          ["Sunset_Background_2", "Lumière / Immersif"],
           ["Mineral_Brandmark", "Minéral / Contenu"],
-          ["Botanical_Background", "Vivant / Immersif"],
+          ["Botanical_Background_2", "Vivant / Immersif"],
           ["Silhouettes_Background", "Présence / Immersif"]
         ].map(([asset, label]) => <figure key={asset}>
           <img src={`/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_${asset}.jpg`} alt={`Composition photographique CHOW STUDIO : ${label}`} loading="lazy" />
           <figcaption style={{ marginTop: "12px" }}>{label}</figcaption>
         </figure>)}
       </div>
-      <p style={{ marginTop: "24px" }}>Conserver les proportions et le placement du symbole. Choisir l’orange, le charbon ou l’ivoire selon le contraste photographique. Les couleurs des images ne font pas partie de la palette signature.</p>
+      <p style={{ marginTop: "24px" }}>Conserver les proportions et le placement du symbole ou du logotype. Choisir l’orange, le charbon ou l’ivoire selon le contraste photographique. Les couleurs des images ne font pas partie de la palette signature.</p>
     </section>)}
     {chapter === 7 && (<section id="applications"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>07</span><span>Applications</span></h2>
       <p>Du papier au textile, l’identité s’exprime à travers la matière, les contrastes et les variations d’échelle.</p>
