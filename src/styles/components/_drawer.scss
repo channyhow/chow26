@@ -76,9 +76,8 @@
 }
 
 .drawer__nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
+  color: $color-accent;
+  text-decoration: none;
 }
 
 .drawer__content a {
@@ -125,6 +124,7 @@
   @include type-nav;
   width: auto;
   color: inherit;
+  &:is(:hover, :focus-visible, :active, [aria-current="page"]) { color: $color-accent; text-decoration: none; }
   line-height: 1.2;
   opacity: 0;
   transform: translate3d(0, 0.75rem, 0);
