@@ -20,13 +20,20 @@
         "subtitle": "Pour les clients disposant déjà d’une direction visuelle claire.",
         "meta": [
           {
-            "label": "Comprend",
+            "label": "Livrables",
             "value": [
-              "Logo principal",
-              "Une piste créative",
+              "1 logo principal",
               "Versions couleur et monochrome",
-              "Fichiers vectoriels et web"
+              "Formats SVG, PDF, PNG et JPG"
             ]
+          },
+          {
+            "label": "Périmètre",
+            "value": "1 piste créative · 2 séries de retours"
+          },
+          {
+            "label": "Non inclus",
+            "value": "Recherche approfondie, charte graphique, supports de communication, fichiers sources."
           },
           {
             "label": "Budget",
@@ -44,15 +51,23 @@
         "title": "Poser les bases de votre identité",
         "meta": [
           {
-            "label": "Comprend",
+            "label": "Livrables",
             "value": [
-              "Logo principal",
-              "1 variation",
-              "Palette",
-              "Typographies",
-              "Principes visuels",
-              "Jusqu’à 2 applications prioritaires"
+              "1 logo principal",
+              "1 déclinaison du logo",
+              "Palette chromatique",
+              "Sélection typographique",
+              "Mini-charte graphique PDF",
+              "Logos aux formats SVG, PDF, PNG et JPG"
             ]
+          },
+          {
+            "label": "Périmètre",
+            "value": "1 direction créative · 2 séries de retours"
+          },
+          {
+            "label": "Non inclus",
+            "value": "Supports de communication, animation, licences et fichiers sources."
           },
           {
             "label": "Budget",
@@ -71,20 +86,29 @@
         "title": "Construire un univers graphique",
         "meta": [
           {
-            "label": "Comprend",
+            "label": "Livrables",
             "value": [
-              "Logo principal",
-              "Jusqu’à 2 variations",
-              "Palette",
+              "1 logo principal",
+              "Jusqu’à 2 déclinaisons du logo",
+              "Palette chromatique",
               "Système typographique",
               "Système graphique",
-              "Règles d’usage",
-              "Jusqu’à 4 applications prioritaires"
+              "Direction photographique si pertinente",
+              "Charte graphique PDF",
+              "Logos aux formats SVG, PDF, PNG et JPG"
             ]
           },
           {
+            "label": "Périmètre",
+            "value": "Recherche créative approfondie · 2 séries de retours sur la direction retenue"
+          },
+          {
+            "label": "Non inclus",
+            "value": "Production des supports, animation, licences, achats d’images et fichiers sources."
+          },
+          {
             "label": "Budget",
-            "value": "À partir de 1 200 € HT"
+            "value": "À partir de 1 500 € HT"
           }
         ],
         "links": [
@@ -118,15 +142,24 @@
         "title": "Présenter votre activité",
         "meta": [
           {
-            "label": "Comprend",
+            "label": "Livrables",
             "value": [
-              "Structure & parcours",
-              "Design sur mesure",
-              "Développement responsive",
-              "SEO essentiel",
-              "Jusqu’à 4 pages",
-              "Formulaire de contact"
+              "Site internet jusqu’à 4 pages de contenu",
+              "Design sur mesure et développement responsive",
+              "Formulaire de contact standard",
+              "Intégration des contenus fournis",
+              "SEO essentiel : titres, descriptions, sitemap",
+              "Page 404 et intégration des textes légaux fournis (hors quota de pages)",
+              "Mise en ligne"
             ]
+          },
+          {
+            "label": "Périmètre",
+            "value": "2 séries de retours sur le design proposé"
+          },
+          {
+            "label": "Non inclus",
+            "value": "Rédaction des contenus et textes légaux, hébergement, domaine, maintenance et fonctionnalités avancées."
           },
           {
             "label": "Budget",
@@ -147,14 +180,21 @@
           {
             "label": "Peut inclure",
             "value": [
-              "Architecture plus complète",
-              "CMS",
-              "Réservation",
-              "Paiement",
-              "Intégrations",
-              "Animations & interactions",
-              "SEO approfondi"
+              "Architecture et parcours personnalisés",
+              "Design et développement responsive",
+              "Gestion de contenu (CMS)",
+              "Réservation et paiement en ligne",
+              "Animations et interactions",
+              "Intégrations spécifiques"
             ]
+          },
+          {
+            "label": "Périmètre",
+            "value": "Pages, fonctionnalités, livrables et retours définis au devis."
+          },
+          {
+            "label": "Non inclus",
+            "value": "Frais de services tiers, hébergement et maintenance sauf mention au devis."
           },
           {
             "label": "Budget",
@@ -192,14 +232,21 @@
         "title": "Communiquer avec cohérence",
         "meta": [
           {
-            "label": "Peut inclure",
+            "label": "Supports et livrables",
             "value": [
-              "Affiches",
-              "Flyers",
-              "Cartes",
-              "Visuels pour les réseaux sociaux",
-              "Supports digitaux"
+              "Affiches, flyers, cartes de visite",
+              "Menus et brochures",
+              "Visuels pour les réseaux sociaux et supports digitaux",
+              "PDF prêt pour impression ou fichiers numériques aux formats convenus"
             ]
+          },
+          {
+            "label": "Périmètre",
+            "value": "Nombre de supports, formats, déclinaisons et retours définis au devis."
+          },
+          {
+            "label": "Non inclus",
+            "value": "Impression, rédaction, achats d’images et fichiers sources."
           },
           {
             "label": "Budget",
@@ -218,13 +265,21 @@
         "title": "Donner vie à votre communication",
         "meta": [
           {
-            "label": "Peut inclure",
+            "label": "Prestations et livrables",
             "value": [
-              "Templates",
-              "Déclinaisons de formats",
-              "Animations typographiques",
-              "Motion design"
+              "Templates graphiques réutilisables au format convenu",
+              "Animation de logo ou typographique",
+              "Boucles animées et contenus animés",
+              "Animations exportées aux formats de diffusion convenus"
             ]
+          },
+          {
+            "label": "Périmètre",
+            "value": "Nombre de créations, formats, déclinaisons et retours définis au devis."
+          },
+          {
+            "label": "Non inclus",
+            "value": "Fichiers de production After Effects, licences musicales et achats de ressources."
           },
           {
             "label": "Budget",
