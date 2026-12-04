@@ -67,7 +67,7 @@
     color: var(--accent);
     transform: none;
 
-    .actions__label { background-size: 100% 1px; }
+    .actions__label { background-image: none; }
     .actions__arrow { transform: translate(0.22rem, -0.12rem); }
   }
 }
@@ -83,7 +83,7 @@
   font-weight: $font-weight-semibold;
 
   .actions__arrow {
-    color: var(--theme-primary);
+    color: inherit;
   }
 
   @include hover {
