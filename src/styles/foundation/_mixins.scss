@@ -279,8 +279,8 @@
   text-align: left;
   text-decoration: none;
   @include accent-interaction;
-  @include hover { border-bottom-color: currentColor; }
-  &:focus-visible, &:active { border-bottom-color: currentColor; }
+  @include hover { color: $color-accent; text-decoration: none; border-bottom-color: currentColor; }
+  &:focus-visible, &:active { color: $color-accent; text-decoration: none; border-bottom-color: currentColor; }
 }
 
 @mixin glass($surface: var(--surface, #{$color-secondary}), $alpha: 1.5%) {
