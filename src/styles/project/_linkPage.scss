@@ -175,29 +175,7 @@
 }
 .linkPage__brandIntro { gap: $space-2; }
 
-// Seasonal project announcement on the link page.
-.linkPage__announcement {
-  display: grid;
-  gap: $space-2;
-  margin-bottom: $space-3;
-
-  p, h2 { margin: 0; }
-  h2 {
-    @include type-heading-lg;
-    text-transform: uppercase;
-  }
-  p { @include type-body; }
-  .linkPage__announcementLabel {
-    @include type-ui-compact;
-    color: var(--accent);
-    text-transform: uppercase;
-  }
-}
-
+// Highlight the project enquiry link.
 .linkPage__campaign .linkPage__brandLinks .actions__link:first-child {
   color: var(--accent);
-}
-
-@include tablet-down {
-  .linkPage__brandLinks { grid-row: 1; }
 }
