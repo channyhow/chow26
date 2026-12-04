@@ -40,7 +40,7 @@
 .header__logo { @include type-nav; white-space: nowrap; @include interactive-text; pointer-events: auto; transform: translate3d(calc(-50% + var(--header-logo-x)), -50%, 0); }
 .header__nav { display: none; align-items: center; gap: $space-2; transform: translate3d(calc(-50% + var(--header-nav-x)), -50%, 0); }
 .header__nav > .header__navItem > a { @include type-nav; white-space: nowrap; @include interactive-text; pointer-events: auto; text-decoration: none; }
-.header__nav > .header__navItem > a[aria-current="page"] { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.header__nav > .header__navItem > a[aria-current="page"] { color: $color-accent; text-decoration: none; }
 .header__nav a[data-nav-variant="cta"] { display: inline-flex; align-items: center; gap: 0.45em; }
 .header__nav a[data-nav-variant="cta"] span:last-child { transition: transform $transition-hover; }
 .header__nav a[data-nav-variant="cta"] { @include hover { span:last-child { transform: translateX(0.1em); } } }
@@ -54,7 +54,7 @@
 @for $i from 1 through 3 {
   .header[data-submenu-open="true"] .header__expanded a:nth-child(#{$i}) { transition-delay: ($i - 1) * $duration-stagger; }
 }
-.header__navItem:is(:hover, :focus-within) > a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.header__navItem:is(:hover, :focus-within) > a { color: $color-accent; text-decoration: none; }
 .header__menuSlot { opacity: var(--header-menu-opacity); transform: translate3d(calc(-50% + var(--header-menu-x)), -50%, 0); }
 .header__menuSlot .burgerButton { @include type-nav; pointer-events: auto; }
 .site[data-drawer="menu"] .header, .site[data-drawer="contact"] .header, .site[data-drawer="reservation"] .header { color: var(--theme-secondary, var(--secondary)); }
@@ -82,3 +82,8 @@
   @include interactive-text;
 }
 
+
+// Preserve contrast when the header overlays the accent surface.
+.header[data-over-color="accent"] { --nav-interaction: var(--menu-ink); }
+.header[data-over-color="accent"] :is(.header__logo, .header__nav a, .header__expanded a):is(:hover, :focus-visible, :active, [aria-current="page"]) { color: var(--nav-interaction); text-decoration: none; }
+.header[data-over-color="accent"] .header__navItem:is(:hover, :focus-within) > a { color: var(--nav-interaction); }
