@@ -145,9 +145,9 @@
 
 @mixin accent-interaction {
   transition: color $transition-hover, border-color $transition-hover;
-  @include hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  &:focus-visible { @include focus-ring; }
-  &:active { text-decoration: underline; }
+  @include hover { color: $color-accent; text-decoration: none; }
+  &:focus-visible { @include focus-ring; color: $color-accent; text-decoration: none; }
+  &:active { color: $color-accent; text-decoration: none; }
 }
 
 @mixin interactive-text {
