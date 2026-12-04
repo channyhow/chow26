@@ -4,7 +4,7 @@ import { Media } from "@/components/content/Media";
 import type { VideoMediaItem } from "@/types/media";
 
 const brandMotion: VideoMediaItem[] = [
-  { id: "logotype-motion", type: "video", src: "/assets/videos/CHOWSTUDIO_Logotype_Motion_Web.mp4", poster: "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background.jpg", alt: "Logotype CHOW STUDIO en mouvement", ratio: "square" },
+  { id: "logotype-motion", type: "video", src: "/assets/videos/CHOWSTUDIO_Logotype_Motion_Web.mp4", poster: "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background_2.jpg", alt: "Logotype CHOW STUDIO en mouvement", ratio: "square" },
   { id: "brandmark-motion", type: "video", src: "/assets/videos/CHOWSTUDIO_Brandmard_Motion_Web.mp4", poster: "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Mineral_Brandmark.jpg", alt: "Symbole CHOW STUDIO en mouvement", ratio: "square" },
 ];
 
@@ -207,6 +207,8 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .bookContact a:hover{color:#D85234;text-decoration:none}
 .editorialBook .bookMotionPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .editorialBook .bookMotionPair .media__frame{aspect-ratio:1;overflow:hidden}
+.editorialBook .bookStrategyImage .media__frame{aspect-ratio:1;overflow:hidden}
+.editorialBook .bookStrategyImage video{display:block;width:100%;height:100%;object-fit:cover}
 .editorialBook .bookMotionPair video{width:100%;height:100%;object-fit:cover}
 .editorialBook .bookMotionPair figcaption{margin-top:12px}
 @media(max-width:600px){.editorialBook .bookMotionPair{grid-template-columns:minmax(0,1fr)}}
@@ -308,7 +310,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
         ["Différenciation", "Direction artistique et développement front-end sur mesure au sein d’une même pratique indépendante. La création et la réalisation technique se nourrissent mutuellement.", ""]
       ].map(([label, description, note]) => <div key={label} ><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
       </div></div>
-      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background_2.jpg" alt="Univers graphique CHOW STUDIO, orange et matière" /></figure><figure className="bookStrategyImage"><img src="/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Brandmark.jpg" alt="Symbole CHOW STUDIO et texture sur fond charbon" /></figure></div>
+      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><Media media={brandMotion[0]} ratio="square" /></figure><figure className="bookStrategyImage"><Media media={brandMotion[1]} ratio="square" /></figure></div>
       <div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
       <div className="brandGuide__strategyGrid">
         {[
