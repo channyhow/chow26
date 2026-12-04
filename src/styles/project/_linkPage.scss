@@ -29,6 +29,7 @@
 
 .linkPage__campaign .textBlock__title {
   @include type-heading-lg;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
   text-transform: uppercase;
 }
 
@@ -74,9 +75,9 @@
 
 .linkPage__campaign .linkPage__brandLinks .actions__link:first-child,
 .linkPage__campaign .linkPage__brandLinks .actions__link[data-priority="primary"] {
-  margin-bottom: $margin-content;
+  margin-bottom: $space-2;
   padding-top: 0;
-  padding-bottom: $padding-group;
+  padding-bottom: $space-2;
   border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   background: transparent;
   color: var(--theme-primary);
@@ -139,8 +140,10 @@
   width: 100%;
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: $space-4;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 72rem;
+  margin-inline: auto;
+  gap: $space-3;
   align-items: center;
 }
 .linkPage__brandIntro { display: grid; min-width: 0; gap: $space-3; }
