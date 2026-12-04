@@ -505,5 +505,23 @@
     "type": "image",
     "src": "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Botanical_Background_2.jpg",
     "alt": "Logotype CHOW STUDIO sur une composition végétale"
+  },
+  "chow-logotype-motion": {
+    "id": "chow-logotype-motion",
+    "type": "video",
+    "src": "/assets/videos/CHOWSTUDIO_Logotype_Motion_Web.mp4",
+    "poster": "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Paper_Background.jpg",
+    "alt": "Animation du logotype CHOW STUDIO sur fond orange",
+    "ratio": "square",
+    "fit": "cover"
+  },
+  "chow-brandmark-motion": {
+    "id": "chow-brandmark-motion",
+    "type": "video",
+    "src": "/assets/videos/CHOWSTUDIO_Brandmard_Motion_Web.mp4",
+    "poster": "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Mineral_Brandmark.jpg",
+    "alt": "Animation du symbole CHOW STUDIO sur matière minérale",
+    "ratio": "square",
+    "fit": "cover"
   }
 }
