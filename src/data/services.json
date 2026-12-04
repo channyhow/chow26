@@ -14,8 +14,33 @@
     ],
     "offers": [
       {
+        "id": "identity-logo",
+        "eyebrow": "01 · Création de logo",
+        "title": "Créer votre logo",
+        "subtitle": "Pour les clients disposant déjà d’une direction visuelle claire.",
+        "meta": [
+          {
+            "label": "Comprend",
+            "value": [
+              "Logo principal",
+              "Une piste créative",
+              "Versions couleur et monochrome",
+              "Fichiers vectoriels et web"
+            ]
+          },
+          {
+            "label": "Budget",
+            "value": "À partir de 500 € HT"
+          }
+        ],
+        "links": [
+          "identity-essential-contact"
+        ],
+        "surface": "subtle"
+      },
+      {
         "id": "identity-essential",
-        "eyebrow": "01 · Identité essentielle",
+        "eyebrow": "02 · Identité essentielle",
         "title": "Poser les bases de votre identité",
         "meta": [
           {
@@ -42,7 +67,7 @@
       },
       {
         "id": "identity-complete",
-        "eyebrow": "02 · Identité complète",
+        "eyebrow": "03 · Identité complète",
         "title": "Construire un univers graphique",
         "meta": [
           {
