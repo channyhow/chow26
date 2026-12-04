@@ -29,9 +29,9 @@ export function MediaRotation({ items, className, interval = 3500, sizes = "100v
 
   useEffect(() => {
     if (paused || !visible || items.length < 2) return;
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % items.length), interval);
-    return () => window.clearInterval(timer);
-  }, [paused, visible, items.length, interval]);
+    const timer = window.setTimeout(() => setActive((index) => (index + 1) % items.length), items[active]?.type === "video" ? Math.max(interval, 5500) : interval);
+    return () => window.clearTimeout(timer);
+  }, [paused, visible, items, active, interval]);
 
   if (!items.length) return null;
   return (
@@ -44,7 +44,7 @@ export function MediaRotation({ items, className, interval = 3500, sizes = "100v
       <div className="mediaRotation__stage">
         {items.map((item, index) => (
           <div key={item.id} className="mediaRotation__slide" data-active={active === index} aria-hidden={active !== index}>
-            <Media media={item} sizes={sizes} />
+            <Media media={item} sizes={sizes} autoPlay={visible && active === index} />
           </div>
         ))}
       </div>
