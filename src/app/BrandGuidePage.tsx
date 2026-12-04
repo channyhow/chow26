@@ -1,6 +1,6 @@
 import { useState, useLayoutEffect } from "react";
 import { SmoothScroll } from "./SmoothScroll";
-import { Media } from "@/components/content/Media";
+import { useEffect, useRef } from "react";
 import type { VideoMediaItem } from "@/types/media";
 
 const brandMotion: VideoMediaItem[] = [
@@ -8,6 +8,20 @@ const brandMotion: VideoMediaItem[] = [
   { id: "brandmark-motion", type: "video", src: "/assets/videos/CHOWSTUDIO_Brandmard_Motion_Web.mp4", poster: "/assets/photos/brand/Textured_Visuals/CHOWSTUDIO_Visual_Mineral_Brandmark.jpg", alt: "Symbole CHOW STUDIO en mouvement", ratio: "square" },
 ];
 
+function BookMotion({ item }: { item: VideoMediaItem }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void video.play().catch(() => undefined);
+      else video.pause();
+    }, { threshold: 0.15 });
+    observer.observe(video);
+    return () => { observer.disconnect(); video.pause(); };
+  }, []);
+  return <video ref={ref} className="bookMotionAsset" src={item.src} poster={item.poster} aria-label={item.alt} muted playsInline loop preload="none" />;
+}
 const colors = ["Charbon", "Craie", "Orange brûlé", "Sable", "Pierre", "Brume", "Ivoire chaud"];
 const sizes = [["Display XL", "display-xl", "64–128px"], ["Display L", "display-lg", "52–96px"], ["Heading XL", "heading-xl", "44–72px"], ["Heading L", "heading-lg", "32–48px"], ["Heading M", "heading-md", "24–32px"], ["Heading S", "heading-sm", "20–24px"], ["Navigation", "nav", "20px"], ["Action", "action", "20px"], ["Body", "body", "18–22px"], ["Caption", "caption", "12–13px"]];
 function Swatch({ name, index }: { name: string; index: number }) {
@@ -211,6 +225,10 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 .editorialBook .bookStrategyImage video{display:block;width:100%;height:100%;object-fit:cover}
 .editorialBook .bookMotionPair video{width:100%;height:100%;object-fit:cover}
 .editorialBook .bookMotionPair figcaption{margin-top:12px}
+.editorialBook .bookMotionAsset{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:0;box-shadow:none;background:none}
+.editorialBook :is(.bookStrategyImage,.bookMotionPair figure,.brandGuide__imageryGrid figure,.bookApplications figure) :is(img,video){border-radius:0;box-shadow:none}
+.editorialBook :is(.bookStrategyImage,.bookMotionPair figure) .bookMotionAsset{height:auto;aspect-ratio:1/1}
+
 @media(max-width:600px){.editorialBook .bookMotionPair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){.editorialBook #applications > p{grid-column:1/-1}.editorialBook #rules .bookContact{overflow-wrap:anywhere}}
 /* Oswald for editorial headings, labels and interface; Plex for descriptive copy. */
@@ -310,7 +328,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
         ["Différenciation", "Direction artistique et développement front-end sur mesure au sein d’une même pratique indépendante. La création et la réalisation technique se nourrissent mutuellement.", ""]
       ].map(([label, description, note]) => <div key={label} ><h3 style={{ marginBottom: "12px" }}>{label}</h3><p>{description}</p>{note && <p lang="fr">{note}</p>}</div>)}
       </div></div>
-      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><Media media={brandMotion[0]} ratio="square" /></figure><figure className="bookStrategyImage"><Media media={brandMotion[1]} ratio="square" /></figure></div>
+      <div className="bookStrategyVisualPair"><figure className="bookStrategyImage"><BookMotion item={brandMotion[0]} /></figure><figure className="bookStrategyImage"><BookMotion item={brandMotion[1]} /></figure></div>
       <div className="bookStrategySpread"><h3 style={{ marginTop: "48px", marginBottom: "24px", fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: "24px", textTransform: "uppercase" }}>Valeurs</h3>
       <div className="brandGuide__strategyGrid">
         {[
@@ -331,7 +349,7 @@ ${[8,16,32,64,96,128].map((n,i)=>'.editorialBook [data-space="'+i+'"]{width:'+n+
 
     {chapter === 2 && (<section id="direction"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>02</span><span>Direction artistique</span></h2><div className="bookStatement"><h3>Structure et instinct.</h3></div><div className="bookDirectionCopy"><p>Une esthétique éditoriale, affirmée, contemporaine et chaleureuse. Un équilibre entre rigueur géométrique et expression organique, clarté numérique et matérialité.</p><p>L’échelle, la typographie et la composition constituent la signature. Privilégier l’asymétrie, les espaces généreux et les images tactiles, tout en préservant la singularité de chaque client.</p></div><div className="bookDirectionTerritories"><h3>Territoires photographiques</h3><p>Matière, lumière, vivant, fluidité et présence humaine. Explorer les surfaces tactiles, les formes naturelles, les reflets et les silhouettes à travers des cadrages rapprochés, des ombres profondes et un grain subtil.</p></div></section>)}
     {chapter === 3 && (<section id="logotypes"><h2><span style={{ fontVariantNumeric: "tabular-nums" }}>03</span><span>Logotypes et symboles</span></h2>
-      <div className="bookMotionPair">{brandMotion.map(item => <figure key={item.id}><Media media={item} ratio="square" /><figcaption>{item.alt}</figcaption></figure>)}</div>
+      <div className="bookMotionPair">{brandMotion.map(item => <figure key={item.id}><BookMotion item={item} /><figcaption>{item.alt}</figcaption></figure>)}</div>
       <div className="bookControls"><label htmlFor="bookInk">Couleur du logo</label><select id="bookInk" value={ink} onChange={e=>setInk(e.target.value)}>{[["Ivory","Ivoire"],["Orange","Orange"],["Charcoal","Charbon"],["Black","Noir"],["White","Blanc"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
       {[
         { heading: "Logotypes", marks: [
